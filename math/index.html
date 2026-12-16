@@ -31,6 +31,34 @@
   button:focus-visible{outline:4px solid #26324a;outline-offset:2px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .wrap{max-width:1080px;margin:0 auto;padding:14px 16px 44px}
+
+  /* 科目切換選單（與英文、社會頁同款） */
+  .subject-bar{position:sticky;top:8px;z-index:60;background:rgba(255,255,255,.96);border:3px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:0 6px 0 rgba(38,50,74,.16),0 14px 28px rgba(38,50,74,.14);padding:10px;margin-bottom:12px}
+  .subject-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .subject-item{min-height:64px;border-radius:18px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--ink);font-weight:900;border:3px dashed #c3d2e8;background:#f4f8ff;text-align:center;line-height:1.2}
+  .subject-item .s-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#e3edfb}
+  .subject-item .s-name{font-size:19px}
+  .subject-item .s-state{font-size:12.5px;font-weight:800;color:var(--muted)}
+  a.subject-item{border-style:solid;border-color:#fff;color:#fff;box-shadow:0 4px 0 rgba(38,50,74,.22)}
+  a.subject-item .s-state{color:rgba(255,255,255,.92)}
+  a.subject-item .s-icon{background:rgba(255,255,255,.28)}
+  a.subject-item:active{transform:translateY(2px)}
+  .subject-english{background:#ff7a59}
+  .subject-social{background:#12a594}
+  .subject-item.current{background:#7c5cff;border:3px solid #fff;color:#fff;box-shadow:0 4px 0 rgba(38,50,74,.22)}
+  .subject-item.current .s-state{color:rgba(255,255,255,.92)}
+  .subject-item.current .s-icon{background:rgba(255,255,255,.28)}
+  button.subject-item{font:inherit;cursor:pointer}
+  .subject-notice{margin-top:10px;background:#fff3cd;border:3px solid #ffd23f;border-radius:16px;padding:12px 14px;font-size:18px;font-weight:900;color:#6b4e00;text-align:center;line-height:1.5}
+  @media (max-width:560px){
+    .subject-bar{padding:7px;border-radius:20px;top:6px}
+    .subject-menu{gap:5px}
+    .subject-item{min-height:58px;border-radius:14px;padding:5px 1px}
+    .subject-item .s-icon{width:28px;height:28px;font-size:16px}
+    .subject-item .s-name{font-size:16px}
+    .subject-item .s-state{font-size:10.5px}
+    .subject-notice{font-size:16px}
+  }
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 2px}
   .pill-btn{
     min-height:48px;padding:10px 18px;border:3px solid rgba(255,255,255,.9);border-radius:999px;
@@ -281,8 +309,18 @@
 </head>
 <body>
 <div class="wrap">
+  <nav class="subject-bar" aria-label="科目切換選單">
+    <div class="subject-menu">
+      <a class="subject-item subject-english" href="../"><span class="s-icon">🔤</span><span class="s-name">英文</span><span class="s-state">點我去玩 →</span></a>
+      <span class="subject-item current" aria-current="page"><span class="s-icon">🔢</span><span class="s-name">數學</span><span class="s-state">目前科目・MATH</span></span>
+      <button class="subject-item" type="button" data-soon="自然"><span class="s-icon">🔬</span><span class="s-name">自然</span><span class="s-state">即將推出</span></button>
+      <a class="subject-item subject-social" href="../social/"><span class="s-icon">🏯</span><span class="s-name">社會</span><span class="s-state">點我去玩 →</span></a>
+      <button class="subject-item" type="button" data-soon="國語"><span class="s-icon">📖</span><span class="s-name">國語</span><span class="s-state">即將推出</span></button>
+    </div>
+    <div class="subject-notice" id="subjectNotice" role="status" hidden></div>
+  </nav>
   <div class="topbar">
-    <button class="pill-btn" id="homeBtn" type="button">🏠 首頁</button>
+    <button class="pill-btn" id="homeBtn" type="button">🏠 回數學首頁・選年級</button>
     <button class="pill-btn" id="soundBtn" type="button" aria-pressed="true">🔊 音效開</button>
   </div>
 
@@ -301,7 +339,8 @@
         <rect x="38" y="98" width="44" height="14" rx="7" fill="#3d7bff"/>
       </svg>
       <h1>小學數學闖關大冒險</h1>
-      <p>照康軒課本的單元順序闖關！先選一顆年級星球，再轉動冒險地球，找到每個單元的冒險地點 ⭐ 共 111 個單元，學校上到哪一課，就來挑戰哪一關。</p>
+      <p>照南一版課本的單元順序闖關！先選一顆年級星球，再轉動冒險地球，找到每個單元的冒險地點 ⭐ 共 111 個單元，學校上到哪一課，就來挑戰哪一關。</p>
+      <p style="margin-top:8px;font-size:16px">📚 這是南一版新地圖，星星進度重新開始收集，舊版星星不會帶過來喔！</p>
     </div>
     <h2 class="section-title">🪐 先選你的年級星球</h2>
     <div class="grade-grid" id="gradeGrid"></div>
@@ -819,139 +858,139 @@ function triAreaSVG(base,height){
     '<text x="132" y="112" font-size="21" font-weight="800" fill="#c2185b">高 '+height+'</text></svg>';
 }
 
-/* ================= 康軒單元清單（115 學年度，一上～六下） =================
+/* ================= 南一單元清單（108 課綱，一上～六下）
    每單元一關：[單元名稱, 場景主題, 場景圖示, 出題器代號] */
 var GRADES=[
  {name:"小一",desc:"10 以內的數、比長短、分與合、幾點鐘，跟著課本一步一步來。",color1:"#2fbf71",color2:"#57c785",scene:"🌳"},
- {name:"小二",desc:"200 以內的數、直式加減、量長度、乘法和幾時幾分。",color1:"#3d7bff",color2:"#6aa8ff",scene:"🚀"},
+ {name:"小二",desc:"300 以內的數、直式加減、幾公分、容量、乘法和幾時幾分。",color1:"#3d7bff",color2:"#6aa8ff",scene:"🚀"},
  {name:"小三",desc:"10000 以內的數、毫米、乘除法、角、面積、公升毫升和分數。",color1:"#7c5cff",color2:"#a58bff",scene:"🪐"},
  {name:"小四",desc:"一億以內的數、角度、公里、三角形、小數、分數和統計圖。",color1:"#ff7a59",color2:"#ffa07a",scene:"🏙️"},
- {name:"小五",desc:"多位小數、因數倍數、通分、多邊形扇形、線對稱、面積和柱體錐體。",color1:"#e84393",color2:"#fd79a8",scene:"🏝️"},
- {name:"小六",desc:"最大公因數最小公倍數、分數小數除法、比與比值、圓、速率和比例尺。",color1:"#0e9594",color2:"#2ec4b6",scene:"🌍"}
+ {name:"小五",desc:"折線圖、因數倍數、多邊形、通分、線對稱、扇形、體積和百分率。",color1:"#e84393",color2:"#fd79a8",scene:"🏝️"},
+ {name:"小六",desc:"質因數分解、分數小數除法、圓、比與比值、扇形、速率和比例尺。",color1:"#0e9594",color2:"#2ec4b6",scene:"🌍"}
 ];
 var UNITS=[
-[ /* 小一 */
- [["10以內的數","數字好朋友","🔢🐰","count10"],
+[ /* 小一 南一 */
+ [["數到10","數字好朋友","🔢🐰","count10"],
   ["比長短","長短小隊","📏🦒","lengthCompare"],
-  ["排順序、比多少","數量比較星球","🪐⭐🍓","orderCompare"],
   ["分與合","分分合合魔法屋","🏠✨","splitCombine"],
-  ["方盒、圓罐、球","形狀小鎮","🏠📦🥫⚽","solids1"],
-  ["30以內的數","數字排序河流","🏞️🪵💧","count30"],
-  ["10以內的加法","加法森林","🌳🦊🍎","add10"],
-  ["10以內的減法","減法草原","🌼🤖🌿","sub10"],
-  ["幾點鐘","時間小屋","🏡🕐","clockHour"]],
- [["50以內的數","數字跳跳台","🤖🟦🟩","count50"],
-  ["18以內的加法","加減法寶箱","🧰🔑✨","add18"],
-  ["圖形與分類","顏色分類花園","🌸🌻🦋","shapeClassify"],
+  ["順序和多少","數量比較星球","🪐⭐🍓","orderCompare"],
+  ["數到30","數字排序河流","🏞️🪵💧","count30"],
+  ["加一加","加法森林","🌳🦊🍎","add10"],
+  ["認識形狀","形狀小鎮","🏠📦🥫⚽","shapeIntro1"],
+  ["減一減與加減應用","減法草原","🌼🤖🌿","subAddApp1"],
+  ["讀鐘錶","時間小屋","🏡🕐","clockHour"]],
+ [["數到100","數字迷宮","🧩👣🔢","count100"],
+  ["18以內的加法","加法寶箱","🧰🔑✨","add18"],
+  ["長度","量量看工坊","📏✏️","lengthUnit"],
   ["18以內的減法","寶箱密碼門","🧰🔑🌌","sub18"],
-  ["有多長","量量看工坊","📏✏️","lengthUnit"],
-  ["100以內的數","數字迷宮","🧩👣🔢","count100"],
-  ["認識錢幣","生活應用市集","🏪💰","money1"],
+  ["圖形和形體","圖形花園","🌸🔺🟦","shapeSolid1"],
+  ["幾月幾日","日曆小管家","📅🌞","calendar1"],
+  ["錢幣","生活應用市集","🏪💰","money1"],
   ["二位數的加減","動物配對市集","🐦💰🐰","addSub2d1"],
-  ["幾月幾日星期幾","日曆小管家","📅🌞","calendar1"]]
+  ["做紀錄","紀錄小偵探","📋🔍🍎","record1"]]
 ],
-[ /* 小二 */
- [["200以內的數","數字太空站","🛰️🔢","count200"],
-  ["二位數的直式加減","兩位數加減基地","🌕🚀","addSub2d2"],
-  ["量長度","長度量測工坊","📏✏️🔨","rulerCm"],
-  ["加減關係與應用","加減混合森林","🌲🍎🍐","addSubRelation"],
-  ["面積的大小比較","格子地板大賽","🟩🟩🟩","areaCompare"],
-  ["兩步驟的加減","市集兩步驟任務","🏪🍞🧃","twoStepAddSub"],
-  ["2、5、4、8的乘法","乘法星球先遣隊","🪐✖️","mulSetA"],
-  ["幾時幾分","時鐘挑戰塔","🗼🕒","clockMinute"],
-  ["3、6、9、7的乘法","乘法表工廠","🏭⚙️🔢","mulSetB"],
-  ["容量與重量","容量重量實驗室","🧪⚖️","capacityWeight"]],
- [["1000以內的數","千位數探險隊","🔢🏔️","count1000"],
-  ["三位數的加減","三位數加減基地","🚀➕➖","addSub3d"],
-  ["平面圖形","圖形分類站","🔺🟦⬟","planeShapes"],
-  ["年、月、日","年月日小屋","📅🏡","calendar2"],
-  ["乘法","九九乘法競技場","🏟️✖️","mul2down"],
-  ["兩步驟應用問題","兩步驟挑戰道","🏃🧩","twoStepMixed"],
-  ["公尺和公分","公尺公分量測站","📏🏃","meterCm"],
-  ["分類與立體形體","立體形體展示館","🧊🏛️","classifySolid"],
-  ["分分看","平分小廚房","🍰🍪","sharing"],
-  ["分數","基礎分數島","🏝️🍕","fractionIntro"]]
+[ /* 小二 南一 */
+ [["數到300","數字太空站","🛰️🔢","count300"],
+  ["二位數的加減","兩位數加減基地","🌕🚀","addSub2d2"],
+  ["幾公分","長度量測工坊","📏✏️🔨","rulerCm"],
+  ["加減的關係與應用","加減混合森林","🌲🍎🍐","addSubRelation"],
+  ["容量","水杯實驗室","🥛💧🧪","capacity2"],
+  ["兩步驟的加減","兩步驟小徑","🛤️🍎","twoStepAddSub"],
+  ["2、5、4、8的乘法","乘法火箭站","🚀✖️","mulSetA"],
+  ["幾時幾分","時鐘塔","🕰️⏰","clockMinute"],
+  ["3、6、7、9的乘法","乘法遊樂園","🎡✖️","mulSetB"],
+  ["平面圖形","圖形拼圖島","🧩🔺⬜","planeShapes"]],
+ [["數到1000","千數太空站","🛰️🔢","count1000"],
+  ["加加減減","加減大冒險","➕➖🚀","addSub3d"],
+  ["幾公尺","公尺量測場","📏🏃","meterCm"],
+  ["年月日","日曆城堡","📅🏰","calendar2"],
+  ["0、1、10的乘法","乘法魔法門","🚪✨✖️","mul0110"],
+  ["重量","天平小鎮","⚖️🍉","weight2"],
+  ["兩步驟的計算","計算接力賽","🏃🍫","twoStepMixed"],
+  ["分東西","分享野餐會","🧺🍪","sharing"],
+  ["單位分數","分數蛋糕店","🍰✂️","fractionIntro"],
+  ["面的大小與立體","立體積木城","🧊📦","faceSolid2"]]
 ],
-[ /* 小三 */
- [["10000以內的數","萬位數城市","🏙️🔢","count10000"],
-  ["四位數的加減","四位數加減工廠","🏭➕➖","addSub4d"],
-  ["毫米","毫米精密工坊","📏🔍","mm"],
-  ["乘法","乘法星球","🪐🤖🧊","mul3up"],
-  ["角","角度實驗室","🔬📐","angleIntro"],
-  ["面積","面積格子地板","🟩📐","area3"],
-  ["除法","除法太空港","🚀🛸","div3up"],
-  ["公升和毫升","容量補給站","🧃💧","literMl"],
-  ["分數","分數島嶼","🏝️🍰","fraction3up"]],
- [["分數的加減","分數加減基地","🏕️🍕","fracAddSubSame"],
-  ["除法","除法配對站","📦🚀","div3down"],
-  ["尋找規律","數列挑戰","🌈🔢✨","pattern3"],
-  ["公斤和公克","重量量測站","⚖️🍎","kgG"],
-  ["小數","小數初階星球","🪐🔢","decimalIntro"],
-  ["圓","圓形幾何站","⭕📐","circleIntro"],
-  ["乘法與除法","乘除混合挑戰","⚔️🪐","mulDivRelation"],
-  ["時間","分段時間任務","🌅☀️🌙","time3down"],
-  ["統計表","統計表中心","📊📋","statTable"]]
+[ /* 小三 南一 */
+ [["數到10000","萬數星球","🪐🔢","count10000"],
+  ["四位數的加減","加減要塞","🏰➕➖","addSub4d"],
+  ["乘法","乘法工廠","🏭✖️","mul3up"],
+  ["幾毫米","毫米實驗室","🔬📏","mm"],
+  ["角、正方形和長方形","角度瞭望台","📐🔭","angleSquare3"],
+  ["除法","除法分隊","➗🍬","div3up"],
+  ["公升和毫升","水量補給站","💧🧴","literMl"],
+  ["分數","分數披薩店","🍕✂️","fraction3up"],
+  ["圓","圓形摩天輪","🎡⭕","circleIntro"]],
+ [["除法","除法探險隊","➗🧭","div3down"],
+  ["找規律","規律偵探社","🔍🔢","pattern3"],
+  ["時間","時間車站","🚉🕐","time3down"],
+  ["兩步驟的計算","計算挑戰塔","🗼🧮","twoStep3"],
+  ["面積","面積花園","🌻🟩","area3"],
+  ["公斤和公克","重量市場","⚖️🍎","kgG"],
+  ["分數的加減","分數果園","🍎🍰","fracAddSubSame"],
+  ["乘除的應用","乘除接力站","✖️➗🏃","mulDivRelation"],
+  ["小數","小數小徑","🔢🌿","decimalIntro"],
+  ["報讀表格","表格情報站","📋📊","statTable"]]
 ],
-[ /* 小四 */
- [["一億以內的數","大數城市","🏙️🏢","bigNumber"],
-  ["整數的乘法","乘法進階工廠","🏭⚙️✖️","mul4up"],
-  ["角度","量角器實驗室","📐🔬","angleDegree"],
-  ["整數的除法","除法進階太空站","🛰️➗","div4up"],
-  ["公里","公里公路任務","🛣️🚗","km"],
-  ["三角形","三角形研究所","🔺🔬","triangleTypes"],
-  ["小數","小數挑戰室","🔢🟧","decimal2"],
-  ["整數四則計算","四則混合廣場","⛲➕✖️","orderOps"],
-  ["分數","分數比較站","🍫⚖️","fraction4up"],
-  ["統計圖","統計圖表中心","📊📈","statChart4"]],
- [["多位數的乘與除","多位數運算工廠","🏭🔢","mulDivBig"],
-  ["四邊形","四邊形分類站","⬟⬡📐","quadrilateral"],
-  ["概數","概數估算站","🎯🔢","approx"],
-  ["數量規律","規律偵探社","🔍🔢","pattern4"],
-  ["小數乘法","小數乘法太空站","🛰️✖️","decimalMulInt"],
-  ["周長與面積","周長面積基地","🟦📐🏗️","perimeterArea4"],
-  ["等值分數","等值分數轉換站","🔄🍰","equivFrac"],
-  ["簡化計算","簡化計算魔法陣","✨🧮","simplifyCalc"],
-  ["時間的計算","時間計算小屋","🕐🧮","timeCalc4"],
-  ["立方公分","積木體積工坊","🧊🧱","cubicCm"]]
+[ /* 小四 南一 */
+ [["一億以內的數","大數城市","🏙️🔢","bigNumber"],
+  ["乘法","乘法發電廠","⚡✖️","mul4up"],
+  ["角度","角度天文台","🔭📐","angleDegree"],
+  ["除法","除法礦場","⛏️➗","div4up"],
+  ["三角形","三角形山脈","⛰️🔺","triangleTypes"],
+  ["分數","分數橋","🌉🍰","fraction4up"],
+  ["數量關係","規律研究所","🔍📈","pattern4"],
+  ["整數四則","四則競技場","🏟️🧮","orderOps"],
+  ["小數","小數車站","🚉🔢","decimal2"],
+  ["長度","公里公路","🛣️🚗","km"]],
+ [["多位數的乘與除","乘除大工廠","🏭✖️➗","mulDivBig"],
+  ["四邊形","四邊形城堡","🏰⬜","quadrilateral"],
+  ["分數的加減和整數倍","分數花園","🌸🍰","fracAddSubMul4"],
+  ["概數","概數瞭望台","🔭🔢","approx"],
+  ["統計圖表","圖表情報站","📊📈","statChart4"],
+  ["小數乘以整數","小數乘法站","🔢✖️","decimalMulInt"],
+  ["周長與面積","周長圍籬場","🌻🟩","perimeterArea4"],
+  ["等值分數","等值分數橋","🌉⚖️","equivFrac"],
+  ["時間的加減","時間月台","🕐🚉","timeCalc4"],
+  ["立方公分","積木倉庫","🧊📦","cubicCm"]]
 ],
-[ /* 小五 */
- [["多位小數與加減","小數加減太空站","🛰️🔢","decimalMulti"],
-  ["因數與公因數","因數探索隊","🔍🔢","factorGcd"],
-  ["倍數與公倍數","倍數星球","🪐🔮","multipleLcm"],
-  ["擴分、約分與通分","通分橋樑工程","🌉🍰","fracExpandReduce"],
-  ["多邊形與扇形","多邊形扇形館","⬟🍕","polygonSector"],
-  ["異分母分數的加減","異分母分數基地","🏕️➕🍕","fracAddSubDiff"],
-  ["線對稱圖形","線對稱鏡子屋","🪞🦋","symmetry"],
-  ["整數四則運算","四則運算競技場","🏟️🧮","orderOps5"],
-  ["面積","面積進階挑戰","🧩📐🏆","area5"],
-  ["柱體、錐體和球","立體圖形展示館","🧊🏛️🔺","solids5"]],
- [["體積","體積計算基地","🧊📐","volume5"],
-  ["分數的計算","分數乘法工坊","🍰✖️","fracCalc5"],
-  ["容積","容積補給站","🧃🧊","capacity5"],
-  ["小數的乘法","小數乘法實驗室","🔬✖️","decimalMul5"],
-  ["大數與折線圖","大數折線圖中心","📈🏙️","bigDataLine"],
-  ["整數、小數除以整數","小數除法站","➗🔢","decimalDivInt"],
-  ["表面積","表面積包裝工廠","📦🎁","surfaceArea5"],
-  ["比率與百分率","百分比星球","🪐💯","percent5"],
-  ["時間的乘除","時間乘除小屋","🕐✖️➗","timeMulDiv"],
-  ["生活中的大單位","大單位地圖任務","🗺️🐘","bigUnits"]]
+[ /* 小五 南一 */
+ [["折線圖","氣溫觀測站","📈🌡️","lineChart5"],
+  ["因數和倍數","因數倍數塔","🗼🔢","factorMultiple5"],
+  ["多邊形","多邊形競技場","⬟🔺","polygon5"],
+  ["擴分、約分和通分","通分橋","🌉🍰","fracExpandReduce"],
+  ["線對稱圖形","鏡子花園","🪞🦋","symmetry"],
+  ["異分母分數的加減","分數營地","🏕️🍕","fracAddSubDiff"],
+  ["整數四則計算","四則計算場","🏟️🧮","orderOps5"],
+  ["平行四邊形、三角形和梯形的面積","面積競技場","🟩🔺","area5"],
+  ["時間的乘除","時間工坊","🕐✖️➗","timeMulDiv"],
+  ["正方體和長方體","立體建築工地","🏗️📦","cubeCuboid5"]],
+ [["分數的計算","分數烘焙坊","🍰✖️","fracCalcNanyi5"],
+  ["數的十進位結構","十進位太空站","🛰️🔢","decimalStructure5"],
+  ["小數的乘法","小數乘法實驗室","🧪🔢","decimalMul5"],
+  ["扇形","扇形摩天輪","🎡🍰","sector5"],
+  ["體積","體積倉庫","📦🧊","volume5"],
+  ["整數、小數除以整數","除法車站","➗🚉","divInt5"],
+  ["生活中的大單位","大單位牧場","🐘🌾","bigUnits"],
+  ["比率和百分率","百分率市集","🏪💯","percent5"],
+  ["容積和容量","水箱實驗室","🧃💧","capacity5"],
+  ["柱體、錐體和球體","立體形體博物館","🏛️🔺⚽","solids5"]]
 ],
-[ /* 小六 */
- [["最大公因數與最小公倍數","公因數公倍數基地","⚖️🔢","gcdLcm6"],
-  ["分數除法","分數除法太空港","🍰➗🚀","fracDiv6"],
-  ["數量關係","數量關係偵探社","🔍📈","quantityRelation"],
-  ["小數除法","小數除法實驗室","🔬➗","decimalDiv6"],
-  ["比與比值","比例控制室","🎛️⚖️","ratio6"],
-  ["圓周長與扇形周長","圓周長測量站","⭕📏","circleCircum"],
-  ["圓面積與扇形面積","圓面積幾何站","⭕📐","circleArea"],
-  ["認識速率","速率賽車場","🏎️💨","speedIntro"],
-  ["放大圖、縮圖與比例尺","比例尺地圖任務","🗺️📏🧭","scale6"]],
- [["小數與分數的計算","分數小數轉換站","🔄🍰🔢","fracDecimalCalc6"],
-  ["速率的應用","速率應用挑戰道","🚗🏃","speedApp"],
-  ["柱體體積與表面積","立體圖形工廠","🏭🧊⚙️","prismVolumeSurface"],
-  ["基準量與比較量","基準量天平站","⚖️🎯","baseCompare"],
-  ["怎樣解題","解題大師挑戰","🧩🏆","problemSolving6"],
-  ["圓形圖","圓形圖統計中心","📊⭕","pieChart6"]]
+[ /* 小六 南一 */
+ [["質因數分解和短除法","質數研究所","🔬🔢","primeFactor6"],
+  ["分數的除法","分數除法站","🍰➗","fracDiv6"],
+  ["小數的除法","小數除法實驗室","🧪➗","decimalDiv6"],
+  ["圓周長和圓面積","圓形競技場","⭕🏟️","circle6"],
+  ["比和比值","比值天平","⚖️🎛️","ratio6"],
+  ["扇形的弧長和面積","扇形天文台","🔭🍰","sector6"],
+  ["速率","速率賽車場","🏎️💨","speed6"],
+  ["數量關係","數量關係研究所","🔍📈","quantityRelation"]],
+ [["四則混合運算","四則混合競技場","🔄🧮","orderOps6"],
+  ["柱體的體積和表面積","柱體建築場","🏗️🧊","prismVolumeSurface"],
+  ["基準量和比較量","基準量天平","⚖️🎯","baseCompare"],
+  ["放大圖、縮圖和比例尺","地圖探險站","🗺️🧭","scale6"],
+  ["怎樣解題","解題挑戰塔","🧩🏆","problemSolving6"],
+  ["圓形圖","圓形圖情報站","🥧📊","pieChart6"]]
 ]
 ];
 var SEM_NAMES=["上學期","下學期"];
@@ -2532,10 +2571,346 @@ function genUnitQuestion(gi,sem,li,qi){
   var key=UNITS[gi][sem][li][3];
   return GEN[key](qi);
 }
+
+/* ===== 南一版新增出題器（原創題目） ===== */
+GEN.shapeIntro1=function(qi){
+  var shapes=[["circle","圓形"],["square","正方形"],["triangle","三角形"],["rect","長方形"]];
+  if(qi%2===1){
+    var solids=[["cube","正方體"],["cuboid","長方體"],["cylinder","圓柱"],["ball","球"]];
+    var t=choice(solids);
+    var opts=shuffle(solids).map(function(x){return{label:"",html:solidSVG(x[0]),value:x[1]};});
+    var ai=0;opts.forEach(function(o,i){if(o.value===t[1])ai=i;});
+    return Q("請點出「"+t[1]+"」","",{options:opts,answer:ai},"答對了！這個立體形體是"+t[1]+"。");
+  }
+  var t2=choice(shapes);
+  var opts2=shuffle(shapes).map(function(x){return{label:"",html:shapeSVG(x[0]),value:x[1]};});
+  var ai2=0;opts2.forEach(function(o,i){if(o.value===t2[1])ai2=i;});
+  return Q("請點出「"+t2[1]+"」","",{options:opts2,answer:ai2},"沒錯，這個平面圖形是"+t2[1]+"。");
+};
+GEN.subAddApp1=function(qi){
+  if(qi%3===0){var a=R(5,10),b=R(1,a-1);
+    return Q("樹上有 "+a+" 隻鳥，飛走了 "+b+" 隻，還剩幾隻？",'<div style="font-size:52px">🌳🐦</div>',
+      numOptions(a-b,{unit:" 隻",min:0}),a+"－"+b+"＝"+(a-b)+"，還剩 "+(a-b)+" 隻。");}
+  if(qi%3===1){var c=R(4,9),d=R(2,9);if(d===c)d=c+1;
+    var big=Math.max(c,d),small=Math.min(c,d);
+    return Q("小安有 "+c+" 顆糖，小樂有 "+d+" 顆糖，誰比較多？多幾顆？",'<div style="font-size:52px">🍬🍬</div>',
+      textOptions((c>d?"小安":"小樂")+"多 "+(big-small)+" 顆",
+        [(c>d?"小樂":"小安")+"多 "+(big-small)+" 顆","一樣多",(c>d?"小安":"小樂")+"多 "+(big+small)+" 顆"]),
+      big+"－"+small+"＝"+(big-small)+"，"+(c>d?"小安":"小樂")+"多 "+(big-small)+" 顆。");}
+  var e=R(3,8),f=R(2,10-e);
+  return Q("盒子裡有 "+e+" 支鉛筆，再放進 "+f+" 支，一共有幾支？",'<div style="font-size:52px">✏️📦</div>',
+    numOptions(e+f,{unit:" 支",min:0,max:12}),e+"＋"+f+"＝"+(e+f)+"，一共有 "+(e+f)+" 支。");
+};
+GEN.shapeSolid1=function(qi){
+  if(qi%3===2){
+    var qs=[["正方形有幾條邊？",4,"正方形有 4 條邊、4 個角。"],
+            ["三角形有幾個角？",3,"三角形有 3 條邊、3 個角。"],
+            ["長方形有幾條邊？",4,"長方形有 4 條邊、4 個角。"]];
+    var q=choice(qs);
+    return Q(q[0],'<div style="font-size:52px">🔺🟦</div>',numOptions(q[1],{min:0,max:8}),q[2]);
+  }
+  return GEN.shapeIntro1(qi);
+};
+GEN.record1=function(qi){
+  var labels=["蘋果","香蕉","橘子"],values=[R(2,9),R(2,9),R(2,9)];
+  var vis=labels.map(function(l,i){return '<div style="font-size:30px;font-weight:900">'+l+"："+repeat("●",values[i])+" "+values[i]+" 個</div>";}).join("");
+  if(qi%2===0){
+    var maxI=values.indexOf(Math.max.apply(null,values));
+    if(values.filter(function(v){return v===values[maxI];}).length===1)
+      return Q("做紀錄後，哪一種水果最多？",vis,
+        textOptions(labels[maxI],labels.filter(function(l){return l!==labels[maxI];})),
+        labels[maxI]+"有 "+values[maxI]+" 個，最多。");
+  }
+  var i1=R(0,2),i2=R(0,2);if(i2===i1)i2=(i1+1)%3;
+  return Q(labels[i1]+"和"+labels[i2]+"合起來有幾個？",vis,
+    numOptions(values[i1]+values[i2],{unit:" 個",min:0}),
+    values[i1]+"＋"+values[i2]+"＝"+(values[i1]+values[i2])+" 個。");
+};
+GEN.count300=function(qi){
+  var h=R(1,2),t=R(0,9),o=R(0,9),n=h*100+t*10+o;
+  if(qi%3===0)return Q(h+" 個百、"+t+" 個十、"+o+" 個一，合起來是多少？",'<div style="font-size:52px">🛰️🔢</div>',
+    numOptions(n,{min:0,max:320}),h*100+"＋"+(t*10)+"＋"+o+"＝"+n+"。");
+  if(qi%3===1){var a=R(105,295),b=R(105,299);if(b===a)b=a+1;
+    return Q(a+" □ "+b+"，□ 裡要填什麼？","",
+      buildOptions(a>b?">":"<",[a>b?"<":">","="],function(v){return v;},3),
+      "先比百位，再比十位、個位，"+a+(a>b?" 比 ":" 比 ")+b+(a>b?" 大":" 小")+"。",{big:true});}
+  var start=R(120,280),step=choice([1,2,5,10]);
+  return Q("找規律："+start+"、"+(start+step)+"、"+(start+2*step)+"、❓，❓是多少？",'<div style="font-size:52px">🔢➡️</div>',
+    numOptions(start+3*step,{step:step}),"每次增加 "+step+"，下一個是 "+(start+3*step)+"。");
+};
+GEN.capacity2=function(qi){
+  if(qi%3===2){
+    var cups=R(3,8);
+    return Q("一壺水可以倒滿 "+cups+" 杯，一杯水可以倒滿 2 小杯，這壺水可以倒滿幾小杯？",'<div style="font-size:52px">🫖🥛</div>',
+      numOptions(cups*2,{unit:" 小杯",min:0}),cups+"×2＝"+(cups*2)+" 小杯。");
+  }
+  var p1=choice([30,50,70]),p2=choice([30,50,70,90]);if(p2===p1)p2=p1===90?70:p1+20;
+  var ans=p1>p2?"甲杯":"乙杯";
+  return Q("哪一杯裝的水比較多？",jugSVG(p1,"甲杯")+jugSVG(p2,"乙杯"),
+    textOptions(ans,[ans==="甲杯"?"乙杯":"甲杯","一樣多"]),
+    "同樣的杯子，水位比較高的裝得比較多，是"+ans+"。");
+};
+GEN.weight2=function(qi){
+  if(qi%3===2){
+    var one=R(2,5),k=R(3,6);
+    return Q("1 個蘋果和 "+one+" 個橘子一樣重，"+k+" 個蘋果和幾個橘子一樣重？",'<div style="font-size:52px">🍎🍊⚖️</div>',
+      numOptions(one*k,{unit:" 個",min:0}),k+"×"+one+"＝"+(one*k)+" 個橘子。");
+  }
+  var items=[["🍎","蘋果"],["🍉","西瓜"],["✏️","鉛筆"],["🎒","書包"],["🪶","羽毛"],["🧱","磚頭"]];
+  var heavy=choice([items[1],items[3],items[5]]),light=choice([items[0],items[2],items[4]]);
+  var leftHeavy=Math.random()<0.5;
+  return Q("天平哪一邊比較重？",
+    balanceSVG(leftHeavy?heavy[0]:light[0],leftHeavy?light[0]:heavy[0],leftHeavy?-1:1),
+    textOptions(leftHeavy?"左邊":"右邊",[leftHeavy?"右邊":"左邊","一樣重"]),
+    "天平往下沉的那邊比較重，"+heavy[1]+"比"+light[1]+"重。");
+};
+GEN.mul0110=function(qi){
+  var pairs=[[0,R(2,9)],[R(2,9),0],[1,R(2,9)],[R(2,9),1],[10,R(2,9)],[R(2,9),10]];
+  var pr=choice(pairs);
+  return Q(pr[0]+" × "+pr[1]+" ＝ ？",'<div style="font-size:52px">🚪✨✖️</div>',
+    numOptions(pr[0]*pr[1],{min:0,extra:[pr[0]+pr[1]]}),
+    (pr[0]===0||pr[1]===0)?"任何數乘以 0，答案都是 0。":
+    (pr[0]===1||pr[1]===1)?"任何數乘以 1，答案還是自己。":
+    "10 的乘法，答案就是在另一個數後面加一個 0。",{big:true});
+};
+GEN.faceSolid2=function(qi){
+  if(qi%3===0){
+    var a=R(3,8),b=R(3,8);if(b===a)b=a+1;
+    var vis='<div style="display:flex;gap:24px;justify-content:center;align-items:flex-end">'
+      +'<div><div style="background:#3d7bff;width:'+(a*16)+'px;height:'+(a*16)+'px;border-radius:8px"></div><div style="font-weight:900">甲面</div></div>'
+      +'<div><div style="background:#ff7a59;width:'+(b*16)+'px;height:'+(b*16)+'px;border-radius:8px"></div><div style="font-weight:900">乙面</div></div></div>';
+    var ans=a>b?"甲面":"乙面";
+    return Q("哪一個面的面積比較大？",vis,textOptions(ans,[ans==="甲面"?"乙面":"甲面","一樣大"]),
+      "把兩個面疊在一起比，"+ans+"比較大。");
+  }
+  if(qi%3===1){
+    var qs=[["正方體有幾個面？",6],["長方體有幾個面？",6],["圓柱有幾個面？",3]];
+    var q=choice(qs);
+    return Q(q[0],'<div style="font-size:52px">🧊📦</div>',numOptions(q[1],{unit:" 個",min:0,max:10}),
+      q[0].replace("有幾個面？","")+"有 "+q[1]+" 個面。");
+  }
+  var solids=[["cube","正方體"],["cuboid","長方體"],["cylinder","圓柱"],["ball","球"]];
+  var t=choice(solids);
+  var opts=shuffle(solids).map(function(x){return{label:"",html:solidSVG(x[0]),value:x[1]};});
+  var ai=0;opts.forEach(function(o,i){if(o.value===t[1])ai=i;});
+  return Q("請點出「"+t[1]+"」","",{options:opts,answer:ai},"答對了！這個立體形體是"+t[1]+"。");
+};
+GEN.angleSquare3=function(qi){
+  if(qi%3===2){
+    var qs=[["正方形的四條邊有什麼關係？","四條邊都一樣長",["對邊一樣長","四條邊都不一樣長"]],
+            ["長方形的對邊有什麼關係？","對邊一樣長",["四條邊都一樣長","對邊不一樣長"]],
+            ["正方形有幾個直角？","4 個",["2 個","3 個"]],
+            ["長方形有幾個直角？","4 個",["2 個","3 個"]]];
+    var q=choice(qs);
+    return Q(q[0],'<div style="font-size:52px">📐🟦</div>',textOptions(q[1],q[2]),
+      "正方形四邊等長，長方形對邊等長，兩者都有 4 個直角。");
+  }
+  return GEN.angleIntro(qi);
+};
+GEN.twoStep3=function(qi){
+  if(qi%3===0){var a=R(3,9),b=R(4,9),c=R(5,40);
+    return Q("一盒有 "+b+" 顆巧克力，買 "+a+" 盒，又多買 "+c+" 顆，一共幾顆？",'<div style="font-size:52px">🍫🗼</div>',
+      numOptions(a*b+c,{unit:" 顆",step:a}),"先乘再加："+b+"×"+a+"＝"+(a*b)+"，再加 "+c+"，是 "+(a*b+c)+" 顆。");}
+  if(qi%3===1){var per=R(4,9),k=R(3,8),extra=R(2,20),total=per*k+extra;
+    return Q("有 "+total+" 顆糖，平分給 "+k+" 人後還剩 "+extra+" 顆，每人分到幾顆？",'<div style="font-size:52px">🍬➗</div>',
+      numOptions(per,{unit:" 顆",min:1}),"先減掉剩下的："+total+"－"+extra+"＝"+(per*k)+"，再除以 "+k+"，每人 "+per+" 顆。");}
+  var base=R(6,15),times=R(2,5),diff=R(3,20);
+  return Q("小安有 "+base+" 張貼紙，小樂的張數是小安的 "+times+" 倍少 "+diff+" 張，小樂有幾張？",'<div style="font-size:52px">⭐🎴</div>',
+    numOptions(base*times-diff,{unit:" 張",min:0}),base+"×"+times+"－"+diff+"＝"+(base*times-diff)+" 張。");
+};
+GEN.fracAddSubMul4=function(qi){
+  if(qi%3===2){var d=choice([3,4,5,6]),n=R(1,d-1),k=R(2,5);
+    var correct=fracStr(n*k,d);
+    return Q(fracStr(n,d)+" 的 "+k+" 倍是多少？",'<div style="font-size:52px">🌸🍰</div>',
+      buildOptions(correct,[fracStr(n*k+1,d),fracStr(n,d*k),fracStr(n+k,d)].filter(function(f){return f!==correct;}),function(v){return v;}),
+      "分數的整數倍：分子乘以 "+k+"，"+n+"×"+k+"/"+d+"＝"+correct+"。",{big:true});}
+  return GEN.fracAddSubSame(qi);
+};
+GEN.lineChart5=function(qi){
+  var days=["星期一","星期二","星期三","星期四","星期五"];
+  var vals=[R(18,26),R(19,28),R(17,25),R(20,29),R(18,27)];
+  var vis=lineChartSVG(days,vals,"度");
+  if(qi%3===0){
+    var maxI=vals.indexOf(Math.max.apply(null,vals));
+    if(vals.filter(function(v){return v===vals[maxI];}).length>1)vals[maxI]+=3;
+    vis=lineChartSVG(days,vals,"度");
+    return Q("折線圖中，哪一天的氣溫最高？",vis,
+      textOptions(days[maxI],days.filter(function(d){return d!==days[maxI];}).slice(0,3)),
+      "折線圖最高點是"+days[maxI]+"，"+vals[maxI]+" 度，氣溫最高。");
+  }
+  if(qi%3===1){
+    var i=R(0,3),diff=vals[i+1]-vals[i];
+    var ans=diff>0?"上升 "+diff+" 度":diff<0?"下降 "+(-diff)+" 度":"沒有變化";
+    return Q("從"+days[i]+"到"+days[i+1]+"，氣溫怎麼變化？",vis,
+      textOptions(ans,["上升 "+(Math.abs(diff)+2)+" 度","下降 "+(Math.abs(diff)+2)+" 度","沒有變化"].filter(function(x){return x!==ans;})),
+      days[i]+" "+vals[i]+" 度，"+days[i+1]+" "+vals[i+1]+" 度，"+ans+"。");
+  }
+  var labels=["蘋果","香蕉","橘子","葡萄"],values=shuffle([12,18,24,30,36]).slice(0,4);
+  var i1=R(0,3),i2=R(0,3);if(i2===i1)i2=(i1+1)%4;
+  var diff2=Math.abs(values[i1]-values[i2]);
+  return Q("長條圖中，喜歡"+labels[i1]+"和喜歡"+labels[i2]+"的人相差幾人？",barChartSVG(labels,values,"人"),
+    numOptions(diff2,{unit:" 人",min:0,step:6}),
+    labels[i1]+" "+values[i1]+" 人、"+labels[i2]+" "+values[i2]+" 人，相差 "+diff2+" 人。");
+};
+GEN.factorMultiple5=function(qi){
+  if(qi%4===0){var n=choice([12,16,18,20,24,30,36]);
+    var factors=[];for(var i=1;i<=n;i++)if(n%i===0)factors.push(i);
+    var notF=choice([5,7,8,9,10,11,13,14,15].filter(function(x){return n%x!==0;}));
+    var opts=shuffle(factors.slice(0,3).concat([notF]));
+    return Q("下面哪一個不是 "+n+" 的因數？",'<div style="font-size:52px">🗼🔢</div>',
+      buildOptions(notF,factors.slice(0,3),function(v){return ""+v;}),
+      n+" 的因數有 "+factors.join("、")+"，"+notF+" 不能整除 "+n+"。");}
+  if(qi%4===1){var g=choice([4,6,8,9,12]),a=g*R(2,5),b=g*R(3,6);if(a===b)b+=g;
+    return Q(a+" 和 "+b+" 的最大公因數是多少？",'<div style="font-size:52px">🗼🔢</div>',
+      numOptions(gcd(a,b),{min:1,extra:[gcd(a,b)*2]}),"最大公因數是 "+gcd(a,b)+"。");}
+  if(qi%4===2){var g2=choice([3,4,5,6]),a2=g2*R(2,5),b2=g2*R(3,6);if(a2===b2)b2+=g2;
+    return Q(a2+" 和 "+b2+" 的最小公倍數是多少？",'<div style="font-size:52px">🗼🔢</div>',
+      numOptions(lcm(a2,b2),{step:g2,extra:[a2*b2]}),"最小公倍數是 "+lcm(a2,b2)+"。");}
+  var kind=choice([[2,"個位數字是 0、2、4、6、8"],[5,"個位數字是 0 或 5"],[10,"個位數字是 0"]]);
+  var base=R(12,98),num;
+  if(kind[0]===2)num=base*2;else if(kind[0]===5)num=base*5;else num=R(3,30)*10;
+  return Q(num+" 是 "+kind[0]+" 的倍數嗎？為什麼？",'<div style="font-size:52px">🗼🔢</div>',
+    textOptions("是，因為"+kind[1],["不是，因為個位數字不是 1","是，因為它是奇數"]),
+    kind[0]+" 的倍數，"+kind[1]+"，所以 "+num+" 是 "+kind[0]+" 的倍數。");
+};
+GEN.polygon5=function(qi){
+  if(qi%4===0){var sides=R(4,8),sum=(sides-2)*180;
+    return Q(sides+" 邊形的內角和是幾度？",polygonSVG(sides),
+      numOptions(sum,{unit:" 度",step:180,min:0}),
+      sides+" 邊形可以切成 "+(sides-2)+" 個三角形，內角和是 180×"+(sides-2)+"＝"+sum+" 度。");}
+  if(qi%4===1){var s2=choice([5,6,8,10]),each=(s2-2)*180/s2;
+    return Q("正"+s2+"邊形的每個內角是幾度？",polygonSVG(s2,"#e84393"),
+      numOptions(each,{unit:" 度",step:12,min:0}),
+      "內角和 "+((s2-2)*180)+" 度，平分給 "+s2+" 個角，每個是 "+each+" 度。");}
+  if(qi%4===2){var a=R(4,9),b=R(5,10),c=a+b+R(1,4);
+    return Q("三根吸管長 "+a+" 公分、"+b+" 公分、"+c+" 公分，可以圍成三角形嗎？",'<div style="font-size:52px">🥤🔺</div>',
+      textOptions("不可以",["可以","剛好可以"]),
+      "兩邊和 "+a+"＋"+b+"＝"+(a+b)+"，比第三邊 "+c+" 小，圍不成三角形。");}
+  var a1=R(30,80),a2=R(30,80);if(a1+a2>=170)a2=40;
+  return Q("三角形兩個內角是 "+a1+" 度和 "+a2+" 度，第三個角是幾度？",'<div style="font-size:52px">🔺📐</div>',
+    numOptions(180-a1-a2,{unit:" 度",min:0,step:10}),
+    "三角形內角和 180 度，180－"+a1+"－"+a2+"＝"+(180-a1-a2)+" 度。");
+};
+GEN.cubeCuboid5=function(qi){
+  if(qi%3===0){
+    var qs=[["正方體有幾個面、幾條邊、幾個頂點？","6 個面、12 條邊、8 個頂點"],
+            ["長方體有幾個面、幾條邊、幾個頂點？","6 個面、12 條邊、8 個頂點"]];
+    var q=choice(qs);
+    return Q(q[0],solidSVG(q[0].indexOf("正方體")===0?"cube":"cuboid"),
+      textOptions(q[1],["6 個面、8 條邊、12 個頂點","5 個面、12 條邊、8 個頂點","6 個面、12 條邊、6 個頂點"]),
+      "正方體和長方體都有 6 個面、12 條邊、8 個頂點。");
+  }
+  if(qi%3===1){
+    return Q("長方體中，和底面互相垂直的面有幾個？",solidSVG("cuboid"),
+      numOptions(4,{unit:" 個",min:0,max:8}),
+      "長方體前、後、左、右 4 個側面都和底面互相垂直。");
+  }
+  return GEN.surfaceArea5(qi);
+};
+GEN.fracCalcNanyi5=function(qi){
+  if(qi%4===0){var a=R(2,9),b=choice([3,4,5,6,7,8]);if(a%b===0)a+=1;
+    return Q(a+" ÷ "+b+" 用分數表示是多少？",'<div style="font-size:52px">🍰➗</div>',
+      buildOptions(fracStr(a,b),[fracStr(b,a),fracStr(a+1,b),fracStr(a,b+1)].filter(function(f){return f!==fracStr(a,b);}),function(v){return v;}),
+      "整數相除用分數表示："+a+"÷"+b+"＝"+fracStr(a,b)+"。",{big:true});}
+  if(qi%4===3){var d=choice([3,4,5,6]),n=R(1,d-1),k=R(2,4);
+    var correct=fracStr(n,d*k);
+    return Q(fracStr(n,d)+" ÷ "+k+" ＝ ？",'<div style="font-size:52px">🍰➗</div>',
+      buildOptions(correct,[fracStr(n*k,d),fracStr(n+1,d*k),fracStr(n,d+k)].filter(function(f){return f!==correct;}),function(v){return v;}),
+      "分數除以整數，分母乘以整數："+n+"/"+d+"÷"+k+"＝"+correct+"。",{big:true});}
+  return GEN.fracCalc5(qi);
+};
+GEN.decimalStructure5=function(qi){
+  if(qi%4===0){var whole=R(1,9),d1=R(0,9),d2=R(0,9),d3=R(1,9);
+    var num=whole+d1/10+d2/100+d3/1000;
+    return Q("小數 "+decStr(num)+" 的千分位數字是多少？",'<div style="font-size:52px">🛰️🔢</div>',
+      numOptions(d3,{min:0,max:9}),decStr(num)+" 小數點後第三位是千分位，是 "+d3+"。");}
+  if(qi%4===1){var yi=R(12,98),wan=R(1000,9999);
+    return Q(yi+" 億 "+fmtNum(wan)+" 萬，寫成數字是多少？",'<div style="font-size:52px">🛰️🔢</div>',
+      buildOptions(yi*100000000+wan*10000,
+        [yi*10000000+wan*10000,yi*100000000+wan*1000,(yi+1)*100000000+wan*10000],
+        function(v){return fmtNum(v);}),
+      yi+" 億是 "+fmtNum(yi*100000000)+"，"+fmtNum(wan)+" 萬是 "+fmtNum(wan*10000)+"，合起來是 "+fmtNum(yi*100000000+wan*10000)+"。");}
+  if(qi%4===2){var base=choice([1.25,2.5,3.75,4.2,5.6,6.25]),k=choice([10,100,1000]);
+    var res=Math.round(base*k*100)/100;
+    return Q(decStr(base)+" × "+k+" ＝ ？",'<div style="font-size:52px">🛰️🔢</div>',
+      decOptions(res,[res*10,res/10,res+1].filter(function(v){return v>0;})),
+      "乘以 "+k+"，小數點向右移 "+(String(k).length-1)+" 位，答案是 "+decStr(res)+"。",{big:true});}
+  var a=R(105,985)/100,b=R(105,885)/100,isAdd=qi%2===0;
+  if(!isAdd&&b>=a){var t=a;a=b+0.35;b=t;}
+  var res2=round2(isAdd?a+b:a-b);
+  return Q(decStr(a)+(isAdd?" ＋ ":" － ")+decStr(b)+" ＝ ？",'<div style="font-size:52px">🛰️🔢</div>',
+    decOptions(res2,[res2+0.1,res2-0.1,res2+0.01,res2-0.01,res2+1].filter(function(v){return v>0;})),
+    "小數點對齊再計算，答案是 "+decStr(res2)+"。",{big:true});
+};
+GEN.sector5=function(qi){
+  var parts=choice([[2,180],[3,120],[4,90],[6,60]]);
+  if(qi%2===0){
+    return Q("把一個圓平分成 "+parts[0]+" 份，其中的 1 份是幾分之幾圓？圓心角是幾度？",sectorSVG(parts[1]),
+      textOptions(parts[0]+" 分之 1 圓，"+parts[1]+" 度",
+        [parts[0]+" 分之 1 圓，"+(parts[1]+30)+" 度",(parts[0]+1)+" 分之 1 圓，"+parts[1]+" 度"]),
+      "整個圓 360 度，平分成 "+parts[0]+" 份，每份是 "+parts[0]+" 分之 1 圓，圓心角 360÷"+parts[0]+"＝"+parts[1]+" 度。");
+  }
+  var deg=choice([45,60,90,120,180]);
+  return Q("這個扇形的圓心角是幾度？它占整個圓的幾分之幾？",sectorSVG(deg),
+    textOptions(deg+" 度，占 "+fracStr(deg,360),
+      [(deg+30)+" 度，占 "+fracStr(deg+30,360),deg+" 度，占 "+fracStr(deg,180)]),
+    "圓心角 "+deg+" 度，整個圓是 360 度，占 "+deg+"/360＝"+fracStr(deg,360)+"。");
+};
+GEN.divInt5=function(qi){
+  if(qi%2===0){var d=R(2,9),q=R(12,89)/10,a=round2(d*q);
+    return Q(decStr(a)+" ÷ "+d+" ＝ ？",'<div style="font-size:52px">➗🔢</div>',
+      decOptions(q,[q+0.1,q-0.1,q+1,round2(q*10)].filter(function(v){return v>0;})),
+      "小數除以整數，商的小數點要和被除數對齊，答案是 "+decStr(q)+"。",{big:true});}
+  var d2=choice([4,5,8,10,20]),q2=choice([0.25,0.5,0.75,1.5,2.5,3.5]),a2=d2*q2;
+  return Q(a2+" ÷ "+d2+" ＝ ？（商用小數表示）",'<div style="font-size:52px">➗🔢</div>',
+    decOptions(q2,[q2+0.5,q2+1,Math.max(0.1,q2-0.25)]),
+    a2+"÷"+d2+"＝"+decStr(q2)+"，整數除以整數，商可以是小數。",{big:true});
+};
+GEN.primeFactor6=function(qi){
+  if(qi%3===0){
+    var table=[[12,"2×2×3"],[18,"2×3×3"],[20,"2×2×5"],[24,"2×2×2×3"],[30,"2×3×5"],[36,"2×2×3×3"],[42,"2×3×7"],[45,"3×3×5"]];
+    var row=choice(table);
+    var wrongs=shuffle(table.filter(function(r){return r[0]!==row[0];})).slice(0,3).map(function(r){return r[1];});
+    return Q(row[0]+" 的質因數分解是哪一個？",'<div style="font-size:52px">🔬🔢</div>',
+      textOptions(row[1],wrongs),row[0]+"＝"+row[1]+"，每個因數都是質數。",{big:true});
+  }
+  return GEN.gcdLcm6(qi);
+};
+GEN.circle6=function(qi){return qi%2===0?GEN.circleCircum(qi):GEN.circleArea(qi);};
+GEN.sector6=function(qi){
+  var r=choice([5,10,15,20]),deg=choice([90,180,270,60,120]);
+  if(qi%2===0){
+    var arc=round2(2*3.14*r*deg/360);
+    return Q("半徑 "+r+" 公分、圓心角 "+deg+" 度的扇形，弧長約是幾公分？（π 用 3.14）",sectorSVG(deg,r+" 公分"),
+      decOptions(arc,[round2(arc*2),round2(3.14*r),round2(arc+3.14)].filter(function(v){return v>0;})," 公分"),
+      "弧長＝圓周長×"+deg+"/360＝2×3.14×"+r+"×"+fracStr(deg,360)+"≈"+decStr(arc)+" 公分。");
+  }
+  var area=round2(3.14*r*r*deg/360);
+  return Q("半徑 "+r+" 公分、圓心角 "+deg+" 度的扇形，面積約是幾平方公分？（π 用 3.14）",sectorSVG(deg,r+" 公分"),
+    decOptions(area,[round2(area*2),round2(3.14*r*r),round2(area+31.4)].filter(function(v){return v>0;})," 平方公分"),
+    "扇形面積＝圓面積×"+deg+"/360＝3.14×"+r+"×"+r+"×"+fracStr(deg,360)+"≈"+decStr(area)+" 平方公分。");
+};
+GEN.speed6=function(qi){return qi%2===0?GEN.speedIntro(qi):GEN.speedApp(qi);};
+GEN.orderOps6=function(qi){
+  if(qi%3===0){var a=R(3,9),b=R(2,8),c=R(2,6);
+    return Q(a+" × ("+b+" ＋ "+c+") － "+a+" ＝ ？",'<div style="font-size:52px">🔄🧮</div>',
+      numOptions(a*(b+c)-a,{step:a}),"括號先算："+b+"＋"+c+"＝"+(b+c)+"，"+a+"×"+(b+c)+"－"+a+"＝"+(a*(b+c)-a)+"。",{big:true});}
+  if(qi%3===1){var d=choice([2,4,5]),n=R(1,d-1),whole=R(2,6);
+    var val=whole+n/d;
+    return Q(whole+" ＋ "+n+"/"+d+" 用小數表示是多少？",'<div style="font-size:52px">🔄🍰</div>',
+      decOptions(val,[val+0.5,val-0.25,val+1]),
+      n+"/"+d+"＝"+decStr(n/d)+"，"+whole+"＋"+decStr(n/d)+"＝"+decStr(val)+"。",{big:true});}
+  var a2=R(12,48)/10,b2=choice([0.5,0.25,0.2,0.4]),k=R(2,5);
+  var res=round2((a2+b2)*k);
+  return Q("("+decStr(a2)+" ＋ "+decStr(b2)+") × "+k+" ＝ ？",'<div style="font-size:52px">🔄🧮</div>',
+    decOptions(res,[res+1,res-0.5,round2(a2+b2*k)].filter(function(v){return v>0;})),
+    "括號先算："+decStr(a2)+"＋"+decStr(b2)+"＝"+decStr(round2(a2+b2))+"，再乘以 "+k+"，是 "+decStr(res)+"。",{big:true});
+};
+
 /*GEN-END*/
 
-/* ================= 進度保存（康軒單元版新 key） ================= */
-var STORE_KEY="mathAdventureKangxuanV2";
+/* ================= 進度保存（南一版新 key，舊版星星不沿用） ================= */
+var STORE_KEY="mathAdventureNanyiV1";
 var progress={};
 try{progress=JSON.parse(localStorage.getItem(STORE_KEY)||"{}")||{};}catch(e){progress={};}
 function saveProgress(){try{localStorage.setItem(STORE_KEY,JSON.stringify(progress));}catch(e){}}
@@ -3160,6 +3535,16 @@ function finishLevel(){
 }
 
 /* ================= 按鈕與鍵盤 ================= */
+
+/* 科目選單：自然、國語尚未上傳，顯示友善提示不跳頁 */
+document.querySelectorAll("[data-soon]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var n=$("subjectNotice");
+    n.textContent="🚧 「"+btn.getAttribute("data-soon")+"」還在準備中，敬請期待！先玩英文、數學或社會吧 ⭐";
+    n.hidden=false;
+    if(typeof sndClick==="function")sndClick();
+  });
+});
 $("homeBtn").addEventListener("click",function(){sndClick();renderHome();});
 $("mapBackBtn").addEventListener("click",function(){sndClick();renderHome();});
 $("semTab0").addEventListener("click",function(){sndClick();openMap(curGrade,0);});
