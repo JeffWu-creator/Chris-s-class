@@ -35,6 +35,37 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
 
+/* ---------- subject switcher ---------- */
+.subject-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+  padding:10px;margin-bottom:20px;box-shadow:var(--shadow)}
+.subject-item{min-height:58px;border-radius:14px;border:2px solid var(--line);
+  background:var(--paper2);color:var(--ink);text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:8px 10px;font-size:18px;font-weight:900;line-height:1.25;text-align:left}
+.subject-item .s-ico{flex:none;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-family:"Baloo 2","Noto Sans TC",sans-serif;
+  font-size:15px;font-weight:800;background:var(--mustard-soft);color:var(--ink)}
+.subject-item .s-text{display:flex;flex-direction:column}
+.subject-item .s-sub{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.subject-item.current{background:var(--coral);border-color:var(--coral);color:#fff}
+.subject-item.current .s-ico{background:#fff;color:var(--coral)}
+.subject-item.current .s-sub{color:#ffe9e4}
+.subject-item.soon{color:var(--muted);border-style:dashed;cursor:pointer}
+.subject-item.soon .s-ico{background:var(--paper);color:var(--muted);border:2px solid var(--line)}
+.subject-item.soon:hover,.subject-item.soon:focus-visible{border-color:var(--mustard);color:var(--ink)}
+@media (max-width:900px){
+  /* tablet: 3 on the first row, 2 stretched across the second */
+  .subject-nav{grid-template-columns:repeat(6,1fr)}
+  .subject-item{grid-column:span 2}
+  .subject-item:nth-child(4),.subject-item:nth-child(5){grid-column:span 3}
+}
+@media (max-width:560px){
+  .subject-nav{grid-template-columns:repeat(2,1fr)}
+  .subject-item,.subject-item:nth-child(4){grid-column:auto;min-height:56px;font-size:17px;justify-content:flex-start;padding-left:14px}
+  .subject-item:nth-child(5){grid-column:span 2}
+}
+
 /* ---------- header / lesson picker ---------- */
 .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 2px 18px}
 .topbar h1{font-size:clamp(26px,4.5vw,38px);margin:0;line-height:1.2;font-weight:900}
@@ -356,6 +387,36 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
 </head>
 <body>
 <div class="wrap">
+  <!-- 科目切換：數學／自然／社會／國語資料夾上傳後，把該科目的 button 改成
+       <a class="subject-item" href="math/">（自然 science/、社會 social/、國語 chinese/），
+       並把「即將推出」改成科目英文名，即可啟用。 -->
+  <nav class="subject-nav" aria-label="科目切換">
+    <span class="subject-item current" aria-current="page">
+      <span class="s-ico" aria-hidden="true">Aa</span>
+      <span class="s-text">英文<span class="s-sub">目前科目 · ENGLISH</span></span>
+    </span>
+    <button type="button" class="subject-item soon" data-subject="數學" data-href="math/">
+      <span class="s-ico" aria-hidden="true">123</span>
+      <span class="s-text">數學<span class="s-sub">即將推出</span></span>
+    </button>
+    <button type="button" class="subject-item soon" data-subject="自然" data-href="science/">
+      <span class="s-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4"/><path d="M11 3v6.2L5.6 18a2 2 0 0 0 1.8 3h9.2a2 2 0 0 0 1.8-3L13 9.2V3"/><path d="M8 15h8"/></svg>
+      </span>
+      <span class="s-text">自然<span class="s-sub">即將推出</span></span>
+    </button>
+    <button type="button" class="subject-item soon" data-subject="社會" data-href="social/">
+      <span class="s-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10.5V18M9.5 10.5V18M14.5 10.5V18M19 10.5V18"/><path d="M3.5 20.5h17"/></svg>
+      </span>
+      <span class="s-text">社會<span class="s-sub">即將推出</span></span>
+    </button>
+    <button type="button" class="subject-item soon" data-subject="國語" data-href="chinese/">
+      <span class="s-ico" aria-hidden="true">字</span>
+      <span class="s-text">國語<span class="s-sub">即將推出</span></span>
+    </button>
+  </nav>
+
   <header class="topbar">
     <div>
       <h1>今天想上哪一課？<span class="en"> Let's learn!</span></h1>
@@ -2281,6 +2342,14 @@ function switchTab(name){
 }
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); });
+});
+
+/* Subject switcher: subjects whose folder is not uploaded yet stay on this
+   page with a friendly note instead of linking to a missing math/ etc. */
+document.querySelectorAll(".subject-item.soon").forEach(function(item){
+  item.addEventListener("click", function(){
+    showToast(item.getAttribute("data-subject") + "即將推出，先把英文學好，敬請期待！");
+  });
 });
 
 renderPicker();
