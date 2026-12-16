@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>臺灣時空古蹟修復師｜五年級社會 RPG</title>
+<title>臺灣古蹟修復師｜五年級社會期中・期末特訓</title>
 <style>
   * { box-sizing: border-box; }
   :root{
@@ -26,6 +26,7 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   .wrap{ max-width:1060px; margin:0 auto; padding:10px 14px 28px; }
+  button{ font-family:inherit; }
 
   /* ---------- 科目切換選單 ---------- */
   .subjects{
@@ -38,7 +39,6 @@
     min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid var(--line);
     background:#fff; color:var(--ink); font-size:16px; font-weight:700;
     display:inline-flex; align-items:center; gap:6px; text-decoration:none; cursor:pointer;
-    font-family:inherit;
   }
   .subj small{ font-size:12px; font-weight:700; color:#a08c5f; }
   .subj.current{ background:var(--brick); border-color:var(--brick); color:#fff; cursor:default; }
@@ -46,19 +46,30 @@
   .subj.soon{ color:#9a8f7a; background:#faf6ec; }
   a.subj:hover{ border-color:var(--gold); }
 
-  /* ---------- 標題與狀態列 ---------- */
+  /* ---------- 標題、模式列與狀態列 ---------- */
   .titlebar{ text-align:center; margin:14px 0 10px; }
   .titlebar h1{ margin:0; font-size:clamp(26px,5vw,40px); letter-spacing:2px; color:#7a3b1e; }
   .titlebar p{ margin:4px 0 0; color:#8a6d3b; font-weight:700; font-size:15px; }
-  .status{
-    display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin-bottom:12px;
+  .mode-row{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    margin-bottom:10px;
   }
+  .mode-pill{
+    display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px;
+    background:#7a3b1e; color:#ffe9bd; font-weight:900; font-size:16px; letter-spacing:1px;
+  }
+  .home-btn{
+    min-height:44px; padding:8px 20px; border-radius:999px; border:3px solid #d9c9a3;
+    background:#fff; color:#8a6d3b; font-size:16px; font-weight:900; cursor:pointer;
+  }
+  .home-btn:hover{ border-color:var(--gold); }
+  .status{ display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin-bottom:12px; }
   .status .box{
     background:var(--card); border:2px solid var(--line); border-radius:14px;
     padding:8px 14px; display:flex; align-items:center; gap:10px; min-height:56px;
     box-shadow:0 4px 12px rgba(80,55,20,.08);
   }
-  .status .place{ flex:1 1 220px; }
+  .status .place{ flex:1 1 200px; }
   .status .cap{ font-size:12px; font-weight:800; color:#a08c5f; letter-spacing:1px; }
   .status .val{ font-size:18px; font-weight:800; }
   .hearts{ font-size:24px; letter-spacing:3px; line-height:1; }
@@ -66,6 +77,7 @@
   .hearts .off{ color:#ddd3bd; }
   .hearts .pop{ display:inline-block; animation:heartpop .5s ease; }
   @keyframes heartpop{ 40%{ transform:scale(1.5) rotate(-14deg);} }
+  .crack-val{ font-size:20px; font-weight:900; color:#8a5a12; }
   .toolbox{ flex:1 1 260px; }
   .tools{ display:flex; gap:8px; }
   .tool{
@@ -123,7 +135,7 @@
   .restore-meter .bar{ width:130px; height:12px; background:#eadfc2; border-radius:99px; margin-top:4px; overflow:hidden; }
   .restore-meter .fill{ height:100%; width:0; background:linear-gradient(90deg,var(--gold),#ffd76e); border-radius:99px; transition:width .8s ease; }
 
-  /* ---------- 對話框 ---------- */
+  /* ---------- 對話框與互動區 ---------- */
   .dialog{
     margin-top:12px; background:var(--paper); border:3px solid #d9c9a3; border-radius:20px;
     box-shadow:var(--shadow); padding:16px 18px 18px; position:relative;
@@ -150,12 +162,16 @@
   }
   .knowledge.show{ display:block; }
   .knowledge b{ color:#2f6b2f; }
-  .choices{ display:grid; gap:10px; margin-top:14px; }
+  .knowledge .confuse{ display:block; margin-top:6px; color:#8a5a12; font-weight:700; }
+  #interaction{ margin-top:14px; }
+  #interaction.locked{ pointer-events:none; opacity:.75; }
+  #interaction:empty{ margin-top:0; }
+  .choices{ display:grid; gap:10px; }
   .choice{
     min-height:56px; text-align:left; font-size:18px; font-weight:700; line-height:1.45;
-    font-family:inherit; color:var(--ink); background:#fff; border:3px solid #cdbb90;
+    color:var(--ink); background:#fff; border:3px solid #cdbb90;
     border-radius:14px; padding:12px 16px; cursor:pointer; display:flex; gap:12px; align-items:center;
-    transition:border-color .15s, background .15s, transform .1s;
+    transition:border-color .15s, background .15s, transform .1s; width:100%;
   }
   .choice .key{
     flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:#f3e6c8; color:#8a6d3b;
@@ -166,42 +182,154 @@
   .choice:disabled{ cursor:default; opacity:.55; }
   .choice.wrong{ border-color:#d98a8a; background:#fdecec; text-decoration:line-through; }
   .choice.right{ border-color:var(--green); background:#e7f4e4; opacity:1; }
+  .inter-note{ font-size:16px; font-weight:800; color:#8a6d3b; margin:0 0 10px; line-height:1.6; }
   .next-row{ display:none; margin-top:14px; text-align:right; }
   .next-row.show{ display:block; }
   .big-btn{
-    min-height:56px; padding:12px 30px; font-size:19px; font-weight:900; font-family:inherit;
+    min-height:56px; padding:12px 30px; font-size:19px; font-weight:900;
     color:#fff; background:linear-gradient(180deg,#d96c3f,#b5502f); border:none; border-radius:999px;
     cursor:pointer; box-shadow:0 6px 16px rgba(181,80,47,.4); letter-spacing:1px;
   }
   .big-btn:hover{ filter:brightness(1.07); }
   .big-btn.teal{ background:linear-gradient(180deg,#1f9a94,#177e7a); box-shadow:0 6px 16px rgba(23,126,122,.4); }
+  .big-btn.purple{ background:linear-gradient(180deg,#8f6fc0,#7a5aa6); box-shadow:0 6px 16px rgba(122,90,166,.4); }
   .big-btn.ghost{ background:#fff; color:#8a6d3b; border:3px solid #d9c9a3; box-shadow:none; }
   .tap-hint{ font-size:13px; color:#b3a37f; font-weight:700; margin-top:8px; }
 
-  /* ---------- 覆蓋畫面（序章／體力耗盡／證書） ---------- */
+  /* 地圖點擊 */
+  .map-box{
+    position:relative; border:3px solid #9fc6d8; border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg,#a8d8ea,#7fb8d4); aspect-ratio:4/3; max-height:460px; width:100%;
+  }
+  .map-box svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .map-zone{
+    position:absolute; transform:translate(-50%,-50%); min-height:44px; min-width:44px;
+    padding:8px 14px; border-radius:999px; border:3px solid rgba(255,255,255,.9);
+    background:rgba(46,111,183,.82); color:#fff; font-size:16px; font-weight:900;
+    cursor:pointer; letter-spacing:1px; box-shadow:0 4px 12px rgba(0,0,0,.25); z-index:2;
+  }
+  .map-zone:hover{ background:rgba(46,111,183,1); }
+  .map-zone.wrong{ background:#b0a58e; text-decoration:line-through; opacity:.75; }
+  .map-zone.right{ background:var(--green); border-color:#ffd76e; }
+  .map-zone.island{ background:rgba(76,154,76,.9); padding:10px 16px; }
+  .map-zone:disabled{ cursor:default; }
+
+  /* 分類 */
+  .card-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .card-chip{
+    min-height:52px; padding:10px 16px; border-radius:14px; border:3px solid #cdbb90;
+    background:#fff; font-size:17px; font-weight:800; color:var(--ink); cursor:pointer; line-height:1.4;
+  }
+  .card-chip.selected{ border-color:var(--gold); background:#fff3d6; box-shadow:0 0 0 3px #ffd76e; }
+  .card-chip.done{ display:none; }
+  .bins{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .bin{
+    min-height:110px; border-radius:16px; border:3px dashed #b3a37f; background:#faf6ec;
+    padding:12px; cursor:pointer; text-align:left; width:100%; color:var(--ink);
+  }
+  .bin:hover{ border-color:var(--gold); }
+  .bin .bin-title{ font-size:18px; font-weight:900; display:block; margin-bottom:8px; }
+  .bin .bin-sub{ font-size:14px; font-weight:700; color:#8a6d3b; display:block; margin-bottom:8px; }
+  .bin-items{ display:grid; gap:6px; }
+  .bin-item{
+    background:#e7f4e4; border:2px solid #9ccc8f; border-radius:10px; padding:7px 10px;
+    font-size:15px; font-weight:800; line-height:1.4;
+  }
+
+  /* 配對 */
+  .match-grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:12px; }
+  .match-col{ display:grid; gap:10px; align-content:start; }
+  .match-btn{
+    min-height:52px; padding:10px 14px; border-radius:14px; border:3px solid #cdbb90;
+    background:#fff; font-size:17px; font-weight:800; color:var(--ink); cursor:pointer;
+    line-height:1.45; text-align:left; width:100%;
+  }
+  .match-btn.selected{ border-color:var(--gold); background:#fff3d6; box-shadow:0 0 0 3px #ffd76e; }
+  .match-btn.done{ border-color:var(--green); background:#e7f4e4; opacity:.85; cursor:default; }
+  .match-btn:disabled{ cursor:default; }
+
+  /* 排序 */
+  .order-list{ display:grid; gap:10px; }
+  .order-btn{
+    min-height:56px; padding:12px 16px; border-radius:14px; border:3px solid #cdbb90;
+    background:#fff; font-size:17px; font-weight:800; color:var(--ink); cursor:pointer;
+    line-height:1.5; text-align:left; width:100%; display:flex; gap:12px; align-items:center;
+  }
+  .order-btn .num{
+    flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:#f3e6c8; color:#8a6d3b;
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:17px;
+  }
+  .order-btn.done{ border-color:var(--green); background:#e7f4e4; cursor:default; }
+  .order-btn.done .num{ background:var(--green); color:#fff; }
+  .order-btn.shake{ animation:npcshake .45s ease; }
+
+  /* 文獻找碴 */
+  .spot-text{
+    background:#fff8e8; border:3px solid var(--gold); border-radius:16px; padding:18px;
+    font-size:clamp(19px,3vw,23px); line-height:2.1; font-weight:700;
+  }
+  .spot-phrase{
+    min-height:44px; padding:4px 12px; margin:0 2px; border-radius:10px;
+    border:3px dashed var(--red); background:#fdecec; color:#8e2f24;
+    font-size:inherit; font-weight:900; cursor:pointer; vertical-align:middle;
+  }
+  .spot-phrase.selected{ background:#ffd9d2; box-shadow:0 0 0 3px #f2a49a; }
+  .spot-phrase.fixed{
+    border:3px solid var(--green); background:#e7f4e4; color:#2f6b2f; cursor:default;
+  }
+  .replace-row{ display:grid; gap:10px; margin-top:14px; }
+
+  /* 氣候圖 */
+  .chart-box{
+    background:#fff; border:3px solid #cdbb90; border-radius:16px; padding:14px 10px 6px;
+    margin-bottom:14px;
+  }
+  .chart-box svg{ width:100%; height:auto; display:block; }
+  .chart-cap{ text-align:center; font-size:15px; font-weight:800; color:#8a6d3b; padding:4px 8px 10px; line-height:1.6; }
+
+  /* ---------- 覆蓋畫面（社會首頁／體力耗盡／證書） ---------- */
   .overlay{
-    position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+    position:fixed; inset:0; z-index:50; display:none; align-items:flex-start; justify-content:center;
     background:rgba(45,32,18,.55); padding:16px; overflow-y:auto;
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   .overlay.show{ display:flex; }
   .panel{
     background:var(--paper); border:3px solid #d9c9a3; border-radius:22px; box-shadow:var(--shadow);
-    max-width:640px; width:100%; padding:26px 26px 24px; text-align:center; margin:auto;
+    max-width:760px; width:100%; padding:26px 26px 24px; text-align:center; margin:auto;
   }
   .panel h2{ margin:0 0 10px; font-size:clamp(23px,4.5vw,30px); color:#7a3b1e; letter-spacing:1px; }
   .panel p{ font-size:18px; line-height:1.75; margin:8px 0; }
-  .panel .mission{
-    text-align:left; background:#fff; border:2px dashed var(--gold); border-radius:14px;
-    padding:12px 16px; font-size:17px; line-height:1.7; margin:14px 0;
-  }
   .name-input{
-    width:100%; min-height:58px; font-size:21px; font-weight:800; text-align:center;
-    font-family:inherit; color:var(--ink); border:3px solid #cdbb90; border-radius:14px;
-    padding:10px 14px; background:#fff; margin:10px 0 16px;
+    width:100%; max-width:420px; min-height:58px; font-size:21px; font-weight:800; text-align:center;
+    color:var(--ink); border:3px solid #cdbb90; border-radius:14px;
+    padding:10px 14px; background:#fff; margin:10px auto 16px; display:block;
   }
   .name-input:focus{ outline:3px solid #ffd76e; border-color:var(--gold); }
+  .mode-cards{ display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:left; margin-top:6px; }
+  .mode-card{
+    background:#fff; border:3px solid var(--line); border-radius:18px; padding:18px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .mode-card.mid{ border-top:10px solid var(--teal); }
+  .mode-card.fin{ border-top:10px solid var(--purple); }
+  .mode-card h3{ margin:0; font-size:22px; color:#7a3b1e; line-height:1.4; }
+  .mode-card .range{ font-size:16px; font-weight:800; color:#8a6d3b; line-height:1.6; }
+  .mode-card ul{ margin:2px 0; padding-left:20px; font-size:15px; line-height:1.75; font-weight:600; }
+  .mode-card .progress-note{
+    font-size:15px; font-weight:900; color:#177e7a; background:#eef7f5;
+    border-radius:10px; padding:8px 12px; line-height:1.5;
+  }
+  .mode-card.fin .progress-note{ color:#7a5aa6; background:#f3eef9; }
+  .mode-card .spacer{ flex:1; }
+  .mode-card .big-btn{ width:100%; }
+  .restart-btn{
+    min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid #d9c9a3;
+    background:#fff; color:#8a6d3b; font-size:15px; font-weight:900; cursor:pointer; width:100%;
+  }
+  .restart-btn.confirm{ border-color:var(--red); color:var(--red); background:#fdecec; }
   .panel .btn-col{ display:grid; gap:10px; justify-items:center; }
-  .panel .btn-col .big-btn{ width:100%; max-width:380px; }
+  .panel .btn-col .big-btn{ width:100%; max-width:420px; }
   .cert{
     border:4px double var(--gold); border-radius:16px; background:linear-gradient(180deg,#fffdf4,#fff6dd);
     padding:20px 18px 64px; margin:14px 0; position:relative;
@@ -218,6 +346,11 @@
     line-height:78px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffd76e,#e9a13b);
     box-shadow:0 8px 20px rgba(233,161,59,.5); margin:6px 0;
   }
+  .perfect-banner{
+    display:none; margin:10px auto 2px; max-width:460px; background:linear-gradient(180deg,#ffd76e,#e9a13b);
+    color:#6b4405; font-size:20px; font-weight:900; border-radius:999px; padding:10px 18px; letter-spacing:1px;
+  }
+  .perfect-banner.show{ display:block; }
   .review{ text-align:left; margin:14px 0 4px; display:grid; gap:10px; }
   .review .unit{ background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 16px; }
   .review .unit h3{ margin:0 0 4px; font-size:18px; color:#7a3b1e; }
@@ -242,9 +375,14 @@
     .restore-meter .bar{ width:96px; }
     .chapter-tag{ max-width:56%; font-size:13px; line-height:1.45; }
     .restore-meter{ font-size:13px; padding:6px 10px; }
+    .mode-cards{ grid-template-columns:1fr; }
+    .bins{ grid-template-columns:1fr; }
+    .match-grid{ grid-template-columns:0.85fr 1.3fr; gap:8px; }
+    .match-btn{ font-size:15px; padding:9px 10px; }
+    .panel{ padding:20px 16px; }
   }
   @media (prefers-reduced-motion:reduce){
-    .sparkles path,.hearts .pop,.tool.just-got,.npc.bounce,.npc.shake{ animation:none !important; }
+    .sparkles path,.hearts .pop,.tool.just-got,.npc.bounce,.npc.shake,.order-btn.shake{ animation:none !important; }
     .scene,.cracks,.fog,.restore-meter .fill{ transition:none; }
   }
 </style>
@@ -263,15 +401,20 @@
   </nav>
 
   <div class="titlebar">
-    <h1>🏯 臺灣時空古蹟修復師</h1>
-    <p>五年級社會・康軒版五上　跟著 NPC 一起修復臺灣的歷史現場！</p>
+    <h1>🏯 臺灣古蹟修復師</h1>
+    <p>五年級社會・康軒版五上　期中考與期末考分開特訓，跟著 NPC 修復臺灣的歷史現場！</p>
+  </div>
+
+  <div class="mode-row">
+    <span class="mode-pill" id="modePill">社會首頁・請選擇複習範圍</span>
+    <button type="button" class="home-btn" id="homeBtn">🏠 回社會首頁換範圍</button>
   </div>
 
   <!-- 狀態列 -->
   <div class="status">
     <div class="box place">
       <div>
-        <div class="cap">目前修復地點</div>
+        <div class="cap" id="placeCap">目前關卡</div>
         <div class="val" id="placeVal">文化資產局總部</div>
       </div>
     </div>
@@ -279,6 +422,12 @@
       <div>
         <div class="cap">修復體力</div>
         <div class="hearts" id="hearts" aria-label="體力愛心"></div>
+      </div>
+    </div>
+    <div class="box">
+      <div>
+        <div class="cap">錯題裂痕數</div>
+        <div class="crack-val" id="crackVal">⚡ 0</div>
       </div>
     </div>
     <div class="box toolbox">
@@ -292,7 +441,7 @@
   <!-- 中央舞台 -->
   <section class="stage" aria-label="古蹟現場">
     <div class="scene" id="scene"></div>
-    <div class="chapter-tag" id="chapterTag">序章</div>
+    <div class="chapter-tag" id="chapterTag">社會首頁</div>
     <div class="restore-meter">
       <span id="restoreLabel">修復進度 0%</span>
       <div class="bar"><div class="fill" id="restoreFill"></div></div>
@@ -306,32 +455,56 @@
     <div class="dialog-text" id="dialogText" aria-live="polite" title="點一下可以跳過逐字顯示"></div>
     <div class="hint-line" id="hintLine"></div>
     <div class="knowledge" id="knowledge"></div>
-    <div class="choices" id="choices"></div>
+    <div id="interaction"></div>
     <div class="next-row" id="nextRow">
       <button type="button" class="big-btn" id="nextBtn">繼續 ▶</button>
     </div>
-    <div class="tap-hint">小提示：對話逐字出現時，點一下對話框就能直接看完整句。</div>
+    <div class="tap-hint">小提示：對話逐字出現時，點一下對話框就能直接看完整句。所有操作用點按完成，不用拖曳。</div>
   </section>
 
-  <footer>依 108 課綱康軒版國小社會五上四大單元設計・對話與題目皆為原創編寫<br>進度會保存在這台裝置上，下次打開可以接著玩。</footer>
+  <footer>依 108 課綱康軒版國小社會五上單元重點設計・對話與題目皆為原創編寫<br>期中考與期末考的進度會分開保存在這台裝置上，下次打開可以接著玩。</footer>
 </div>
 
-<!-- 序章 -->
-<div class="overlay show" id="prologueOverlay">
+<!-- 社會首頁：選擇複習範圍 -->
+<div class="overlay show" id="homeOverlay">
   <div class="panel">
-    <h2>📜 緊急修復任務</h2>
-    <p>文化資產局傳來消息：臺灣有四處珍貴的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>背著工具箱出發，邊修復邊解開歷史與地理的謎題！</p>
-    <div class="mission">
-      🗺️ 任務路線：臺南熱蘭遮城 → 臺東卑南遺址 → 基隆聖薩爾瓦多城遺址 → 古蹟保護總部<br>
-      ❤️ 體力有 5 顆愛心，答錯會扣 1 顆，但 NPC 會給你課本線索提示。<br>
-      🧰 每修好一站，就能蒐集一件修復道具。
-    </div>
-    <label for="nameInput" style="font-weight:800;font-size:18px;">先告訴大家你的修復師名字：</label>
+    <h2>🗺️ 社會科複習任務</h2>
+    <p>文化資產局傳來消息：臺灣的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>出發修復。先選這次要複習的考試範圍，兩個模式的愛心、錯題裂痕、工具箱和證書都分開記錄喔！</p>
+    <label for="nameInput" style="font-weight:800;font-size:18px;">先告訴大家你的修復師名字（兩個模式共用）：</label>
     <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="例如：小修、阿哲、晴晴" autocomplete="off">
-    <div class="btn-col">
-      <button type="button" class="big-btn" id="startBtn">接受任務，出發修復！</button>
-      <button type="button" class="big-btn teal" id="continueBtn" style="display:none;">繼續上次的修復進度</button>
+    <div class="mode-cards">
+      <div class="mode-card mid">
+        <h3>📗 期中考複習</h3>
+        <div class="range">《臺灣古蹟修復師：期中考特訓篇》<br>第 1 單元 臺灣我的家＋第 2 單元 臺灣的自然環境與生活</div>
+        <ul>
+          <li>地理位置地圖點擊、經緯度與半球</li>
+          <li>社會規範雙欄分類、文化資產保存法</li>
+          <li>五大地形配對、河川特徵</li>
+          <li>氣候圖判讀、季風與防災</li>
+          <li>最後進「古蹟裂痕修補密室」重做錯題</li>
+        </ul>
+        <div class="progress-note" id="midProgress">尚未開始</div>
+        <div class="spacer"></div>
+        <button type="button" class="big-btn teal" id="midStartBtn">開始期中考特訓</button>
+        <button type="button" class="restart-btn" id="midRestartBtn" style="display:none;">重新開始期中考模式</button>
+      </div>
+      <div class="mode-card fin">
+        <h3>📕 期末考複習</h3>
+        <div class="range">《臺灣古蹟修復師：期末考特訓篇》<br>第 3 單元 尋根探源話臺灣＋第 4 單元 大航海時代的臺灣</div>
+        <ul>
+          <li>史前時代時間軸排序、文字記載分界</li>
+          <li>原住民族文化配對、分布與生態規範</li>
+          <li>荷西時期文獻找碴、雙城比較</li>
+          <li>鄭氏時期建設分類、文教與貿易</li>
+          <li>最後進「歷史時間軸修復密室」重做錯題</li>
+        </ul>
+        <div class="progress-note" id="finProgress">尚未開始</div>
+        <div class="spacer"></div>
+        <button type="button" class="big-btn purple" id="finStartBtn">開始期末考特訓</button>
+        <button type="button" class="restart-btn" id="finRestartBtn" style="display:none;">重新開始期末考模式</button>
+      </div>
     </div>
+    <p style="font-size:15px;color:#8a6d3b;font-weight:700;">❤️ 每個模式有 5 顆愛心，答錯扣 1 顆並留下一道錯題裂痕，NPC 會給課本線索提示；8 題結束後，要把錯題在密室裡重新答對才能領證書。</p>
   </div>
 </div>
 
@@ -339,9 +512,10 @@
 <div class="overlay" id="tiredOverlay">
   <div class="panel">
     <h2>💤 體力耗盡，修復暫停</h2>
-    <p id="tiredText">修復師先坐下來喝口水、看看課本線索，補充好體力再重新挑戰這一章吧！</p>
+    <p id="tiredText">修復師先坐下來喝口水、回想一下課本線索，補充好體力再重新挑戰吧！</p>
     <div class="btn-col">
-      <button type="button" class="big-btn teal" id="refillBtn">補充體力，重新挑戰本章</button>
+      <button type="button" class="big-btn teal" id="refillBtn">補充體力，重新挑戰</button>
+      <button type="button" class="big-btn ghost" id="tiredHomeBtn">先回社會首頁休息</button>
     </div>
   </div>
 </div>
@@ -349,18 +523,20 @@
 <!-- 結算證書 -->
 <div class="overlay" id="certOverlay">
   <div class="panel">
-    <h2>🎉 四座古蹟全部修復完成！</h2>
+    <h2 id="certTitle">🎉 修復完成！</h2>
+    <div class="perfect-banner" id="perfectBanner"></div>
     <div class="cert">
-      <div style="font-weight:900;letter-spacing:4px;color:#8a6d3b;">特級古蹟修復師證書</div>
+      <div style="font-weight:900;letter-spacing:4px;color:#8a6d3b;" id="certHeading">特級古蹟修復師證書</div>
       <div class="grade" id="gradeBadge">S</div>
       <div class="who" id="certName">修復師</div>
       <p id="certText" style="margin:6px 0 0;"></p>
       <div class="seal">文資局<br>認證</div>
     </div>
-    <h2 style="font-size:21px;text-align:left;">📚 本次修復學到的四大單元重點</h2>
+    <h2 style="font-size:21px;text-align:left;" id="reviewHeading">📚 本次複習重點回顧</h2>
     <div class="review" id="reviewList"></div>
     <div class="btn-col" style="margin-top:16px;">
-      <button type="button" class="big-btn" id="againBtn">重新開始，再修復一次</button>
+      <button type="button" class="big-btn" id="certHomeBtn">回社會首頁，換另一個範圍</button>
+      <button type="button" class="big-btn ghost" id="againBtn">重新挑戰本模式</button>
     </div>
   </div>
 </div>
@@ -370,20 +546,13 @@
 <script>
 "use strict";
 /* ============================================================
-   《臺灣時空古蹟修復師》
-   依 108 課綱康軒版國小社會五上四大單元原創編寫：
-   第1單元 臺灣我的家／第2單元 臺灣的自然環境與生活
-   第3單元 尋根探源話臺灣／第4單元 大航海時代的臺灣
+   《臺灣古蹟修復師》期中考特訓篇＋期末考特訓篇
+   依 108 課綱康軒版國小社會五上單元重點原創編寫：
+   期中考：第1單元 臺灣我的家／第2單元 臺灣的自然環境與生活
+   期末考：第3單元 尋根探源話臺灣／第4單元 大航海時代的臺灣
    ============================================================ */
-var SAVE_KEY = "taiwan-heritage-restorer-v1";
+var NAME_KEY = "taiwan-restorer-name-v1";
 var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-var TOOLS = [
-  { icon:"🗡️", name:"紅磚修復刀" },
-  { icon:"🖌️", name:"考古小毛刷" },
-  { icon:"🛡️", name:"防潮防護罩" },
-  { icon:"🏅", name:"金牌修復師執照" }
-];
 
 /* ---------- 場景 SVG（原創插畫） ---------- */
 function sparklesSVG(){
@@ -408,61 +577,48 @@ function fogSVG(){
 }
 
 var SCENES = {
-  /* 第一章 熱蘭遮城 */
   castle:
     '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="臺南熱蘭遮城紅磚城牆">'
     + '<rect width="900" height="440" fill="#a8d8ea"/><circle cx="790" cy="70" r="42" fill="#ffe28a"/>'
     + '<ellipse cx="150" cy="70" rx="90" ry="26" fill="#ffffff" opacity=".85"/><ellipse cx="480" cy="50" rx="110" ry="24" fill="#ffffff" opacity=".7"/>'
     + '<rect y="330" width="900" height="110" fill="#7fb069"/><rect y="330" width="900" height="18" fill="#95c47e"/>'
     + '<rect x="0" y="300" width="900" height="34" fill="#5fa8c9"/><path d="M0 316 Q60 306 120 316 T240 316 T360 316 T480 316 T600 316 T720 316 T840 316 T960 316" fill="none" stroke="#dff3fb" stroke-width="5"/>'
-    /* 城堡主體 */
     + '<g><polygon points="300,330 330,180 570,180 600,330" fill="#b5502f"/>'
     + '<rect x="330" y="150" width="240" height="42" fill="#a04527"/>'
     + '<rect x="340" y="122" width="34" height="34" fill="#a04527"/><rect x="398" y="122" width="34" height="34" fill="#a04527"/>'
     + '<rect x="456" y="122" width="34" height="34" fill="#a04527"/><rect x="514" y="122" width="34" height="34" fill="#a04527"/>'
     + '<polygon points="450,60 450,122 512,92" fill="#e23b4e"/><rect x="444" y="56" width="8" height="70" fill="#6b4a2a"/>'
-    /* 磚紋 */
     + '<g stroke="#8f3a20" stroke-width="3" opacity=".65">'
     + '<path d="M322 225 H578 M315 262 H586 M308 298 H593"/>'
     + '<path d="M390 192 V225 M470 192 V225 M350 225 V262 M430 225 V262 M520 225 V262 M385 262 V298 M475 262 V298 M420 298 V330 M510 298 V330"/></g>'
-    /* 拱門與窗 */
     + '<path d="M415 330 V268 a35 35 0 0 1 70 0 V330 Z" fill="#4a2c17"/>'
     + '<rect x="362" y="205" width="30" height="44" rx="14" fill="#3d2b1a"/><rect x="508" y="205" width="30" height="44" rx="14" fill="#3d2b1a"/>'
-    /* 稜堡 */
     + '<polygon points="238,330 300,238 330,330" fill="#9c4526"/><polygon points="662,330 600,238 570,330" fill="#9c4526"/></g>'
-    /* 樹與船 */
     + '<g><rect x="118" y="268" width="14" height="62" fill="#6b4a2a"/><circle cx="125" cy="240" r="46" fill="#4c9a4c"/><circle cx="92" cy="262" r="30" fill="#5cab5c"/></g>'
     + '<g><polygon points="700,318 790,318 768,340 718,340" fill="#8a5a33"/><rect x="738" y="262" width="7" height="58" fill="#6b4a2a"/><polygon points="745,264 745,312 786,312" fill="#fff6dd"/></g>'
     + cracksSVG(["M360 190 l22 34 l-14 30 l24 36","M545 200 l-20 32 l16 28 l-18 34","M450 196 l10 30 l-16 26"])
     + fogSVG() + sparklesSVG() + '</svg>',
 
-  /* 第二章 卑南遺址 */
   dig:
     '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="臺東卑南遺址考古挖掘現場">'
     + '<rect width="900" height="440" fill="#bfe3d8"/><circle cx="110" cy="66" r="40" fill="#ffe28a"/>'
     + '<polygon points="0,300 220,150 430,300" fill="#6fa287"/><polygon points="330,300 580,120 840,300" fill="#598a70"/>'
     + '<polygon points="520,168 580,120 645,168 610,158 580,176 550,158" fill="#ffffff" opacity=".85"/>'
     + '<rect y="292" width="900" height="148" fill="#c9a06a"/>'
-    /* 土層 */
     + '<rect x="250" y="300" width="430" height="118" rx="10" fill="#a97c4c"/>'
     + '<path d="M250 332 H680 M250 366 H680 M250 396 H680" stroke="#8a6238" stroke-width="6"/>'
     + '<g fill="#e8dcc4"><circle cx="310" cy="318" r="7"/><circle cx="560" cy="350" r="8"/><circle cx="640" cy="382" r="7"/><circle cx="380" cy="384" r="6"/></g>'
-    /* 石板棺 */
     + '<g><polygon points="400,392 540,392 528,344 412,344" fill="#7d8590"/><polygon points="400,392 412,344 448,344 440,392" fill="#98a2ad"/>'
     + '<path d="M412 344 H528 M448 344 L440 392 M492 344 L496 392" stroke="#5d666f" stroke-width="4" fill="none"/></g>'
-    /* 立石 */
     + '<g fill="#8b95a1"><polygon points="150,330 168,238 196,232 204,330"/><polygon points="720,330 736,252 762,246 770,330"/></g>'
     + '<g stroke="#6d7680" stroke-width="4" fill="none"><path d="M168 250 L188 300 M736 262 L754 308"/></g>'
-    /* 陶罐與玉玦 */
     + '<g><path d="M268 330 q-16-34 6-48 h22 q22 14 6 48 Z" fill="#c96f3f"/><rect x="272" y="274" width="26" height="10" rx="4" fill="#a8552c"/></g>'
     + '<g><circle cx="618" cy="318" r="17" fill="none" stroke="#3f9e7a" stroke-width="9"/></g>'
-    /* 挖掘工具與旗 */
     + '<g><rect x="96" y="330" width="10" height="66" fill="#8a5a33" transform="rotate(18 100 360)"/><polygon points="118,392 142,392 130,420" fill="#b9c2cc"/></g>'
     + '<g><rect x="806" y="268" width="6" height="70" fill="#6b4a2a"/><polygon points="812,268 812,294 848,281" fill="#e9a13b"/></g>'
     + cracksSVG(["M470 300 l14 26 l-10 22","M300 306 l16 24 l-8 20","M640 310 l-14 24 l10 20"])
     + fogSVG() + sparklesSVG() + '</svg>',
 
-  /* 第三章 聖薩爾瓦多城遺址（基隆海岸） */
   coast:
     '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="基隆和平島聖薩爾瓦多城遺址與海岸">'
     + '<rect width="900" height="440" fill="#9fc6d8"/><circle cx="800" cy="62" r="34" fill="#f4e3b2"/>'
@@ -471,45 +627,86 @@ var SCENES = {
     + '<g fill="none" stroke="#cfe9f5" stroke-width="6" stroke-linecap="round">'
     + '<path d="M30 330 q30-16 60 0 t60 0 t60 0"/><path d="M560 356 q30-16 60 0 t60 0 t60 0"/>'
     + '<path d="M180 392 q30-16 60 0 t60 0 t60 0"/><path d="M680 404 q30-16 60 0 t60 0"/></g>'
-    /* 岩岸與石牆遺跡 */
     + '<polygon points="120,320 300,238 640,238 790,320 760,344 160,344" fill="#8b95a1"/>'
     + '<g><polygon points="330,244 360,168 560,168 592,244" fill="#a7b0ba"/>'
     + '<rect x="352" y="140" width="216" height="34" fill="#98a2ad"/>'
     + '<rect x="362" y="114" width="30" height="30" fill="#98a2ad"/><rect x="424" y="114" width="30" height="30" fill="#98a2ad"/><rect x="486" y="114" width="30" height="30" fill="#98a2ad"/>'
     + '<g stroke="#79838e" stroke-width="3" opacity=".8"><path d="M348 202 H576 M340 226 H584"/><path d="M420 174 V202 M500 174 V202 M385 202 V226 M465 202 V226 M540 202 V226"/></g>'
     + '<path d="M432 244 V206 a28 28 0 0 1 56 0 V244 Z" fill="#43505c"/></g>'
-    /* 燈塔 */
     + '<g><polygon points="700,320 716,214 744,214 760,320" fill="#ffffff"/><polygon points="708,268 752,268 756,292 704,292" fill="#e23b4e"/>'
     + '<rect x="714" y="188" width="32" height="28" fill="#ffd76e"/><polygon points="708,188 752,188 730,164" fill="#43505c"/></g>'
-    /* 雨絲 */
     + '<g stroke="#dff3fb" stroke-width="4" stroke-linecap="round" opacity=".75">'
     + '<path d="M120 120 l-14 34 M220 100 l-14 34 M640 110 l-14 34 M730 130 l-14 34 M90 190 l-14 34 M820 190 l-14 34"/></g>'
-    /* 風向箭頭 */
     + '<g><path d="M96 150 H196" stroke="#e23b4e" stroke-width="8" stroke-linecap="round"/><polygon points="196,134 196,166 232,150" fill="#e23b4e"/></g>'
     + cracksSVG(["M392 176 l18 28 l-12 26","M528 180 l-16 26 l12 24","M462 150 l8 24 l-12 20"])
     + fogSVG() + sparklesSVG() + '</svg>',
 
-  /* 第四章 古蹟保護總部 */
   hq:
     '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="古蹟保護總部與臺灣地圖">'
     + '<rect width="900" height="440" fill="#cfe6f2"/><circle cx="96" cy="64" r="38" fill="#ffe28a"/>'
     + '<ellipse cx="700" cy="60" rx="120" ry="26" fill="#ffffff" opacity=".85"/>'
     + '<rect y="344" width="900" height="96" fill="#8fbf7f"/>'
-    /* 總部建築 */
     + '<g><rect x="300" y="196" width="300" height="150" fill="#f3e2c2"/>'
     + '<polygon points="278,196 450,120 622,196" fill="#b5502f"/>'
     + '<rect x="330" y="222" width="34" height="124" fill="#e3cda3"/><rect x="536" y="222" width="34" height="124" fill="#e3cda3"/>'
     + '<rect x="412" y="252" width="76" height="94" rx="8" fill="#6b4a2a"/><circle cx="474" cy="300" r="6" fill="#ffd76e"/>'
     + '<rect x="376" y="222" width="40" height="40" rx="6" fill="#9fd4e8"/><rect x="484" y="222" width="40" height="40" rx="6" fill="#9fd4e8"/>'
     + '<rect x="392" y="160" width="116" height="34" rx="8" fill="#7a3b1e"/>'
-    + '<text x="450" y="184" text-anchor="middle" font-size="21" font-weight="900" fill="#ffe9bd" font-family="inherit">文資總部</text></g>'
-    /* 臺灣島形（簡化原創輪廓） */
+    + '<text x="450" y="184" text-anchor="middle" font-size="21" font-weight="900" fill="#ffe9bd">文資總部</text></g>'
     + '<g><path d="M742 92 q34 10 30 52 q-3 34 -18 62 q-12 24 -26 52 q-10 20 -24 8 q-12-10 -6-44 q5-30 -2-58 q-6-26 6-48 q14-26 40-24 Z" fill="#4c9a4c" stroke="#2f6b2f" stroke-width="4"/>'
     + '<circle cx="736" cy="150" r="9" fill="#e23b4e"/><circle cx="716" cy="226" r="9" fill="#e9a13b"/></g>'
-    /* 樹與旗 */
     + '<g><rect x="168" y="282" width="14" height="64" fill="#6b4a2a"/><circle cx="175" cy="252" r="48" fill="#4c9a4c"/><circle cx="140" cy="276" r="30" fill="#5cab5c"/></g>'
     + '<g><rect x="446" y="66" width="8" height="58" fill="#6b4a2a"/><polygon points="454,68 454,96 500,82" fill="#177e7a"/></g>'
     + cracksSVG(["M348 230 l16 30 l-10 28","M552 236 l-14 28 l10 26"])
+    + fogSVG() + sparklesSVG() + '</svg>',
+
+  terrain:
+    '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="臺灣五大地形：山地丘陵台地平原盆地">'
+    + '<rect width="900" height="440" fill="#cfe6f2"/><circle cx="96" cy="62" r="38" fill="#ffe28a"/>'
+    + '<ellipse cx="640" cy="56" rx="120" ry="24" fill="#ffffff" opacity=".85"/>'
+    /* 山地 */
+    + '<polygon points="40,350 200,110 360,350" fill="#598a70"/>'
+    + '<polygon points="160,168 200,110 242,168 218,156 200,176 182,156" fill="#ffffff"/>'
+    /* 丘陵 */
+    + '<path d="M300 350 Q380 240 460 320 Q520 260 580 350 Z" fill="#7fb069"/>'
+    /* 台地 */
+    + '<polygon points="540,350 570,268 700,268 730,350" fill="#c9a06a"/>'
+    /* 盆地與平原 */
+    + '<path d="M690 350 Q730 292 770 330 Q810 292 850 350 Z" fill="#95c47e"/>'
+    + '<rect y="348" width="900" height="92" fill="#a8d18a"/>'
+    + '<path d="M200 350 Q320 392 470 378 T820 392" fill="none" stroke="#5fa8c9" stroke-width="14" stroke-linecap="round"/>'
+    /* 聚落小屋 */
+    + '<g><rect x="612" y="224" width="46" height="34" fill="#fff6dd"/><polygon points="604,224 635,200 666,224" fill="#b5502f"/></g>'
+    + '<g><rect x="742" y="316" width="38" height="28" fill="#fff6dd"/><polygon points="736,316 761,296 786,316" fill="#b5502f"/></g>'
+    + '<g><rect x="120" y="368" width="40" height="30" fill="#fff6dd"/><polygon points="114,368 140,346 166,368" fill="#177e7a"/></g>'
+    + '<g font-size="24" font-weight="900" fill="#43505c">'
+    + '<text x="168" y="300">山地</text><text x="420" y="300">丘陵</text>'
+    + '<text x="606" y="318">台地</text><text x="736" y="372">盆地</text><text x="330" y="424">平原</text></g>'
+    + cracksSVG(["M196 190 l16 30 l-10 28","M620 276 l12 26 l-8 22"])
+    + fogSVG() + sparklesSVG() + '</svg>',
+
+  village:
+    '<svg viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="原住民族文化村與拼板舟">'
+    + '<rect width="900" height="440" fill="#bfe3d8"/><circle cx="800" cy="66" r="40" fill="#ffe28a"/>'
+    + '<polygon points="0,320 240,150 470,320" fill="#6fa287"/><polygon points="420,320 660,130 900,320" fill="#598a70"/>'
+    + '<rect y="312" width="900" height="128" fill="#7fb069"/>'
+    /* 石板屋 */
+    + '<g><polygon points="330,350 370,262 540,262 580,350" fill="#8b95a1"/>'
+    + '<polygon points="318,266 455,208 592,266" fill="#6d7680"/>'
+    + '<g stroke="#79838e" stroke-width="3"><path d="M352 300 H560 M342 326 H570"/></g>'
+    + '<rect x="428" y="296" width="54" height="54" rx="6" fill="#43505c"/></g>'
+    /* 拼板舟 */
+    + '<g><path d="M96 386 Q200 356 320 386 Q300 416 208 416 Q116 416 96 386Z" fill="#c0392b"/>'
+    + '<path d="M110 388 Q208 366 306 388" fill="none" stroke="#ffffff" stroke-width="6"/>'
+    + '<circle cx="150" cy="398" r="8" fill="#ffd76e"/><circle cx="208" cy="402" r="8" fill="#ffd76e"/><circle cx="266" cy="398" r="8" fill="#ffd76e"/></g>'
+    /* 織布架 */
+    + '<g><rect x="676" y="268" width="10" height="88" fill="#6b4a2a"/><rect x="778" y="268" width="10" height="88" fill="#6b4a2a"/>'
+    + '<rect x="676" y="268" width="112" height="10" fill="#6b4a2a"/>'
+    + '<g><rect x="686" y="278" width="92" height="58" fill="#e23b4e"/>'
+    + '<path d="M686 296 H778 M686 314 H778" stroke="#ffd76e" stroke-width="7"/>'
+    + '<path d="M706 278 V336 M732 278 V336 M758 278 V336" stroke="#ffffff" stroke-width="4" opacity=".7"/></g></g>'
+    + '<g><rect x="150" y="272" width="14" height="62" fill="#6b4a2a"/><circle cx="157" cy="244" r="44" fill="#4c9a4c"/></g>'
+    + cracksSVG(["M420 276 l14 26 l-10 24","M512 282 l-12 24 l10 22"])
     + fogSVG() + sparklesSVG() + '</svg>'
 };
 
@@ -543,228 +740,467 @@ function npcSVG(cfg, mood){
     + '<path d="M78 202 L100 232 L122 202 L112 196 H88 Z" fill="#ffffff" opacity=".9"/>'
     + '<circle cx="100" cy="98" r="60" fill="'+cfg.skin+'"/>'
     + '<circle cx="52" cy="112" r="11" fill="#f6b8a0" opacity=".8"/><circle cx="148" cy="112" r="11" fill="#f6b8a0" opacity=".8"/>'
-    + extra
-    + brows + eyes + mouth
+    + extra + brows + eyes + mouth
     + '<path d="M100 100 q6 10 -2 16" fill="none" stroke="#d99a76" stroke-width="4" stroke-linecap="round"/>'
     + hat + '</svg>';
 }
+</script>
 
-/* ---------- 章節與題目（原創對話與題目） ---------- */
-var CHAPTERS = [
-{
-  place:"臺南・熱蘭遮城（安平古堡）",
-  tag:"第一章｜臺南熱蘭遮城",
-  unit:"第 4 單元 大航海時代的臺灣",
-  scene:"castle",
-  npc:{ name:"安平老爺爺", color:"#b5502f", skin:"#f2c49b", hat:"straw", beard:true },
-  intro:[
-    "哎呀，{name}修復師，你終於來了！我是守護這面老城牆的安平老爺爺。",
-    "這座紅磚城堡位在臺南安平，現在大家叫它「安平古堡」。可是你看，城牆出現了好多裂痕，還被迷霧包圍著……",
-    "修復之前，我得先確認你懂它的身世。答對問題，裂痕就會慢慢消失喔！"
+<script>
+"use strict";
+/* ---------- 期中考模式資料（第 1、2 單元） ---------- */
+var MIDTERM = {
+  id:"midterm",
+  title:"臺灣古蹟修復師：期中考特訓篇",
+  pill:"📗 期中考複習・第 1、2 單元",
+  placeCap:"目前關卡",
+  saveKey:"taiwan-restorer-midterm-v1",
+  reviewRoom:"古蹟裂痕修補密室",
+  perfectTitle:"🏆 滿分金獎・期中考特訓全對！",
+  tools:[
+    { icon:"🧭", name:"航海羅盤" },
+    { icon:"🛡️", name:"巡守徽章" },
+    { icon:"📐", name:"地形測量尺" },
+    { icon:"☂️", name:"防潮防護罩" }
   ],
-  questions:[
-    {
-      prompt:"第一道修復難題：這座城堡是 17 世紀由哪一國人建造的？當時他們從大員出口到海外的招牌商品又是什麼？",
-      choices:[
-        "西班牙人建造的，出口茶葉和樟腦",
-        "荷蘭人建造的，出口鹿皮和用甘蔗做的糖",
-        "葡萄牙人建造的，出口稻米和煤炭"
-      ],
-      answer:1,
-      hint:"課本線索：1624 年來到大員（今天臺南安平一帶）築城的，是來自歐洲、很會做海上貿易的荷蘭人；他們向原住民族收購一種動物皮外銷到日本，也鼓勵漢人種甘蔗。",
-      knowledge:"17 世紀大航海時代，荷蘭東印度公司在 1624 年來到大員建造熱蘭遮城，作為貿易和行政的中心。當時臺灣出口的鹿皮深受日本商人喜愛，漢人種植甘蔗製成的糖也賣到海外，臺灣因此被捲入世界貿易的網絡中。",
-      tool:0
-    },
-    {
-      prompt:"很好，城牆亮起來了！再問你：後來這座城堡改名為「安平鎮」，是因為哪一位人物打敗荷蘭人、接手經營臺灣？",
-      choices:[
-        "鄭成功率軍來臺，迫使荷蘭人離開，並以此地為中心展開建設",
-        "西班牙人從基隆南下，接收了這座城堡",
-        "葡萄牙水手經過時，順手幫城堡改了名字"
-      ],
-      answer:0,
-      hint:"課本線索：1661 年率領船隊從鹿耳門進入臺江內海、圍攻熱蘭遮城近九個月的人物，後來被稱為「國姓爺」。",
-      knowledge:"1662 年，鄭成功迫使荷蘭人投降離開臺灣，將熱蘭遮城改稱「安平鎮」，並以這裡為行政中心，推行屯田、建設地方。臺灣的歷史也從荷蘭統治時期，進入鄭氏政權時期。",
-      tool:-1
-    }
+  reviewNpc:{ name:"文資局陳局長", color:"#7a5aa6", skin:"#f2c49b", hat:"bun", tie:true },
+  reviewUnits:[
+    { title:"第 1 單元｜臺灣我的家", body:"臺灣位在歐亞大陸與太平洋交界、東亞島弧中段，介於東北亞與東南亞之間，是海上交通要道；位在北半球、東半球，北回歸線通過中南部（嘉義、花蓮一帶）。社會規範包括風俗習慣、道德、宗教與法律；法律具有強制力，保護古蹟有《文化資產保存法》把關。" },
+    { title:"第 2 單元｜臺灣的自然環境與生活", body:"臺灣地形有山地、丘陵、台地、平原、盆地，聚落多分布在平原與盆地。河川坡陡流急、多東西分流，流量受降雨影響大。冬天東北季風讓北部、東部多雨，夏天吹西南季風，中南部夏雨冬乾，夏秋要防颱風，做好水土保持與防災。" }
   ],
-  done:"太好了，熱蘭遮城修復完成，紅磚城牆在陽光下閃閃發亮！{name}，下一站要前往臺東，那裡埋著更古老的秘密……"
-},
-{
-  place:"臺東・卑南遺址",
-  tag:"第二章｜臺東卑南遺址",
-  unit:"第 3 單元 尋根探源話臺灣",
-  scene:"dig",
-  npc:{ name:"考古學家林博士", color:"#177e7a", skin:"#f6cfae", hat:"cap", glasses:true },
-  intro:[
-    "{name}，歡迎來到臺東卑南遺址！我是林博士，正在小心地挖掘土層。",
-    "你看，我們出土了石板棺、磨得很光滑的石器，還有陶罐和玉飾。可是迷霧讓這些文物看不清楚，需要你幫忙判斷它們的年代。",
-    "拿起小毛刷，輕輕刷開泥土，回答我的問題吧！"
-  ],
-  questions:[
-    {
-      prompt:"石板棺和磨製石器一起出土，還發現了農耕工具和大型聚落的痕跡。這代表卑南遺址屬於史前時代的哪個時期？",
-      choices:[
-        "舊石器時代，人們只靠打製石器採集和狩獵，還不會農耕",
-        "鐵器時代，人們已經會煉鐵，打造鐵製農具",
-        "新石器時代，人們會磨製石器、製作陶器，開始農耕並定居下來"
-      ],
-      answer:2,
-      hint:"課本線索：判斷關鍵在工具的作法——把石頭「磨」得光滑銳利、會做陶器、開始種田定居，是新石器時代的生活樣貌。",
-      knowledge:"卑南遺址是臺灣東部重要的新石器時代遺址，距今約 5300 到 2300 年前。這裡出土大量石板棺、磨製石器、陶器和精美玉器，還有排列整齊的家屋，顯示當時的人已經農耕、定居，形成有組織的聚落。",
-      tool:1
-    },
-    {
-      prompt:"文物拼湊完成了！林博士接著問：原住民族長久以來如何順應自然環境、守護生態，讓資源生生不息？",
-      choices:[
-        "想獵多少就獵多少，把山林的樹木全部砍掉蓋房子",
-        "依季節和規範限制獵捕與採集，尊重山林，讓動植物有時間繁衍恢復",
-        "把所有土地都鋪成水泥地，就不會有野獸來破壞了"
-      ],
-      answer:1,
-      hint:"課本線索：想想蘭嶼達悟族只在飛魚季捕飛魚、許多族群訂下狩獵禁忌與季節規範——這些規矩是為了保護什麼？",
-      knowledge:"原住民族的生活智慧是「與環境共存」：例如達悟族只在飛魚季捕撈飛魚並遵守禁忌，許多族群也限制狩獵的種類和季節、讓土地休養。順應自然、節制取用，資源才能永續利用。",
-      tool:-1
-    }
-  ],
-  done:"卑南遺址的文物在陽光下閃著光，石板棺和玉器都修復完成了！{name}，下一站往北走，去基隆海邊看看那座沉睡在地下的城堡。"
-},
-{
-  place:"基隆・聖薩爾瓦多城遺址",
-  tag:"第三章｜基隆聖薩爾瓦多城遺址",
-  unit:"第 2 單元 臺灣的自然環境與生活",
-  scene:"coast",
-  npc:{ name:"氣象與環境工程師小海", color:"#2e6fb7", skin:"#eebd93", hat:"helmet" },
-  intro:[
-    "{name}，你來得正好！我是駐守海邊的工程師小海。這裡是基隆和平島，腳下埋著西班牙人在 1626 年建造的聖薩爾瓦多城遺址。",
-    "可是你看，石牆長年被風雨侵蝕，潮濕又風化。想修復它，得先搞懂臺灣北部的氣候脾氣。",
-    "海風正呼呼地吹，你準備好回答氣候謎題了嗎？"
-  ],
-  questions:[
-    {
-      prompt:"冬天時，基隆的石牆總是被帶著水氣的強風吹得又濕又冷。臺灣北部冬天主要受到哪一種季風影響，常常下雨？",
-      choices:[
-        "西南季風，冬天從海洋吹來，北部因此乾燥晴朗",
-        "東北季風，冬天迎風面的北部和東部經常陰雨綿綿",
-        "西北季風，冬天只吹在高山上，海邊完全不受影響"
-      ],
-      answer:1,
-      hint:"課本線索：臺灣冬天吹的是從東北方來的季風；基隆位在迎風面，雨下得特別多，還被稱為「雨港」。",
-      knowledge:"臺灣的氣候受季風影響：冬天吹東北季風，北部和東部是迎風面，經常下雨，基隆因此有「雨港」之稱；夏天則吹西南季風。了解季風方向，就能幫古蹟做好防潮保護。",
-      tool:2
-    },
-    {
-      prompt:"防潮罩裝好了！但夏、秋兩季還有更猛的考驗：颱風常帶來強風豪雨。我們應該如何做好水土保持與古蹟防災？",
-      choices:[
-        "把山坡的樹都砍掉，雨水就能直接流走，不會積水",
-        "颱風來的時候跑到海邊看浪，順便檢查石牆",
-        "平時維護坡地植被、清理排水溝，颱風前固定設施並關注氣象警報"
-      ],
-      answer:2,
-      hint:"課本線索：植物的根能抓住土壤，排水暢通能減少積水；面對颱風，事前準備和留意警報最重要。",
-      knowledge:"夏、秋兩季是臺灣的颱風季，颱風帶來強風豪雨，可能造成淹水、土石流。做好水土保持（保護植被、不亂開發山坡地）、清理排水、提前防颱準備，才能減少災害，也保護珍貴的古蹟。",
-      tool:-1
-    }
-  ],
-  done:"石牆乾爽又堅固，聖薩爾瓦多城遺址修復完成！{name}，最後一站回到古蹟保護總部，局長好像有緊急事情找你……"
-},
-{
-  place:"古蹟保護總部",
-  tag:"第四章｜古蹟保護總部危機",
-  unit:"第 1 單元 臺灣我的家",
-  scene:"hq",
-  npc:{ name:"文資局陳局長", color:"#7a5aa6", skin:"#f2c49b", hat:"bun", tie:true },
-  intro:[
-    "{name}修復師，你回來得太好了！我是文資局陳局長，總部剛收到一個令人心痛的消息……",
-    "有遊客在一座國定古蹟的牆壁上刻字留念，寫下「到此一遊」。這種行為，我們該怎麼看待呢？",
-    "這是最後的考驗，答對了，你就能拿到金牌修復師執照！"
-  ],
-  questions:[
-    {
-      prompt:"在國定古蹟牆壁上刻字留念，違反了哪一種社會規範？",
-      choices:[
-        "只是違反道德，大家勸一勸、唸一唸就好，不會有任何處罰",
-        "違反具有強制力的法律——《文化資產保存法》，依法會受到處罰",
-        "違反風俗習慣，就像過年沒吃團圓飯一樣"
-      ],
-      answer:1,
-      hint:"課本線索：社會規範有風俗習慣、道德、宗教和法律等種類；其中由國家制定、具有強制力、違反會受處罰的，是哪一種？",
-      knowledge:"法律是具有強制力的社會規範。臺灣的古蹟依主管機關分為國定、直轄市定和縣（市）定三類；刻字、塗鴉會毀損古蹟的歷史與文化價值，違反《文化資產保存法》，依法會受到處罰。保護古蹟不只是道德勸說，更是法律責任。",
-      tool:3
-    },
-    {
-      prompt:"最後一題！國際訪客來到總部，局長請你介紹臺灣的地理位置優勢。你會怎麼說？",
-      choices:[
-        "臺灣位在東亞島弧的中段、太平洋與歐亞大陸交界，是東北亞與東南亞之間的交通要道",
-        "臺灣位在北極圈附近，冬天可以欣賞極光，所以交通很方便",
-        "臺灣四面都是高山、完全不靠海，所以和外界很少往來"
-      ],
-      answer:0,
-      hint:"課本線索：打開地圖看一看——臺灣東邊是太平洋，西邊隔著臺灣海峽與歐亞大陸相望，北邊是東北亞，南邊是東南亞。",
-      knowledge:"臺灣位在東亞島弧的中段，地處太平洋與歐亞大陸的交界，介於東北亞和東南亞之間，自古就是海上交通的要道。這樣的位置讓不同文化在此交流，也形塑了臺灣多元豐富的文化面貌。",
-      tool:-1
-    }
-  ],
-  done:"所有古蹟都修復完成了，臺灣的歷史現場重新閃閃發光！{name}，你已經是一位真正的古蹟修復師了！"
-}
-];
-
-var REVIEW = [
-  { title:"第 1 單元｜臺灣我的家", body:"臺灣位在東亞島弧中段、太平洋與歐亞大陸交界，是交通要道，也因此形成多元文化。社會規範包括風俗習慣、道德、宗教與法律；法律具有強制力，保護古蹟有《文化資產保存法》把關。" },
-  { title:"第 2 單元｜臺灣的自然環境與生活", body:"地形與氣候影響我們的生活：冬天東北季風讓北部、東部多雨，夏天吹西南季風，夏秋颱風帶來強風豪雨。做好水土保持與防災準備，才能與自然和平共處。" },
-  { title:"第 3 單元｜尋根探源話臺灣", body:"史前時代分為舊石器、新石器與金屬器時代；卑南遺址的石板棺與磨製石器，見證新石器時代的農耕與定居。原住民族順應自然、節制取用，讓資源永續。" },
-  { title:"第 4 單元｜大航海時代的臺灣", body:"17 世紀荷蘭人在大員建熱蘭遮城，出口鹿皮與糖；西班牙人在北部建聖薩爾瓦多城。後來鄭成功迫使荷蘭人離開，將熱蘭遮城改稱安平鎮並展開建設，臺灣登上世界舞臺。" }
-];
-
-/* ---------- 遊戲狀態 ---------- */
-var state = {
-  name:"", hearts:5, ch:0, q:0, tools:[], mistakes:0, refills:0,
-  started:false, finished:false
+  chapters:[
+  {
+    place:"地理位置與周邊海域",
+    tag:"第一章｜地理位置與周邊海域",
+    unit:"第 1 單元 臺灣我的家",
+    scene:"hq",
+    npc:{ name:"航海歷史學家", color:"#2e6fb7", skin:"#f2c49b", hat:"cap", glasses:true },
+    intro:[
+      "{name}修復師，文化資產局指派我們運用地理與社會規範知識，修復受損的各地古蹟。我是航海歷史學家，先從臺灣的位置開始！",
+      "古蹟地圖被迷霧遮住了，只剩下周邊海域的輪廓。請你指出臺灣島正確的位置，迷霧才會散開。"
+    ],
+    questions:[
+      {
+        id:"m1", type:"map", tool:0,
+        prompt:"地圖點擊定位：下面是臺灣與周邊海域的簡易圖，左邊是歐亞大陸。請點出「臺灣島」正確的位置——它位在歐亞大陸與太平洋交界、東亞島弧的中心。",
+        hint:"課本線索：臺灣西邊隔著臺灣海峽與歐亞大陸相望，東邊是太平洋，北邊是東海，南邊是巴士海峽。找找四片海域中間的那座島！",
+        knowledge:"臺灣位在歐亞大陸東南邊、太平洋的西邊，正好在東亞島弧的中段，北連東北亞、南接東南亞，自古就是海上航線的要道。這樣的位置讓不同文化在此交流，也形塑了臺灣多元的文化面貌。"
+      },
+      {
+        id:"m2", type:"choice", tool:-1,
+        prompt:"位置確認了！段考常考這一題：臺灣位在哪兩個半球？北回歸線又通過臺灣的哪裡？",
+        choices:[
+          "南半球、西半球，北回歸線通過臺灣最北端",
+          "北半球、東半球，北回歸線通過臺灣中南部（嘉義、花蓮一帶）",
+          "北半球、西半球，北回歸線完全沒有經過臺灣"
+        ],
+        answer:1,
+        hint:"課本線索：赤道以北是北半球，臺灣在赤道北方；北回歸線大約從臺灣中間偏南穿過，嘉義水上、花蓮瑞穗都有北回歸線標誌。",
+        knowledge:"臺灣位在北半球與東半球。北回歸線通過臺灣中南部，經過嘉義、南投、花蓮一帶；北回歸線以南屬於熱帶，以北屬於副熱帶，所以臺灣南部冬天比較溫暖，這也是段考愛考的地理特徵。"
+      }
+    ],
+    done:"地圖上的迷霧散開了，臺灣的位置閃閃發亮！{name}，下一站去看看守護古蹟的社會規範。"
+  },
+  {
+    place:"社會規範守護戰",
+    tag:"第二章｜社會規範守護戰",
+    unit:"第 1 單元 臺灣我的家",
+    scene:"castle",
+    npc:{ name:"古蹟巡守隊長", color:"#b5502f", skin:"#eebd93", hat:"helmet" },
+    intro:[
+      "{name}，我是古蹟巡守隊長。最近有人在國定古蹟的牆壁上刻字，城牆出現了裂痕！",
+      "想修復裂痕，先要分清楚：哪些行為違反具有強制力的「法律」，哪些屬於不具強制力的「風俗習慣／道德」。"
+    ],
+    questions:[
+      {
+        id:"m3", type:"classify", tool:1,
+        prompt:"雙欄分類：點一張行為卡片，再點它應該放進的箱子。4 張卡片全部放對，裂痕就會消失！",
+        bins:[
+          { title:"⚖️ 具有強制力的法律", sub:"由國家制定，違反會受到處罰" },
+          { title:"🤝 風俗習慣／道德", sub:"大家約定俗成或認為應該做的事，不具強制力" }
+        ],
+        items:[
+          { text:"在國定古蹟牆壁上刻字留念", bin:0 },
+          { text:"在廟宇參拜時保持安靜", bin:1 },
+          { text:"在公車上主動讓座給長輩", bin:1 },
+          { text:"違反交通號誌闖紅燈", bin:0 }
+        ],
+        hint:"課本線索：想一想，做了這件事會不會被政府處罰、罰款？會受處罰的是法律；只是大家覺得「應該這樣做」、靠勸導的是風俗習慣或道德。",
+        knowledge:"社會規範有風俗習慣、道德、宗教和法律等種類。法律由國家制定、具有強制力，違反會受處罰，例如闖紅燈、破壞古蹟；保持安靜、主動讓座屬於道德或風俗習慣，靠大家自律與勸導，沒有法律處罰。"
+      },
+      {
+        id:"m4", type:"choice", tool:-1,
+        prompt:"分類完成！隊長接著問：為什麼破壞古蹟會受到處罰？《文化資產保存法》的功能是什麼？",
+        choices:[
+          "因為古蹟是私人財產，法律只保護有錢人的房子",
+          "法律規定要保存、維護並活用文化資產；我們有欣賞文化資產的權利，也有保護它的義務，破壞古蹟依法會受處罰",
+          "只是道德勸說而已，刻字的人道歉就沒事了，法律管不到"
+        ],
+        answer:1,
+        hint:"課本線索：想想「權利」和「義務」是一體兩面——我們能參觀、欣賞古蹟，就也要負起保護它的責任；而法律和道德最大的不同，就是具有強制力。",
+        knowledge:"《文化資產保存法》是為了保存與活用具有歷史、藝術、科學價值的文化資產而制定的法律。臺灣的古蹟依主管機關分為國定、直轄市定和縣（市）定三類；刻字、塗鴉會毀損古蹟的價值，依法會受到處罰。享受文化資產是權利，保護它則是每個人的義務。"
+      }
+    ],
+    done:"城牆的裂痕修好了，巡守徽章也到手了！{name}，下一站去測量臺灣的地形。"
+  },
+  {
+    place:"五大地形與古蹟選址",
+    tag:"第三章｜五大地形與古蹟選址",
+    unit:"第 2 單元 臺灣的自然環境與生活",
+    scene:"terrain",
+    npc:{ name:"地形測量師", color:"#4c9a4c", skin:"#f6cfae", hat:"helmet", glasses:true },
+    intro:[
+      "{name}，歡迎來到地形測量站！臺灣島雖小，卻有山地、丘陵、台地、平原、盆地五種地形，古蹟和聚落的選址都和地形有關。",
+      "測量圖上的標籤被風吹亂了，幫我把地形和它的特徵配對好吧！"
+    ],
+    questions:[
+      {
+        id:"m5", type:"match", tool:2,
+        prompt:"地形特徵配對：先點左邊的地形名稱，再點右邊正確的特徵說明。5 組全部配對成功才算修復完成！",
+        pairs:[
+          { left:"山地", right:"海拔高、起伏大，如中央山脈" },
+          { left:"丘陵", right:"高度較低、起伏較緩，常分布在山地與平原之間" },
+          { left:"台地", right:"地勢較高、表面較平坦，如桃園台地" },
+          { left:"平原", right:"地勢低平、適合農耕與聚落，如嘉南平原" },
+          { left:"盆地", right:"四周高、中間低平，如臺北盆地" }
+        ],
+        rightOrder:[4,2,0,3,1],
+        hint:"課本線索：先找最有把握的——「四周高、中間低平」像一個大碗，是盆地；「海拔高、起伏大」是山地。剩下的再慢慢分辨台地、丘陵和平原。",
+        knowledge:"臺灣五大地形各有特色：山地海拔高、起伏大；丘陵高度較低、起伏較緩；台地地勢較高但表面平坦；平原地勢低平，適合農耕，是人口與聚落最密集的地方；盆地四周高、中間低平，如臺北盆地。早期聚落和古蹟多選在平原、盆地等交通與水源方便的地方。"
+      },
+      {
+        id:"m6", type:"choice", tool:-1,
+        prompt:"地形標籤修好了！測量師指著地圖上的河川問：臺灣河川有什麼特徵？對早期聚落與古蹟防洪有什麼影響？",
+        choices:[
+          "河川又長又緩，水量全年穩定，聚落可以隨便蓋在河邊",
+          "河川坡陡流急、多東西分流，流量受降雨影響大；聚落要避開容易淹水的低窪處，並做好防洪排水",
+          "臺灣完全沒有河川，古人只能靠海水生活"
+        ],
+        answer:1,
+        hint:"課本線索：臺灣山地多、島身狹窄，雨水很快就從山上衝下來；下大雨時河水暴漲，沒下雨時又可能變小。想想這樣的河川旁邊，蓋房子要注意什麼？",
+        knowledge:"臺灣地勢高、島身狹窄，河川大多坡陡流急，由中央山地向東、西分流注入海洋；流量受降雨影響很大，雨季暴漲、旱季變小。因此早期聚落會選擇地勢較高、不易淹水的地方，古蹟維護也要重視排水與防洪。"
+      }
+    ],
+    done:"測量圖恢復原狀，五大地形一目了然！{name}，最後一站去氣象站，看看氣候怎麼影響古蹟。"
+  },
+  {
+    place:"氣候與防災大考驗",
+    tag:"第四章｜氣候與防災大考驗",
+    unit:"第 2 單元 臺灣的自然環境與生活",
+    scene:"coast",
+    npc:{ name:"氣象站觀測員", color:"#177e7a", skin:"#f2c49b", hat:"cap", glasses:true },
+    intro:[
+      "{name}，我是氣象站觀測員。這裡是基隆海邊，石牆長年被風雨侵蝕，潮濕又風化。",
+      "想修復它，得先看懂氣候圖，判斷這是哪裡的氣候，再選對防潮工法。"
+    ],
+    questions:[
+      {
+        id:"m7", type:"chart", tool:3,
+        prompt:"氣候圖判讀：下圖是某地的氣溫雨量示意圖（藍色長條是雨量、紅線是氣溫）。這裡冬天多雨、夏天也多雨，整年都很潮濕。這是哪裡的氣候特徵？古蹟應該怎麼防潮？",
+        choices:[
+          "臺灣北部（如基隆）：冬天受東北季風影響多雨，古蹟要加強防潮與排水",
+          "臺灣中南部：夏雨冬乾，冬天很乾燥，所以古蹟可以拆掉排水設施",
+          "高山地區：全年結冰下雪，古蹟只要每天除雪就好"
+        ],
+        answer:0,
+        hint:"課本線索：注意看冬天（12、1、2 月）的藍色長條——雨量還是很高。臺灣哪個地區冬天是迎風面、經常下雨，還被稱為「雨港」？",
+        knowledge:"臺灣北部冬天受東北季風影響，是迎風面，經常下雨，基隆因此有「雨港」之稱；夏天也有降雨，整年潮濕。判讀氣候圖時要看雨量分布的季節：北部冬雨明顯，中南部則是夏雨冬乾。潮濕地區的古蹟要加強防潮、通風與排水，才能避免石牆風化。"
+      },
+      {
+        id:"m8", type:"choice", tool:-1,
+        prompt:"防潮罩裝好了！但夏、秋兩季還有颱風和西南季風帶來的豪雨，中南部更是夏雨冬乾。我們應該如何做好水土保持與防災？",
+        choices:[
+          "把山坡的樹都砍掉，雨水就能直接流走，不會積水",
+          "颱風來的時候跑到海邊看浪，順便檢查石牆",
+          "保護坡地植被、不亂開發山坡地，平時清理排水溝，颱風前固定設施並關注氣象警報"
+        ],
+        answer:2,
+        hint:"課本線索：植物的根能抓住土壤，排水暢通能減少積水；面對颱風，事前準備和留意警報最重要。",
+        knowledge:"夏、秋兩季是臺灣的颱風季，颱風帶來強風豪雨，可能造成淹水、土石流；夏天吹西南季風，中南部雨量集中在夏季、冬天乾燥。做好水土保持（保護植被、不亂開發山坡地）、清理排水、提前防颱準備，才能減少災害，也保護珍貴的古蹟。"
+      }
+    ],
+    done:"石牆乾爽又堅固，氣候大考驗通過了！{name}，期中考特訓的 8 道修復難題全部完成！"
+  }
+  ]
 };
-var ui = {
-  typing:false, fullText:"", timer:null, onTyped:null,
-  nextAction:null, answering:false, disabledChoices:{}
+</script>
+
+<script>
+"use strict";
+/* ---------- 期末考模式資料（第 3、4 單元） ---------- */
+var FINAL = {
+  id:"final",
+  title:"臺灣古蹟修復師：期末考特訓篇",
+  pill:"📕 期末考複習・第 3、4 單元",
+  placeCap:"目前修復遺址",
+  saveKey:"taiwan-restorer-final-v1",
+  reviewRoom:"歷史時間軸修復密室",
+  perfectTitle:"🏆 段考滿分預備軍・期末考特訓全對！",
+  tools:[
+    { icon:"🖌️", name:"考古小毛刷" },
+    { icon:"🚩", name:"文化導覽旗" },
+    { icon:"🗡️", name:"紅磚修復刀" },
+    { icon:"🏅", name:"金牌修復師執照" }
+  ],
+  reviewNpc:{ name:"赤崁樓歷史研究員", color:"#7a5aa6", skin:"#f6cfae", hat:"bun", glasses:true },
+  reviewUnits:[
+    { title:"第 3 單元｜尋根探源話臺灣", body:"史前時代分為舊石器（長濱文化）、新石器（卑南文化）與金屬器時代（十三行文化）；有沒有文字記載，是史前時代與歷史時代的分界。原住民族各族文化豐富多元，傳統規範尊重自然、節制取用，讓資源永續。易混淆：卑南是新石器時代、十三行是金屬器時代，不要對調！" },
+    { title:"第 4 單元｜大航海時代的臺灣", body:"荷蘭人在南部大員建熱蘭遮城，出口鹿皮與蔗糖，招募漢人開墾，也曾引發郭懷一事件；西班牙人在北部雞籠、淡水建聖薩爾瓦多城等，後來被荷蘭人驅逐。鄭成功攻下普羅民遮城與熱蘭遮城，以臺灣為反清復明基地；鄭經、陳永華推動文教並發展海外貿易。易混淆：孔廟學校、寓兵於農是鄭氏時期；黃牛耕田、新港文是荷西時期！" }
+  ],
+  chapters:[
+  {
+    place:"臺東・史前遺址",
+    tag:"第一章｜臺東史前遺址",
+    unit:"第 3 單元 尋根探源話臺灣",
+    scene:"dig",
+    npc:{ name:"考古學家林博士", color:"#177e7a", skin:"#f6cfae", hat:"cap", glasses:true },
+    intro:[
+      "{name}修復師，緊急任務！歷史時間軸發生錯亂，許多古蹟解說牌被竄改了。我是考古學家林博士，我們先從最古老的史前時代修起。",
+      "你看，土層裡出土了打製石器、磨製石器、陶器，還有鐵器和瑪瑙珠，可是年代標籤全亂了。"
+    ],
+    questions:[
+      {
+        id:"f1", type:"order", tool:0,
+        prompt:"時間軸排序：請依照時間先後，依序點出臺灣史前文化的三個時代（先點最早的）。",
+        items:[
+          { order:2, text:"金屬器時代（十三行文化：煉鐵技術、瑪瑙珠貿易）" },
+          { order:0, text:"舊石器時代（長濱文化：打製石器、已知用火）" },
+          { order:1, text:"新石器時代（卑南文化：磨製石器、燒製陶器、農耕定居）" }
+        ],
+        hint:"課本線索：想想工具的進步順序——先把石頭敲打成工具，再把石頭磨光滑、學會農耕，最後才學會煉鐵。哪一個時代最早？",
+        knowledge:"臺灣史前文化依序是：舊石器時代（長濱文化，打製石器、已知用火，靠採集狩獵生活）→ 新石器時代（卑南文化，磨製石器、燒製陶器、農耕定居）→ 金屬器時代（十三行文化，會煉鐵，還用瑪瑙珠與海外貿易）。",
+        confuse:"⚠️ 易混淆：卑南文化是「新石器時代」，十三行文化才是「金屬器時代」，考試最愛把這兩個對調！"
+      },
+      {
+        id:"f2", type:"choice", tool:-1,
+        prompt:"時間軸排好了！林博士接著問：史前時代和歷史時代的分界標準是什麼？",
+        choices:[
+          "有沒有留下石器工具",
+          "有沒有文字記載",
+          "有沒有蓋出高大的城堡"
+        ],
+        answer:1,
+        hint:"課本線索：「史前」的意思是「歷史記載之前」。想想看，歷史是靠什麼被記錄下來的？",
+        knowledge:"史前時代與歷史時代的分界，是看有沒有「文字記載」。沒有文字記載的時代稱為史前時代，我們只能靠考古挖掘的遺物來了解；有文字記載之後，才進入歷史時代。"
+      }
+    ],
+    done:"時間軸恢復正常，遺址文物閃閃發亮！{name}，下一站去原住民族文化村，修復被弄亂的文化解說牌。"
+  },
+  {
+    place:"原住民族文化村",
+    tag:"第二章｜原住民族文化村",
+    unit:"第 3 單元 尋根探源話臺灣",
+    scene:"village",
+    npc:{ name:"原住民族文化導覽員", color:"#c96f3f", skin:"#eebd93", hat:"bun" },
+    intro:[
+      "{name}，歡迎來到文化村，我是導覽員。臺灣原住民族有許多不同的族群，每一族都有自己的語言、祭儀與生活智慧。",
+      "解說牌上的文化特色被打亂了，幫我把族群和他們的傳統文化正確配對，讓訪客能好好認識、尊重每一種文化。"
+    ],
+    questions:[
+      {
+        id:"f3", type:"match", tool:1,
+        prompt:"族群文化配對：先點左邊的族群，再點右邊對應的傳統文化特色。4 組全部配對成功才算修復完成！",
+        pairs:[
+          { left:"達悟族", right:"拼板舟與飛魚季，遵守捕魚的季節規範" },
+          { left:"泰雅族", right:"紋面文化與織布工藝" },
+          { left:"排灣族與魯凱族", right:"石板屋建築與百步蛇圖騰傳說" },
+          { left:"布農族", right:"八部合音，祈禱小米豐收的歌謠" }
+        ],
+        rightOrder:[2,0,3,1],
+        hint:"課本線索：蘭嶼的達悟族和海洋、飛魚有關；石板屋是排灣族與魯凱族的傳統建築。先配最有把握的，剩下的再慢慢想。",
+        knowledge:"臺灣原住民族文化豐富多元：蘭嶼達悟族有拼板舟與飛魚季，泰雅族有紋面與織布文化，排灣族與魯凱族有石板屋與百步蛇圖騰，布農族的八部合音是祈禱小米豐收的歌謠。每一種文化都值得我們認識與尊重。"
+      },
+      {
+        id:"f4", type:"choice", tool:-1,
+        prompt:"解說牌修好了！導覽員問：平埔族群和高山族群的分布有什麼不同？原住民族又如何守護生態？",
+        choices:[
+          "平埔族群多分布在西部平原、丘陵；高山族群多分布在山地與東部、離島地區。原住民族依季節與規範節制獵捕採集，尊重自然、讓資源生生不息",
+          "平埔族群住在高山上，高山族群住在平原，名字和分布完全相反",
+          "原住民族想獵多少就獵多少，把山林砍光也沒關係"
+        ],
+        answer:0,
+        hint:"課本線索：從名字想——「平埔」和地勢較低的平原、丘陵有關；「高山」則和山地有關。再想想飛魚季、狩獵禁忌這些規範，是為了保護什麼？",
+        knowledge:"平埔族群早期多生活在西部平原與丘陵，與漢人接觸較早；高山族群（原住民族）多分布在山地、東部與蘭嶼等地。原住民族的傳統規範尊重自然：依季節限制獵捕與採集、讓土地休養，順應環境生活，資源才能永續利用。",
+        confuse:"⚠️ 易混淆：「平埔」在平原丘陵、「高山」在山地，分布和名稱是對應的，不要記反了！"
+      }
+    ],
+    done:"文化解說牌恢復正確，文化村重新熱鬧起來！{name}，下一站去大員港口，那裡有一塊被寫錯的解說牌。"
+  },
+  {
+    place:"大員港口・熱蘭遮城",
+    tag:"第三章｜荷西時期雙城記",
+    unit:"第 4 單元 大航海時代的臺灣",
+    scene:"castle",
+    npc:{ name:"大員港口老管理員", color:"#b5502f", skin:"#f2c49b", hat:"straw", beard:true },
+    intro:[
+      "{name}，我是大員港口的老管理員。這座紅磚城堡是熱蘭遮城，可是門口的解說牌被竄改了，寫錯了好多地方！",
+      "請你仔細讀，找出寫錯的關鍵字，換上正確的答案，城堡才能恢復光芒。"
+    ],
+    questions:[
+      {
+        id:"f5", type:"spot", tool:2,
+        prompt:"歷史文獻找碴：下面這塊解說牌有 3 處錯誤（紅色虛線框起來的詞）。點一個錯誤的詞，再選出正確的替換答案，3 處全部改對才算修復完成！",
+        segments:[
+          { text:"1624 年，" },
+          { error:"西班牙人", options:["日本人","荷蘭人","葡萄牙人"], answer:1 },
+          { text:"在臺南建造了熱蘭遮城，並向日本出口大量的" },
+          { error:"茶葉與樟腦", options:["稻米與香蕉","煤炭與石油","鹿皮與蔗糖"], answer:2 },
+          { text:"，還用" },
+          { error:"日文", options:["羅馬拼音（新港文）","注音符號","甲骨文"], answer:0 },
+          { text:"拼寫原住民語言。" }
+        ],
+        hint:"課本線索：1624 年來到大員築城的是荷蘭人；當時出口的招牌商品是鹿皮和用甘蔗做的糖；荷蘭傳教士用羅馬拼音拼寫西拉雅族的語言，稱為新港文。",
+        knowledge:"1624 年，荷蘭東印度公司來到大員（今天臺南安平一帶）建造熱蘭遮城，作為貿易與行政中心。當時臺灣出口鹿皮到日本，也出口漢人種甘蔗製成的糖；荷蘭傳教士還用羅馬拼音拼寫西拉雅族語言，稱為「新港文」。",
+        confuse:"⚠️ 易混淆：茶葉、樟腦是清代後期的重要出口商品，不是荷蘭時期的招牌貨！"
+      },
+      {
+        id:"f6", type:"choice", tool:-1,
+        prompt:"解說牌改對了！老管理員問：荷蘭人和西班牙人佔領臺灣的方式有什麼不同？",
+        choices:[
+          "荷蘭人佔領北部建聖薩爾瓦多城，西班牙人佔領南部建熱蘭遮城，後來西班牙人驅逐了荷蘭人",
+          "荷蘭人佔領南部、招募漢人開墾，曾因苛稅引發郭懷一事件；西班牙人佔領北部雞籠、淡水，建聖薩爾瓦多城等，後來被荷蘭人驅逐",
+          "荷蘭人和西班牙人一起合作統治臺灣，從來沒有發生衝突"
+        ],
+        answer:1,
+        hint:"課本線索：記住方向——荷蘭在「南」邊的大員，西班牙在「北」邊的雞籠（基隆）、淡水。最後留在臺灣比較久的是荷蘭人。",
+        knowledge:"17 世紀，荷蘭人佔領臺灣南部，招募漢人開墾、發展貿易，但苛稅曾引發郭懷一事件；西班牙人佔領北部雞籠、淡水，建造聖薩爾瓦多城等堡壘，後來被荷蘭人驅逐。臺灣因此被捲入世界貿易的網絡中。",
+        confuse:"⚠️ 易混淆：熱蘭遮城是荷蘭人在南部建的，聖薩爾瓦多城是西班牙人在北部建的，方向不要記反！"
+      }
+    ],
+    done:"解說牌正確了，熱蘭遮城的紅磚閃閃發亮！{name}，最後一站去赤崁樓，分辨荷西與鄭氏時期的建設。"
+  },
+  {
+    place:"赤崁樓・鄭氏時期建設",
+    tag:"第四章｜鄭氏時期的建設",
+    unit:"第 4 單元 大航海時代的臺灣",
+    scene:"hq",
+    npc:{ name:"赤崁樓歷史研究員", color:"#7a5aa6", skin:"#f6cfae", hat:"bun", glasses:true },
+    intro:[
+      "{name}，我是赤崁樓的歷史研究員。這裡原本是荷蘭人建的普羅民遮城，後來鄭成功攻下它，臺灣進入鄭氏政權時期。",
+      "展覽卡片被打亂了，請你把建設項目分到正確的時期，歷史時間軸就能完全修復！"
+    ],
+    questions:[
+      {
+        id:"f7", type:"classify", tool:3,
+        prompt:"雙欄分類：點一張歷史建設卡片，再點它屬於的時期箱子。4 張卡片全部放對，時間軸就會發光！",
+        bins:[
+          { title:"🚢 荷西時期", sub:"荷蘭人與西班牙人佔領臺灣的時期" },
+          { title:"🏯 鄭氏時期", sub:"鄭成功與鄭經統治臺灣的時期" }
+        ],
+        items:[
+          { text:"派陳永華興建孔廟、設立學校", bin:1 },
+          { text:"實施寓兵於農政策，開墾土地", bin:1 },
+          { text:"引進黃牛，幫助漢人耕田", bin:0 },
+          { text:"教導新港社居民使用羅馬拼音", bin:0 }
+        ],
+        hint:"課本線索：孔廟、學校和「寓兵於農」是鄭氏政權在臺灣的建設；黃牛耕田和新港文的羅馬拼音，是荷蘭人帶來的。想想每一件事是誰做的！",
+        knowledge:"荷西時期，荷蘭人引進黃牛幫助漢人耕田，傳教士教導新港社居民使用羅馬拼音（新港文）；鄭氏時期，鄭經派陳永華興建孔廟、設立學校推動文教，並實施寓兵於農政策開墾土地、解決糧食問題。",
+        confuse:"⚠️ 易混淆：興建孔廟的是鄭氏時期的陳永華，不是荷蘭人；新港文則是荷蘭時期留下的！"
+      },
+      {
+        id:"f8", type:"choice", tool:-1,
+        prompt:"時間軸發光了！研究員問最後一題：鄭成功為什麼攻下普羅民遮城與熱蘭遮城？鄭經、陳永華又有什麼貢獻？",
+        choices:[
+          "鄭成功想把臺灣當作反清復明的基地；鄭經與陳永華推動文教建設，並發展與海外的貿易",
+          "鄭成功只是路過臺灣買東西，鄭經和陳永華什麼建設都沒做",
+          "鄭成功攻城是為了幫荷蘭人守城，鄭經把孔廟拆掉了"
+        ],
+        answer:0,
+        hint:"課本線索：鄭成功效忠明朝，想找一個基地對抗清朝；他去世後，兒子鄭經和參軍陳永華把臺灣建設成一個有學校、有貿易的地方。",
+        knowledge:"1661 年鄭成功率軍來臺，先攻下普羅民遮城，再迫使熱蘭遮城的荷蘭人投降離開，以臺灣作為反清復明的基地。鄭經繼位後，與陳永華推動文教（建孔廟、設學校）、開墾土地，並發展與日本、東南亞等地的海外貿易。",
+        confuse:"⚠️ 易混淆：攻下熱蘭遮城的是鄭成功，建孔廟、辦學校的是鄭經時期的陳永華，兩代人的功績不要混在一起！"
+      }
+    ],
+    done:"歷史時間軸完全修復，赤崁樓在陽光下閃閃發亮！{name}，期末考特訓的 8 道修復難題全部完成！"
+  }
+  ]
 };
+var MODES = { midterm:MIDTERM, final:FINAL };
+</script>
+
+<script>
+"use strict";
+/* ---------- 遊戲引擎：兩模式共用，進度分開保存 ---------- */
+var modeId = null;      /* 目前模式 id */
+var mode = null;        /* 目前模式資料 */
+var state = null;       /* 目前模式進度 */
+var playerName = "";
+var ui = { typing:false, fullText:"", timer:null, onTyped:null, nextAction:null, locked:false };
 
 function $(id){ return document.getElementById(id); }
-function fillName(t){ return t.split("{name}").join(state.name || "修復師"); }
+function fillName(t){ return t.split("{name}").join(playerName || "修復師"); }
 
-function save(){
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+function defaultState(){
+  return { hearts:5, ch:0, q:0, tools:[], wrongIds:[], mistakes:0, refills:0,
+           started:false, finished:false, phase:"chapter", reviewIndex:0, grade:"", answered:false };
 }
-function loadSave(){
+function loadModeState(id){
   try {
-    var raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
+    var raw = localStorage.getItem(MODES[id].saveKey);
+    if (!raw) return defaultState();
     var s = JSON.parse(raw);
-    if (!s || typeof s.ch !== "number") return null;
+    if (!s || typeof s.ch !== "number") return defaultState();
+    var d = defaultState();
+    for (var k in d) if (s[k] === undefined) s[k] = d[k];
     return s;
-  } catch(e){ return null; }
+  } catch(e){ return defaultState(); }
 }
-function clearSave(){
-  try { localStorage.removeItem(SAVE_KEY); } catch(e){}
+function saveState(){
+  if (!mode || !state) return;
+  try { localStorage.setItem(mode.saveKey, JSON.stringify(state)); } catch(e){}
+}
+function clearModeState(id){
+  try { localStorage.removeItem(MODES[id].saveKey); } catch(e){}
+}
+function loadName(){
+  try { return localStorage.getItem(NAME_KEY) || ""; } catch(e){ return ""; }
+}
+function saveName(){
+  try { localStorage.setItem(NAME_KEY, playerName); } catch(e){}
+}
+function questionById(id){
+  for (var c=0;c<mode.chapters.length;c++)
+    for (var i=0;i<mode.chapters[c].questions.length;i++)
+      if (mode.chapters[c].questions[i].id === id) return mode.chapters[c].questions[i];
+  return null;
+}
+function currentChapter(){ return mode.chapters[Math.min(state.ch, mode.chapters.length-1)]; }
+function currentQuestion(){
+  if (state.phase === "review") return questionById(state.wrongIds[state.reviewIndex]);
+  return currentChapter().questions[state.q];
 }
 
 /* ---------- 畫面更新 ---------- */
 function renderHearts(popIndex){
+  var hearts = state ? state.hearts : 5;
   var h = "";
   for (var i=0;i<5;i++){
-    var cls = i < state.hearts ? "on" : "off";
+    var cls = i < hearts ? "on" : "off";
     if (i === popIndex) cls += " pop";
     h += '<span class="'+cls+'">♥</span>';
   }
   $("hearts").innerHTML = h;
-  $("hearts").setAttribute("aria-label", "體力愛心剩下 " + state.hearts + " 顆");
+  $("hearts").setAttribute("aria-label", "體力愛心剩下 " + hearts + " 顆");
+}
+function renderCracks(){
+  $("crackVal").textContent = "⚡ " + (state ? state.wrongIds.length : 0);
 }
 function renderTools(justGot){
+  var tools = mode ? mode.tools : MIDTERM.tools;
+  var got = state ? state.tools : [];
   var h = "";
-  for (var i=0;i<TOOLS.length;i++){
-    var got = state.tools.indexOf(i) >= 0;
-    h += '<div class="tool'+(got?" got":"")+(i===justGot?" just-got":"")+'">'
-       + '<div class="ic">'+TOOLS[i].icon+'</div>'
-       + '<div class="nm">'+(got ? TOOLS[i].name : "？？？")+'</div></div>';
+  for (var i=0;i<tools.length;i++){
+    var has = got.indexOf(i) >= 0;
+    h += '<div class="tool'+(has?" got":"")+(i===justGot?" just-got":"")+'">'
+       + '<div class="ic">'+tools[i].icon+'</div>'
+       + '<div class="nm">'+(has ? tools[i].name : "？？？")+'</div></div>';
   }
   $("tools").innerHTML = h;
+}
+function renderStatus(popHeart, justTool){
+  renderHearts(popHeart);
+  renderCracks();
+  renderTools(justTool);
 }
 function renderRestore(pct){
   $("restoreFill").style.width = pct + "%";
@@ -774,11 +1210,10 @@ function renderRestore(pct){
   if (pct >= 100) scene.classList.add("restored");
   else if (pct > 0) scene.classList.add("partial");
 }
-function setNPC(mood, anim){
-  var ch = CHAPTERS[state.ch];
-  $("npc").innerHTML = npcSVG(ch.npc, mood);
-  $("nameTag").textContent = ch.npc.name;
-  $("nameTag").style.background = ch.npc.color;
+function setNPC(npcCfg, mood, anim){
+  $("npc").innerHTML = npcSVG(npcCfg, mood);
+  $("nameTag").textContent = npcCfg.name;
+  $("nameTag").style.background = npcCfg.color;
   if (anim && !reducedMotion){
     var el = $("npc");
     el.classList.remove("bounce","shake");
@@ -803,7 +1238,7 @@ function typeText(text, done){
   if (reducedMotion){
     el.textContent = text;
     ui.typing = false;
-    if (ui.onTyped) { var f = ui.onTyped; ui.onTyped = null; f(); }
+    if (ui.onTyped){ var f0 = ui.onTyped; ui.onTyped = null; f0(); }
     return;
   }
   ui.typing = true;
@@ -819,7 +1254,7 @@ function typeText(text, done){
     } else {
       finishTyping();
     }
-  }, 30);
+  }, 26);
 }
 function finishTyping(){
   clearInterval(ui.timer);
@@ -836,10 +1271,11 @@ $("dialogText").addEventListener("click", function(){
 function hidePanels(){
   $("hintLine").className = "hint-line";
   $("knowledge").className = "knowledge";
-  $("choices").innerHTML = "";
+  $("interaction").innerHTML = "";
+  $("interaction").classList.remove("locked");
   $("nextRow").className = "next-row";
   ui.nextAction = null;
-  ui.answering = false;
+  ui.locked = false;
 }
 function showNext(label, action){
   $("nextBtn").textContent = label;
@@ -854,227 +1290,710 @@ function runNext(){
 }
 $("nextBtn").addEventListener("click", runNext);
 
+function setupStage(chapter){
+  $("placeCap").textContent = mode.placeCap;
+  $("placeVal").textContent = chapter.place;
+  $("chapterTag").textContent = chapter.tag + "・" + chapter.unit;
+  $("scene").innerHTML = SCENES[chapter.scene];
+  setNPC(chapter.npc, "normal");
+}
 function startChapter(chIndex, skipIntro){
   state.ch = chIndex;
   state.q = 0;
-  ui.disabledChoices = {};
-  var ch = CHAPTERS[chIndex];
-  $("placeVal").textContent = ch.place;
-  $("chapterTag").textContent = ch.tag + "・" + ch.unit;
-  $("scene").innerHTML = SCENES[ch.scene];
+  state.answered = false;
+  state.phase = "chapter";
+  var ch = mode.chapters[chIndex];
+  setupStage(ch);
   renderRestore(0);
-  renderHearts(-1);
-  renderTools(-1);
-  setNPC("normal");
-  save();
-  if (skipIntro) askQuestion();
+  renderStatus(-1, -1);
+  saveState();
+  if (skipIntro) askCurrent();
   else showIntroLine(0);
 }
 function showIntroLine(i){
   hidePanels();
-  var ch = CHAPTERS[state.ch];
+  var ch = currentChapter();
+  setNPC(ch.npc, "normal");
   typeText(fillName(ch.intro[i]), function(){
-    if (i < ch.intro.length - 1){
-      showNext("繼續 ▶", function(){ showIntroLine(i+1); });
-    } else {
-      showNext("開始修復挑戰 ▶", askQuestion);
-    }
+    if (i < ch.intro.length - 1) showNext("繼續 ▶", function(){ showIntroLine(i+1); });
+    else showNext("開始修復挑戰 ▶", askCurrent);
   });
 }
-function askQuestion(){
+function askCurrent(){
+  state.answered = false;
   hidePanels();
-  ui.disabledChoices = {};
-  var ch = CHAPTERS[state.ch];
-  var q = ch.questions[state.q];
-  setNPC("normal");
-  typeText(fillName(q.prompt), function(){ showChoices(q); });
-}
-function showChoices(q){
-  ui.answering = true;
-  var box = $("choices");
-  box.innerHTML = "";
-  var keys = ["A","B","C"];
-  q.choices.forEach(function(text, idx){
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "choice";
-    btn.innerHTML = '<span class="key">'+keys[idx]+'</span><span></span>';
-    btn.lastChild.textContent = text;
-    if (ui.disabledChoices[idx]){
-      btn.disabled = true;
-      btn.classList.add("wrong");
-    }
-    btn.addEventListener("click", function(){ onChoice(idx, btn); });
-    box.appendChild(btn);
-  });
-}
-function onChoice(idx, btn){
-  if (!ui.answering) return;
-  var ch = CHAPTERS[state.ch];
-  var q = ch.questions[state.q];
-  if (idx === q.answer){
-    ui.answering = false;
-    btn.classList.add("right");
-    var btns = $("choices").querySelectorAll(".choice");
-    btns.forEach(function(b){ b.disabled = true; });
-    onCorrect(q);
+  var q = currentQuestion();
+  if (!q){ showCertificate(); return; }
+  if (state.phase === "review"){
+    $("placeCap").textContent = mode.placeCap;
+    $("placeVal").textContent = mode.reviewRoom;
+    $("chapterTag").textContent = mode.reviewRoom + "・第 " + (state.reviewIndex+1) + " / " + state.wrongIds.length + " 道裂痕";
+    setNPC(mode.reviewNpc, "normal");
+    renderRestore(Math.round(state.reviewIndex / state.wrongIds.length * 100));
   } else {
-    ui.disabledChoices[idx] = true;
-    btn.disabled = true;
-    btn.classList.add("wrong");
-    state.mistakes++;
-    state.hearts = Math.max(0, state.hearts - 1);
-    renderHearts(state.hearts);
-    setNPC("worried", "shake");
-    save();
-    if (state.hearts <= 0){
-      ui.answering = false;
-      setTimeout(showTired, 650);
-      return;
-    }
-    var hint = $("hintLine");
-    hint.innerHTML = "💡 <b>課本線索提示：</b>";
-    hint.appendChild(document.createTextNode(q.hint + "（體力 -1，再想想看，你可以的！）"));
-    hint.className = "hint-line show";
+    var ch = currentChapter();
+    setupStage(ch);
+    renderRestore(state.q === 1 ? 55 : 0);
   }
+  renderStatus(-1, -1);
+  saveState();
+  var prefix = state.phase === "review" ? "裂痕修補挑戰：把這道曾經答錯的題目重新答對吧！\n" : "";
+  typeText(prefix + fillName(q.prompt), function(){ renderInteraction(q); });
 }
-function onCorrect(q){
-  setNPC("happy", "bounce");
-  $("hintLine").className = "hint-line";
-  var pct = state.q === 0 ? 55 : 100;
-  renderRestore(pct);
-  var gotTool = -1;
-  if (q.tool >= 0 && state.tools.indexOf(q.tool) < 0){
-    state.tools.push(q.tool);
-    gotTool = q.tool;
+
+/* 答錯：扣愛心、記錄錯題裂痕、給線索、留在原題 */
+function wrongAttempt(q){
+  if (ui.locked) return;
+  state.mistakes++;
+  if (state.wrongIds.indexOf(q.id) < 0) state.wrongIds.push(q.id);
+  state.hearts = Math.max(0, state.hearts - 1);
+  renderStatus(state.hearts, -1);
+  var npcCfg = state.phase === "review" ? mode.reviewNpc : currentChapter().npc;
+  setNPC(npcCfg, "worried", "shake");
+  saveState();
+  if (state.hearts <= 0){
+    ui.locked = true;
+    $("interaction").classList.add("locked");
+    setTimeout(showTired, 700);
+    return;
   }
-  renderTools(gotTool);
-  if (gotTool >= 0) toast("🧰 獲得修復道具：「" + TOOLS[gotTool].name + "」！");
+  var hint = $("hintLine");
+  hint.innerHTML = "💡 <b>課本線索提示：</b>";
+  hint.appendChild(document.createTextNode(q.hint + "（體力 -1，錯題裂痕 +1，再想想看，你可以的！）"));
+  hint.className = "hint-line show";
+}
+
+/* 答對：考點解析、古蹟發光、推進劇情 */
+function completeQuestion(q){
+  ui.locked = true;
+  state.answered = true;
+  $("hintLine").className = "hint-line";
+  var npcCfg = state.phase === "review" ? mode.reviewNpc : currentChapter().npc;
+  setNPC(npcCfg, "happy", "bounce");
+  var justTool = -1;
+  if (state.phase === "chapter"){
+    renderRestore(state.q === 0 ? 55 : 100);
+    if (q.tool >= 0 && state.tools.indexOf(q.tool) < 0){
+      state.tools.push(q.tool);
+      justTool = q.tool;
+    }
+  } else {
+    renderRestore(Math.round((state.reviewIndex + 1) / state.wrongIds.length * 100));
+  }
+  renderStatus(-1, justTool);
+  if (justTool >= 0) toast("🧰 獲得修復道具：「" + mode.tools[justTool].name + "」！");
   var k = $("knowledge");
-  k.innerHTML = "📖 <b>課本小知識：</b>";
+  k.innerHTML = "📖 <b>考點解析：</b>";
   k.appendChild(document.createTextNode(q.knowledge));
+  if (q.confuse){
+    var c = document.createElement("span");
+    c.className = "confuse";
+    c.textContent = q.confuse;
+    k.appendChild(c);
+  }
   k.className = "knowledge show";
-  save();
+  saveState();
   var praise = ["答對了，裂痕消失了一大半！", "太棒了，古蹟閃閃發亮！", "正確！修復進度大幅前進！", "答對了，你越來越像特級修復師了！"];
-  typeText(praise[(state.ch * 2 + state.q) % praise.length] + "看看下面的課本小知識，把重點記下來吧。", function(){
-    if (state.q === 0){
-      showNext("繼續修復 ▶", function(){ state.q = 1; save(); askQuestion(); });
-    } else if (state.ch < CHAPTERS.length - 1){
-      showNext("前往下一站 ▶", function(){ showChapterDone(); });
+  var seed = state.phase === "review" ? state.reviewIndex : state.ch * 2 + state.q;
+  typeText(praise[seed % praise.length] + "看看下面的考點解析，把重點記下來吧。", function(){
+    if (state.phase === "review"){
+      if (state.reviewIndex < state.wrongIds.length - 1)
+        showNext("修補下一道裂痕 ▶", function(){ state.reviewIndex++; saveState(); askCurrent(); });
+      else
+        showNext("裂痕全部修好，領取證書 ▶", showCertificate);
+    } else if (state.q === 0){
+      showNext("繼續修復 ▶", function(){ state.q = 1; saveState(); askCurrent(); });
     } else {
-      showNext("完成修復，領取證書 ▶", function(){ showChapterDone(); });
+      showNext(state.ch < mode.chapters.length - 1 ? "前往下一站 ▶" : "完成本章 ▶", showChapterDone);
     }
   });
 }
 function showChapterDone(){
   hidePanels();
-  var ch = CHAPTERS[state.ch];
-  setNPC("happy", "bounce");
+  var ch = currentChapter();
+  setNPC(ch.npc, "happy", "bounce");
+  renderRestore(100);
   typeText(fillName(ch.done), function(){
-    if (state.ch < CHAPTERS.length - 1){
+    if (state.ch < mode.chapters.length - 1){
       showNext("前往下一站 ▶", function(){ startChapter(state.ch + 1, false); });
+    } else if (state.wrongIds.length > 0){
+      showNext("進入" + mode.reviewRoom + " ▶", startReviewRoom);
     } else {
-      showNext("領取特級修復師證書 🏅", showCertificate);
+      showNext("全對！領取滿分證書 🏆", showCertificate);
     }
   });
 }
+function startReviewRoom(){
+  state.phase = "review";
+  state.reviewIndex = 0;
+  state.answered = false;
+  saveState();
+  hidePanels();
+  $("scene").innerHTML = SCENES.hq;
+  $("placeCap").textContent = mode.placeCap;
+  $("placeVal").textContent = mode.reviewRoom;
+  $("chapterTag").textContent = mode.reviewRoom;
+  renderRestore(0);
+  renderStatus(-1, -1);
+  setNPC(mode.reviewNpc, "normal");
+  typeText(playerName + "修復師，你完成了 8 道修復難題！不過工具箱旁邊還留著 " + state.wrongIds.length + " 道錯題裂痕。進入「" + mode.reviewRoom + "」，把曾經答錯的題目重新答對，裂痕修好才能領取證書喔！", function(){
+    showNext("開始修補裂痕 ▶", askCurrent);
+  });
+}
+
+/* ---------- 體力耗盡 ---------- */
 function showTired(){
-  $("tiredText").textContent = state.name + "修復師先坐下來喝口水、回想一下課本線索，補充好體力再重新挑戰「" + CHAPTERS[state.ch].tag + "」吧！已經蒐集的道具會保留喔。";
+  var where = state.phase === "review" ? mode.reviewRoom : currentChapter().tag;
+  $("tiredText").textContent = playerName + "修復師先坐下來喝口水、回想一下課本線索，補充好體力再重新挑戰「" + where + "」吧！已經蒐集的道具會保留，錯題裂痕也會留著等你修補喔。";
   $("tiredOverlay").classList.add("show");
 }
 $("refillBtn").addEventListener("click", function(){
   $("tiredOverlay").classList.remove("show");
   state.hearts = 5;
   state.refills++;
-  save();
-  startChapter(state.ch, true);
-  toast("❤️ 體力補滿了，重新挑戰本章！");
+  if (state.phase === "review"){
+    saveState();
+    toast("❤️ 體力補滿了，繼續修補裂痕！");
+    askCurrent();
+  } else {
+    /* 重挑戰本章：本章發的道具先收回，重新答對再獲得 */
+    var ch = currentChapter();
+    ch.questions.forEach(function(q){
+      if (q.tool >= 0){
+        var idx = state.tools.indexOf(q.tool);
+        if (idx >= 0) state.tools.splice(idx, 1);
+      }
+    });
+    saveState();
+    toast("❤️ 體力補滿了，重新挑戰本章！");
+    startChapter(state.ch, true);
+  }
+});
+$("tiredHomeBtn").addEventListener("click", function(){
+  $("tiredOverlay").classList.remove("show");
+  showHome();
 });
 
 /* ---------- 結算證書 ---------- */
+function computeGrade(){
+  if (state.wrongIds.length === 0) return "S";
+  var score = state.mistakes + state.refills * 2;
+  return score <= 1 ? "S" : (score <= 4 ? "A" : "B");
+}
 function showCertificate(){
   state.finished = true;
-  save();
-  var score = state.mistakes + state.refills * 2;
-  var grade = score <= 1 ? "S" : (score <= 4 ? "A" : "B");
-  $("gradeBadge").textContent = grade;
-  $("certName").textContent = state.name + " 修復師";
-  $("certText").textContent = "恭喜完成四座古蹟的修復！剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / 4 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
+  state.phase = "done";
+  state.grade = computeGrade();
+  saveState();
+  var perfect = state.wrongIds.length === 0;
+  $("certTitle").textContent = perfect ? "🎉 全對完成，太厲害了！" : "🎉 修復完成，證書到手！";
+  var banner = $("perfectBanner");
+  banner.textContent = mode.perfectTitle;
+  banner.className = "perfect-banner" + (perfect ? " show" : "");
+  $("certHeading").textContent = "特級古蹟修復師證書・" + mode.title;
+  $("gradeBadge").textContent = state.grade;
+  $("certName").textContent = playerName + " 修復師";
+  $("certText").textContent = "恭喜完成《" + mode.title + "》的修復任務！"
+    + (perfect ? "8 題全部一次答對，沒有留下任何錯題裂痕！" : "錯題裂痕已在密室裡全部修補完成！")
+    + "剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / 4 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
+  $("reviewHeading").textContent = "📚 本次複習重點回顧";
   var html = "";
-  REVIEW.forEach(function(u){
+  mode.reviewUnits.forEach(function(u){
     html += '<div class="unit"><h3>' + u.title + '</h3><p>' + u.body + '</p></div>';
   });
   $("reviewList").innerHTML = html;
   $("certOverlay").classList.add("show");
   $("certOverlay").scrollTop = 0;
 }
+$("certHomeBtn").addEventListener("click", function(){
+  $("certOverlay").classList.remove("show");
+  showHome();
+});
 $("againBtn").addEventListener("click", function(){
   $("certOverlay").classList.remove("show");
-  resetGame(true);
+  clearModeState(modeId);
+  state = defaultState();
+  state.started = true;
+  saveState();
+  toast("🗺️ 重新開始《" + mode.title + "》！");
+  startChapter(0, false);
 });
+</script>
 
-/* ---------- 開始／繼續／重來 ---------- */
-function resetGame(keepName){
-  var name = keepName ? state.name : "";
-  state = { name:name, hearts:5, ch:0, q:0, tools:[], mistakes:0, refills:0, started:false, finished:false };
-  clearSave();
-  $("nameInput").value = name;
-  $("continueBtn").style.display = "none";
-  $("prologueOverlay").classList.add("show");
+<script>
+"use strict";
+/* ---------- 互動題型（全部點按，不用拖曳） ---------- */
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function renderInteraction(q){
+  var box = $("interaction");
+  box.innerHTML = "";
+  box.classList.remove("locked");
+  ui.locked = false;
+  if (q.type === "choice") renderChoice(q, box);
+  else if (q.type === "map") renderMap(q, box);
+  else if (q.type === "classify") renderClassify(q, box);
+  else if (q.type === "match") renderMatch(q, box);
+  else if (q.type === "order") renderOrder(q, box);
+  else if (q.type === "spot") renderSpot(q, box);
+  else if (q.type === "chart") renderChart(q, box);
+}
+
+function renderChoice(q, box){
+  var wrap = el("div", "choices");
+  var keys = ["A","B","C","D"];
+  q.choices.forEach(function(text, idx){
+    var btn = el("button", "choice");
+    btn.type = "button";
+    btn.appendChild(el("span", "key", keys[idx]));
+    btn.appendChild(el("span", "", text));
+    btn.addEventListener("click", function(){
+      if (ui.locked) return;
+      if (idx === q.answer){
+        btn.classList.add("right");
+        wrap.querySelectorAll(".choice").forEach(function(b){ b.disabled = true; });
+        completeQuestion(q);
+      } else {
+        btn.disabled = true;
+        btn.classList.add("wrong");
+        wrongAttempt(q);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+  box.appendChild(wrap);
+}
+
+function renderChart(q, box){
+  /* 氣溫雨量示意圖：北部整年多雨，冬天雨量也高 */
+  var rain = [280,260,240,200,220,300,180,320,340,320,320,300];
+  var temp = [16,16,19,23,26,28,29,29,27,24,21,17];
+  var W = 720, H = 300, base = 252, left = 46, bw = 40, gap = 14;
+  var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="氣溫雨量示意圖：整年雨量都高，冬天也多雨">';
+  svg += '<line x1="'+left+'" y1="'+base+'" x2="'+(W-16)+'" y2="'+base+'" stroke="#8a6d3b" stroke-width="3"/>';
+  var pts = "";
+  for (var i=0;i<12;i++){
+    var x = left + 12 + i * (bw + gap);
+    var bh = Math.round(rain[i] / 360 * 200);
+    svg += '<rect x="'+x+'" y="'+(base-bh)+'" width="'+bw+'" height="'+bh+'" rx="5" fill="#2e6fb7" opacity=".85"/>';
+    svg += '<text x="'+(x+bw/2)+'" y="'+(base+24)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#43505c">'+(i+1)+'月</text>';
+    var tx = x + bw/2, ty = base - Math.round(temp[i] / 32 * 200);
+    pts += tx + "," + ty + " ";
+  }
+  svg += '<polyline points="'+pts+'" fill="none" stroke="#e23b4e" stroke-width="4" stroke-linejoin="round"/>';
+  for (var j=0;j<12;j++){
+    var cx = left + 12 + j * (bw + gap) + bw/2;
+    var cy = base - Math.round(temp[j] / 32 * 200);
+    svg += '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#e23b4e"/>';
+  }
+  svg += '<text x="'+left+'" y="26" font-size="18" font-weight="900" fill="#2e6fb7">■ 雨量（長條）</text>';
+  svg += '<text x="'+(left+170)+'" y="26" font-size="18" font-weight="900" fill="#e23b4e">● 氣溫（紅線）</text>';
+  svg += '</svg>';
+  var chart = el("div", "chart-box");
+  chart.innerHTML = svg;
+  chart.appendChild(el("div", "chart-cap", "某地氣溫雨量示意圖：注意看 12 月、1 月、2 月的藍色長條，冬天雨量還是很高！"));
+  box.appendChild(chart);
+  renderChoice(q, box);
+}
+
+function renderMap(q, box){
+  box.appendChild(el("p", "inter-note", "👆 點一點地圖：臺灣島在哪裡？（左邊是歐亞大陸）"));
+  var map = el("div", "map-box");
+  map.innerHTML =
+    '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<rect width="800" height="600" fill="#8ec9e2"/>'
+    /* 歐亞大陸 */
+    + '<path d="M0 0 H300 Q260 90 285 170 Q305 240 250 320 Q200 400 235 600 H0 Z" fill="#a8d18a" stroke="#7fb069" stroke-width="5"/>'
+    + '<text x="105" y="290" font-size="34" font-weight="900" fill="#4c7a3f">歐亞</text>'
+    + '<text x="105" y="338" font-size="34" font-weight="900" fill="#4c7a3f">大陸</text>'
+    /* 東亞島弧（北邊與南邊的小島鏈） */
+    + '<g fill="#a8d18a" stroke="#7fb069" stroke-width="4">'
+    + '<ellipse cx="520" cy="52" rx="34" ry="16" transform="rotate(-24 520 52)"/>'
+    + '<ellipse cx="585" cy="92" rx="30" ry="14" transform="rotate(-24 585 92)"/>'
+    + '<ellipse cx="455" cy="478" rx="30" ry="14" transform="rotate(20 455 478)"/>'
+    + '<ellipse cx="520" cy="528" rx="36" ry="16" transform="rotate(20 520 528)"/></g>'
+    /* 臺灣島 */
+    + '<path d="M428 168 q38 10 34 60 q-3 40 -20 74 q-13 28 -29 60 q-11 23 -27 9 q-13-11 -7-50 q6-34 -2-66 q-7-30 7-55 q15-30 44-32 Z" fill="#4c9a4c" stroke="#2f6b2f" stroke-width="5"/>'
+    + '<circle cx="420" cy="232" r="9" fill="#e23b4e"/>'
+    + '</svg>';
+  var zones = [
+    { label:"東海", x:52, y:14, correct:false },
+    { label:"太平洋", x:82, y:46, correct:false },
+    { label:"臺灣海峽", x:33, y:52, correct:false },
+    { label:"巴士海峽", x:52, y:86, correct:false },
+    { label:"臺灣島", x:53, y:47, correct:true, island:true }
+  ];
+  zones.forEach(function(z){
+    var btn = el("button", "map-zone" + (z.island ? " island" : ""), z.label);
+    btn.type = "button";
+    btn.style.left = z.x + "%";
+    btn.style.top = z.y + "%";
+    btn.addEventListener("click", function(){
+      if (ui.locked) return;
+      if (z.correct){
+        btn.classList.add("right");
+        map.querySelectorAll(".map-zone").forEach(function(b){ b.disabled = true; });
+        completeQuestion(q);
+      } else {
+        btn.disabled = true;
+        btn.classList.add("wrong");
+        wrongAttempt(q);
+      }
+    });
+    map.appendChild(btn);
+  });
+  box.appendChild(map);
+}
+
+function renderClassify(q, box){
+  box.appendChild(el("p", "inter-note", "👆 先點一張卡片（會變黃色），再點它應該放進的箱子。"));
+  var cardRow = el("div", "card-row");
+  var binsWrap = el("div", "bins");
+  var selected = null;
+  var remaining = q.items.length;
+  var binEls = q.bins.map(function(bin){
+    var b = el("button", "bin");
+    b.type = "button";
+    b.appendChild(el("span", "bin-title", bin.title));
+    b.appendChild(el("span", "bin-sub", bin.sub));
+    b.appendChild(el("div", "bin-items"));
+    binsWrap.appendChild(b);
+    return b;
+  });
+  q.items.forEach(function(item){
+    var card = el("button", "card-chip", item.text);
+    card.type = "button";
+    card.addEventListener("click", function(){
+      if (ui.locked || card.classList.contains("done")) return;
+      cardRow.querySelectorAll(".card-chip").forEach(function(c){ c.classList.remove("selected"); });
+      card.classList.add("selected");
+      selected = { item:item, card:card };
+    });
+    cardRow.appendChild(card);
+  });
+  binEls.forEach(function(binEl, binIdx){
+    binEl.addEventListener("click", function(){
+      if (ui.locked) return;
+      if (!selected){
+        toast("👆 先點一張卡片，再點箱子喔！");
+        return;
+      }
+      if (selected.item.bin === binIdx){
+        selected.card.classList.add("done");
+        selected.card.classList.remove("selected");
+        binEl.querySelector(".bin-items").appendChild(el("div", "bin-item", "✅ " + selected.item.text));
+        selected = null;
+        remaining--;
+        if (remaining === 0) completeQuestion(q);
+      } else {
+        selected.card.classList.remove("selected");
+        selected = null;
+        wrongAttempt(q);
+      }
+    });
+  });
+  box.appendChild(cardRow);
+  box.appendChild(binsWrap);
+}
+
+function renderMatch(q, box){
+  box.appendChild(el("p", "inter-note", "👆 先點左邊的名稱（會變黃色），再點右邊正確的說明。"));
+  var grid = el("div", "match-grid");
+  var leftCol = el("div", "match-col");
+  var rightCol = el("div", "match-col");
+  var selected = null;
+  var remaining = q.pairs.length;
+  var leftBtns = q.pairs.map(function(pair, idx){
+    var btn = el("button", "match-btn", pair.left);
+    btn.type = "button";
+    btn.addEventListener("click", function(){
+      if (ui.locked || btn.classList.contains("done")) return;
+      leftBtns.forEach(function(b){ b.classList.remove("selected"); });
+      btn.classList.add("selected");
+      selected = { idx:idx, btn:btn };
+    });
+    leftCol.appendChild(btn);
+    return btn;
+  });
+  q.rightOrder.forEach(function(pairIdx){
+    var btn = el("button", "match-btn", q.pairs[pairIdx].right);
+    btn.type = "button";
+    btn.addEventListener("click", function(){
+      if (ui.locked || btn.classList.contains("done")) return;
+      if (!selected){
+        toast("👆 先點左邊的名稱，再點右邊的說明喔！");
+        return;
+      }
+      if (selected.idx === pairIdx){
+        selected.btn.classList.remove("selected");
+        selected.btn.classList.add("done");
+        selected.btn.disabled = true;
+        selected.btn.textContent = "✅ " + q.pairs[pairIdx].left;
+        btn.classList.add("done");
+        btn.disabled = true;
+        selected = null;
+        remaining--;
+        if (remaining === 0) completeQuestion(q);
+      } else {
+        selected.btn.classList.remove("selected");
+        selected = null;
+        wrongAttempt(q);
+      }
+    });
+    rightCol.appendChild(btn);
+  });
+  grid.appendChild(leftCol);
+  grid.appendChild(rightCol);
+  box.appendChild(grid);
+}
+
+function renderOrder(q, box){
+  box.appendChild(el("p", "inter-note", "👆 依時間先後點：先點最早的時代，點對會出現順序號碼。"));
+  var list = el("div", "order-list");
+  var nextOrder = 0;
+  q.items.forEach(function(item){
+    var btn = el("button", "order-btn");
+    btn.type = "button";
+    btn.appendChild(el("span", "num", "？"));
+    btn.appendChild(el("span", "", item.text));
+    btn.addEventListener("click", function(){
+      if (ui.locked || btn.classList.contains("done")) return;
+      if (item.order === nextOrder){
+        btn.classList.add("done");
+        btn.disabled = true;
+        btn.querySelector(".num").textContent = String(nextOrder + 1);
+        nextOrder++;
+        if (nextOrder === q.items.length) completeQuestion(q);
+      } else {
+        if (!reducedMotion){
+          btn.classList.remove("shake");
+          void btn.offsetWidth;
+          btn.classList.add("shake");
+        }
+        wrongAttempt(q);
+      }
+    });
+    list.appendChild(btn);
+  });
+  box.appendChild(list);
+}
+
+function renderSpot(q, box){
+  box.appendChild(el("p", "inter-note", "👆 點一個紅色虛線框的錯誤詞，再從下面選正確的替換答案。"));
+  var textBox = el("div", "spot-text");
+  var replaceRow = el("div", "replace-row");
+  var remaining = 0;
+  var selectedSeg = null;
+  q.segments.forEach(function(seg){
+    if (seg.text !== undefined){
+      textBox.appendChild(document.createTextNode(seg.text));
+    } else {
+      remaining++;
+      var btn = el("button", "spot-phrase", seg.error);
+      btn.type = "button";
+      seg._btn = btn;
+      seg._fixed = false;
+      btn.addEventListener("click", function(){
+        if (ui.locked || seg._fixed) return;
+        textBox.querySelectorAll(".spot-phrase").forEach(function(b){ b.classList.remove("selected"); });
+        btn.classList.add("selected");
+        selectedSeg = seg;
+        showReplaceOptions(seg);
+      });
+      textBox.appendChild(btn);
+    }
+  });
+  function showReplaceOptions(seg){
+    replaceRow.innerHTML = "";
+    replaceRow.appendChild(el("p", "inter-note", "「" + seg.error + "」應該改成哪一個？"));
+    var wrap = el("div", "choices");
+    var keys = ["A","B","C"];
+    seg.options.forEach(function(text, idx){
+      var btn = el("button", "choice");
+      btn.type = "button";
+      btn.appendChild(el("span", "key", keys[idx]));
+      btn.appendChild(el("span", "", text));
+      btn.addEventListener("click", function(){
+        if (ui.locked || seg._fixed) return;
+        if (idx === seg.answer){
+          seg._fixed = true;
+          seg._btn.textContent = text;
+          seg._btn.classList.remove("selected");
+          seg._btn.classList.add("fixed");
+          seg._btn.disabled = true;
+          replaceRow.innerHTML = "";
+          selectedSeg = null;
+          remaining--;
+          if (remaining === 0) completeQuestion(q);
+          else toast("✅ 改對一處！還剩下 " + remaining + " 處錯誤。");
+        } else {
+          btn.disabled = true;
+          btn.classList.add("wrong");
+          wrongAttempt(q);
+        }
+      });
+      wrap.appendChild(btn);
+    });
+    replaceRow.appendChild(wrap);
+  }
+  box.appendChild(textBox);
+  box.appendChild(replaceRow);
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- 社會首頁：選擇期中考／期末考 ---------- */
+function progressText(id){
+  var s = loadModeState(id);
+  if (!s.started) return "尚未開始・5 顆愛心等你出發";
+  if (s.finished) return "✅ 已完成・證書等級 " + (s.grade || "") + "・錯題裂痕 " + s.wrongIds.length + " 道（已修補）";
+  if (s.phase === "review") return "🔧 進行中・" + MODES[id].reviewRoom + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道";
+  return "▶️ 進行中・" + MODES[id].chapters[Math.min(s.ch,3)].tag + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道・道具 " + s.tools.length + " / 4";
+}
+function refreshHomeCards(){
+  [["midterm","midProgress","midStartBtn","midRestartBtn","期中考"],
+   ["final","finProgress","finStartBtn","finRestartBtn","期末考"]].forEach(function(cfg){
+    var s = loadModeState(cfg[0]);
+    $(cfg[1]).textContent = progressText(cfg[0]);
+    $(cfg[2]).textContent = !s.started ? "開始" + cfg[4] + "特訓"
+      : s.finished ? "查看" + cfg[4] + "證書"
+      : "繼續" + cfg[4] + "特訓";
+    var rb = $(cfg[3]);
+    rb.style.display = s.started ? "" : "none";
+    rb.classList.remove("confirm");
+    rb.textContent = "重新開始" + cfg[4] + "模式";
+    rb._confirming = false;
+  });
+}
+function showHome(){
+  saveState();
+  playerName = loadName() || playerName;
+  $("nameInput").value = playerName;
+  refreshHomeCards();
+  $("homeOverlay").classList.add("show");
+  $("homeOverlay").scrollTop = 0;
   previewScene();
 }
 function previewScene(){
+  $("modePill").textContent = "社會首頁・請選擇複習範圍";
+  $("placeCap").textContent = "目前關卡";
   $("placeVal").textContent = "文化資產局總部";
-  $("chapterTag").textContent = "序章｜接受緊急修復任務";
+  $("chapterTag").textContent = "社會首頁｜期中考・期末考分開特訓";
   $("scene").innerHTML = SCENES.hq;
   renderRestore(0);
-  renderHearts(-1);
-  renderTools(-1);
-  var keepCh = state.ch; state.ch = 3;
-  setNPC("normal");
-  state.ch = keepCh;
-  $("nameTag").textContent = "文化資產局";
+  /* 首頁預覽不動到任一模式的進度 */
+  var keepMode = mode, keepState = state;
+  mode = null; state = null;
+  renderStatus(-1, -1);
+  mode = keepMode; state = keepState;
+  setNPC({ name:"文化資產局", color:"#7a5aa6", skin:"#f2c49b", hat:"bun", tie:true }, "normal");
   hidePanels();
-  typeText("緊急通知！臺灣四處歷史現場出現裂痕與迷霧，急需一位古蹟修復師出發修復。請在上方輸入你的名字，接受任務吧！", null);
+  typeText("緊急通知！臺灣的歷史現場出現裂痕與迷霧。請先輸入修復師名字，再選擇「期中考複習」或「期末考複習」，出發修復吧！", null);
 }
-function beginNewGame(){
+function enterMode(id){
   var name = $("nameInput").value.trim();
   if (!name){
     toast("✏️ 先輸入你的修復師名字喔！");
     $("nameInput").focus();
     return;
   }
-  state = { name:name, hearts:5, ch:0, q:0, tools:[], mistakes:0, refills:0, started:true, finished:false };
-  save();
-  $("prologueOverlay").classList.remove("show");
-  toast("🗺️ " + name + "修復師，出發前往臺南！");
-  startChapter(0, false);
-}
-$("startBtn").addEventListener("click", beginNewGame);
-$("nameInput").addEventListener("keydown", function(e){
-  if (e.key === "Enter") beginNewGame();
-});
-$("continueBtn").addEventListener("click", function(){
-  var s = loadSave();
-  if (!s) return;
-  state = s;
-  $("prologueOverlay").classList.remove("show");
+  playerName = name;
+  saveName();
+  modeId = id;
+  mode = MODES[id];
+  state = loadModeState(id);
+  $("homeOverlay").classList.remove("show");
+  $("modePill").textContent = mode.pill;
   if (state.finished){
-    startChapter(3, true);
+    var last = mode.chapters[mode.chapters.length - 1];
+    setupStage(last);
     renderRestore(100);
+    renderStatus(-1, -1);
+    hidePanels();
+    typeText(playerName + "修復師，這個模式已經修復完成了！這是你的證書。", null);
     showCertificate();
     return;
   }
-  var chIndex = Math.min(state.ch, CHAPTERS.length - 1);
-  var qIndex = state.q || 0;
-  startChapter(chIndex, true);
-  state.q = qIndex;
-  renderRestore(qIndex === 1 ? 55 : 0);
-  hidePanels();
-  typeText("歡迎回來，" + state.name + "修復師！我們接著修復「" + CHAPTERS[chIndex].place + "」，繼續加油！", function(){
-    showNext("繼續修復 ▶", askQuestion);
-  });
+  if (!state.started){
+    state = defaultState();
+    state.started = true;
+    saveState();
+    toast("🗺️ " + playerName + "修復師，出發！" + mode.title);
+    startChapter(0, false);
+    return;
+  }
+  /* 接續進度：若離開前已答對目前題目，直接推進到下一題，不重複作答 */
+  if (state.answered){
+    state.answered = false;
+    if (state.phase === "review"){
+      if (state.reviewIndex < state.wrongIds.length - 1){
+        state.reviewIndex++; saveState();
+        $("scene").innerHTML = SCENES.hq;
+        askCurrent();
+      } else {
+        var lastCh = mode.chapters[mode.chapters.length - 1];
+        setupStage(lastCh); renderRestore(100); renderStatus(-1,-1); hidePanels();
+        showCertificate();
+      }
+    } else if (state.q === 0){
+      state.q = 1; saveState();
+      setupStage(currentChapter());
+      askCurrent();
+    } else if (state.ch < mode.chapters.length - 1){
+      startChapter(state.ch + 1, false);
+    } else if (state.wrongIds.length > 0){
+      startReviewRoom();
+    } else {
+      var lastCh2 = mode.chapters[mode.chapters.length - 1];
+      setupStage(lastCh2); renderRestore(100); renderStatus(-1,-1); hidePanels();
+      showCertificate();
+    }
+    return;
+  }
+  if (state.phase === "review"){
+    $("scene").innerHTML = SCENES.hq;
+    toast("🔧 歡迎回來，繼續修補錯題裂痕！");
+    askCurrent();
+  } else {
+    var chIndex = Math.min(state.ch, mode.chapters.length - 1);
+    var qIndex = state.q || 0;
+    startChapter(chIndex, true);
+    state.q = qIndex;
+    renderRestore(qIndex === 1 ? 55 : 0);
+    hidePanels();
+    typeText("歡迎回來，" + playerName + "修復師！我們接著修復「" + mode.chapters[chIndex].place + "」，繼續加油！", function(){
+      showNext("繼續修復 ▶", askCurrent);
+    });
+  }
+}
+$("midStartBtn").addEventListener("click", function(){ enterMode("midterm"); });
+$("finStartBtn").addEventListener("click", function(){ enterMode("final"); });
+$("nameInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter") toast("👆 名字填好了！再點下面選擇期中考或期末考。");
 });
+function bindRestart(btnId, id, label){
+  $(btnId).addEventListener("click", function(){
+    var btn = $(btnId);
+    if (!btn._confirming){
+      btn._confirming = true;
+      btn.classList.add("confirm");
+      btn.textContent = "確定要清掉" + label + "進度重新開始嗎？再點一次確定";
+      return;
+    }
+    clearModeState(id);
+    if (modeId === id){ state = defaultState(); }
+    refreshHomeCards();
+    toast("🔄 " + label + "模式已重新開始，另一個模式的進度不受影響。");
+  });
+}
+bindRestart("midRestartBtn", "midterm", "期中考");
+bindRestart("finRestartBtn", "final", "期末考");
+$("homeBtn").addEventListener("click", showHome);
 
 /* ---------- 科目選單：尚未推出的科目友善提示 ---------- */
 document.querySelectorAll("[data-soon]").forEach(function(btn){
@@ -1085,16 +2004,9 @@ document.querySelectorAll("[data-soon]").forEach(function(btn){
 
 /* ---------- 初始化 ---------- */
 (function init(){
-  var s = loadSave();
-  if (s && s.started && s.name){
-    state = s;
-    $("nameInput").value = s.name;
-    var btn = $("continueBtn");
-    btn.style.display = "";
-    btn.textContent = s.finished
-      ? "查看上次的修復師證書"
-      : "繼續上次進度（" + CHAPTERS[Math.min(s.ch,3)].tag + "）";
-  }
+  playerName = loadName();
+  $("nameInput").value = playerName;
+  refreshHomeCards();
   previewScene();
 })();
 </script>
