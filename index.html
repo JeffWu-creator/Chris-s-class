@@ -13,6 +13,7 @@
 :root{
   --bg:#eef4ff; --paper:#ffffff; --paper2:#f6f9ff; --ink:#17365d; --muted:#5b6b82;
   --coral:#ff6b57; --coral-soft:#ffe9e4; --teal:#0b8f8c; --teal-soft:#dcf3f1;
+  --math:#5457d6; --math-soft:#e6e7ff; --math-on:#ffffff;
   --mustard:#f5b921; --mustard-soft:#fff3d6; --line:#d9e4f5; --good:#1d9e63; --good-soft:#dff6e9;
   --bad:#e0483e; --bad-soft:#ffe3e0; --shadow:0 10px 28px rgba(23,54,93,.12);
   --radius:20px;
@@ -21,6 +22,7 @@
   :root{
     --bg:#0e1a2e; --paper:#17283f; --paper2:#1c3049; --ink:#eef4ff; --muted:#a9bcd4;
     --coral:#ff8570; --coral-soft:#3d2a33; --teal:#2fc4c0; --teal-soft:#173b3e;
+    --math:#a5a8ff; --math-soft:#292a4d; --math-on:#1d1e3f;
     --mustard:#ffc94d; --mustard-soft:#3a3220; --line:#2c4462; --good:#3ecf8a; --good-soft:#173a2a;
     --bad:#ff7a6e; --bad-soft:#402726; --shadow:0 10px 28px rgba(0,0,0,.35);
   }
@@ -60,6 +62,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .subject-item.available .s-sub{color:var(--teal);font-size:13px}
 .subject-item.available:hover{border-color:var(--teal);filter:brightness(1.04)}
 .subject-item.available:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal)}
+.subject-item.available.math{background:var(--math-soft);border-color:var(--math);
+  box-shadow:0 4px 0 var(--math)}
+.subject-item.available.math .s-ico{background:var(--math);color:var(--math-on)}
+.subject-item.available.math .s-sub{color:var(--math)}
+.subject-item.available.math:hover{border-color:var(--math)}
+.subject-item.available.math:active{box-shadow:0 1px 0 var(--math)}
 .subject-item:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
 .subject-note{margin:-8px 0 20px;padding:14px 18px;border-radius:16px;text-align:center;
   background:var(--mustard-soft);border:3px solid var(--mustard);color:var(--ink);
@@ -402,18 +410,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
 </head>
 <body>
 <div class="wrap">
-  <!-- 科目切換：社會 social/ 已上傳並啟用。數學／自然／國語資料夾上傳後，
-       把該科目的 button 改成 <a class="subject-item available" href="math/">
-       （自然 science/、國語 chinese/），並把「即將推出」改成「點我去玩 →」。 -->
+  <!-- 科目切換：數學 math/ 與社會 social/ 已啟用。自然／國語資料夾上傳後，
+       把該科目的 button 改成 <a class="subject-item available" href="science/">
+       （國語 chinese/），並把「即將推出」改成「點我去玩 →」。 -->
   <nav class="subject-nav" aria-label="科目切換">
     <span class="subject-item current" aria-current="page">
       <span class="s-ico" aria-hidden="true">Aa</span>
       <span class="s-text">英文<span class="s-sub">目前科目 · ENGLISH</span></span>
     </span>
-    <button type="button" class="subject-item soon" data-subject="數學" data-href="math/">
+    <a class="subject-item available math" href="math/" aria-label="數學，點我去玩">
       <span class="s-ico" aria-hidden="true">123</span>
-      <span class="s-text">數學<span class="s-sub">即將推出</span></span>
-    </button>
+      <span class="s-text">數學<span class="s-sub">點我去玩 →</span></span>
+    </a>
     <button type="button" class="subject-item soon" data-subject="自然" data-href="science/">
       <span class="s-ico" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4"/><path d="M11 3v6.2L5.6 18a2 2 0 0 0 1.8 3h9.2a2 2 0 0 0 1.8-3L13 9.2V3"/><path d="M8 15h8"/></svg>
@@ -2362,11 +2370,11 @@ document.querySelectorAll(".tab").forEach(function(t){
 
 /* Subject switcher: subjects whose folder is not uploaded yet stay on this
    page and show a big note right under the menu (plus the toast), so a tap
-   never looks like it did nothing. Social is a real link to social/. */
+   never looks like it did nothing. Math and Social are real links. */
 var subjectNoteTimer = null;
 document.querySelectorAll(".subject-item.soon").forEach(function(item){
   item.addEventListener("click", function(){
-    var msg = item.getAttribute("data-subject") + "還在準備中，即將推出！先玩英文或社會吧，敬請期待！";
+    var msg = item.getAttribute("data-subject") + "還在準備中，即將推出！先玩英文、數學或社會吧，敬請期待！";
     var note = document.getElementById("subjectNote");
     note.textContent = msg;
     note.hidden = false;

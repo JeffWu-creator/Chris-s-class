@@ -44,7 +44,10 @@
   .subj.current{ background:var(--brick); border-color:var(--brick); color:#fff; cursor:default; }
   .subj.current small{ color:#ffd9a8; }
   .subj.soon{ color:#9a8f7a; background:#faf6ec; }
+  .subj.play{ background:var(--teal); border-color:var(--teal); color:#fff; box-shadow:0 4px 12px rgba(23,126,122,.35); }
+  .subj.play small{ color:#c8f0ec; }
   a.subj:hover{ border-color:var(--gold); }
+  a.subj.play:hover{ filter:brightness(1.08); border-color:var(--teal); }
 
   /* ---------- 標題、模式列與狀態列 ---------- */
   .titlebar{ text-align:center; margin:14px 0 10px; }
@@ -390,11 +393,11 @@
 <body>
 <div class="wrap">
 
-  <!-- 科目切換選單（放在 social/ 資料夾時，英文連回上一層） -->
+  <!-- 科目切換選單（放在 social/ 資料夾時，英文連回上一層、數學連到上一層的 math/） -->
   <nav class="subjects" aria-label="科目切換">
     <span class="label">科目</span>
     <a class="subj" href="../">英文</a>
-    <button type="button" class="subj soon" data-soon="數學">數學 <small>即將推出</small></button>
+    <a class="subj play" href="../math/">數學 <small>點我去玩 →</small></a>
     <button type="button" class="subj soon" data-soon="自然">自然 <small>即將推出</small></button>
     <span class="subj current" aria-current="page">社會 <small>目前科目</small></span>
     <button type="button" class="subj soon" data-soon="國語">國語 <small>即將推出</small></button>
