@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>期末考大魔王決戰：四科勇者傳說</title>
+<style>
+* { box-sizing: border-box;}
+:root{
+--ink:#1d1b33; --paper:#fff7e0; --paper2:#fffdf4;
+--gold:#ffc94d; --gold2:#ff9d2e; --red:#ff4d5e; --green:#3ddc84;
+--blue:#4da3ff; --purple:#8b5cf6; --navy:#14122e;
+}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0; color:#f4f1ff;
+font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+background:
+radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,.45), transparent 60%),
+radial-gradient(800px 500px at 5% 0%, rgba(77,163,255,.30), transparent 60%),
+linear-gradient(180deg,#191640 0%,#14122e 45%,#0e0c24 100%);
+min-height:100vh;
+padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{ font-family:inherit; cursor:pointer;}
+button:focus-visible, a:focus-visible, input:focus-visible{ outline:3px solid var(--gold); outline-offset:2px;}
+
+/* ===== 科目選單（固定上方，不遮舞台） ===== */
+.subject-nav{
+position:sticky; top:0; z-index:60;
+background:rgba(16,14,42,.94); backdrop-filter:blur(8px);
+border-bottom:2px solid rgba(255,201,77,.45);
+padding:8px 10px;
+}
+.subject-nav .inner{ max-width:1080px; margin:0 auto; display:flex; gap:8px; align-items:center;}
+.subject-nav .links{ flex:1; display:grid; grid-template-columns:repeat(6,1fr); gap:8px;}
+.subject-nav a,.subject-nav .current{
+display:flex; align-items:center; justify-content:center; gap:4px;
+min-height:46px; padding:8px 4px; border-radius:12px;
+font-size:16px; font-weight:700; text-decoration:none; text-align:center;
+color:#e8e4ff; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.16);
+}
+.subject-nav a:active{ transform:scale(.97);}
+.subject-nav .current{ background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#3a2400; border-color:#ffe1a1;}
+#soundToggle{
+flex:0 0 auto; width:52px; height:46px; border-radius:12px; font-size:20px;
+background:rgba(255,255,255,.08); color:#fff; border:2px solid rgba(255,255,255,.16);
+}
+
+main{ max-width:1080px; margin:0 auto; padding:16px 14px 48px;}
+.hidden{ display:none!important;}
+
+/* ===== 開場 ===== */
+.hero-title{ text-align:center; padding:14px 6px 4px;}
+.hero-title .kicker{ font-size:16px; letter-spacing:.35em; color:var(--gold); font-weight:700;}
+.hero-title h1{ margin:8px 0 6px; font-size:clamp(30px,6vw,52px); line-height:1.2;
+text-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 28px rgba(255,157,46,.45);}
+.hero-title p{ margin:0 auto; max-width:720px; font-size:17px; line-height:1.7; color:#d9d4ff;}
+.panel{
+background:linear-gradient(180deg,var(--paper2),var(--paper)); color:var(--ink);
+border:3px solid #e8c877; border-radius:22px; padding:22px;
+box-shadow:0 18px 40px rgba(0,0,0,.45); margin-top:20px;
+}
+.panel h2{ margin:0 0 12px; font-size:24px;}
+.name-row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:18px;}
+.name-row label{ font-size:18px; font-weight:800;}
+#heroName{
+flex:1; min-width:200px; min-height:54px; font-size:20px; font-weight:700;
+padding:10px 16px; border-radius:14px; border:3px solid #c9b8ff; color:var(--ink); background:#fff;
+}
+.class-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+.class-card{
+text-align:left; border:3px solid #ddd2b8; background:#fff; border-radius:18px;
+padding:16px 14px; min-height:150px; color:var(--ink); transition:transform .12s, border-color .12s, box-shadow .12s;
+}
+.class-card .face{ font-size:44px; line-height:1;}
+.class-card .cname{ font-size:21px; font-weight:900; margin:8px 0 4px;}
+.class-card .cdesc{ font-size:15px; line-height:1.55; color:#55506e;}
+.class-card .cbonus{ margin-top:8px; font-size:14px; font-weight:800; color:#b45f00;}
+.class-card[aria-pressed="true"]{ border-color:var(--gold2); box-shadow:0 0 0 3px rgba(255,157,46,.35), 0 10px 22px rgba(180,95,0,.25); transform:translateY(-3px); background:#fff6dd;}
+.rules{ margin:20px 0 0; padding:16px 18px; background:#efe9ff; border-radius:16px; font-size:16px; line-height:1.75;}
+.rules b{ color:#5b21b6;}
+.big-btn{
+display:block; width:100%; margin-top:20px; min-height:64px; border:none; border-radius:18px;
+font-size:24px; font-weight:900; letter-spacing:.08em; color:#3a2400;
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+box-shadow:0 8px 0 #b45f00, 0 16px 28px rgba(0,0,0,.35);
+}
+.big-btn:active{ transform:translateY(4px); box-shadow:0 4px 0 #b45f00;}
+
+/* ===== 戰鬥舞台 ===== */
+.battle-top{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:4px 0 10px;}
+.round-badge{
+background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.22);
+padding:8px 16px; border-radius:999px; font-weight:800; font-size:16px;
+}
+.round-badge.rage{ background:#5b1020; border-color:var(--red); color:#ffd7db;}
+.progress-track{ flex:1; min-width:140px; height:16px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden; border:2px solid rgba(255,255,255,.2);}
+#progressFill{ height:100%; width:0%; background:linear-gradient(90deg,var(--blue),var(--green)); transition:width .5s;}
+
+.arena{
+position:relative; height:350px; border-radius:24px; overflow:hidden;
+border:3px solid rgba(255,201,77,.55);
+background:
+radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+radial-gradient(2px 2px at 32% 10%, #ffe9a8 50%, transparent 51%),
+radial-gradient(2px 2px at 55% 22%, #fff 50%, transparent 51%),
+radial-gradient(3px 3px at 74% 12%, #fff 50%, transparent 51%),
+radial-gradient(2px 2px at 90% 30%, #ffe9a8 50%, transparent 51%),
+radial-gradient(2px 2px at 45% 34%, #fff 50%, transparent 51%),
+radial-gradient(120px 120px at 88% 8%, rgba(255,233,168,.85), rgba(255,233,168,0) 70%),
+linear-gradient(180deg,#241b5e 0%,#3b2378 42%,#6d2a6e 72%,#2a1a4e 100%);
+box-shadow:0 18px 40px rgba(0,0,0,.5);
+}
+.arena .castle{ position:absolute; left:0; right:0; bottom:64px; height:120px; opacity:.5;}
+.arena .ground{
+position:absolute; left:-10%; right:-10%; bottom:-70px; height:170px; border-radius:50%;
+background:radial-gradient(ellipse at 50% 30%, #4c3a8f 0%, #2c2160 55%, #1b1445 100%);
+border-top:3px solid rgba(255,201,77,.5);
+}
+#fxCanvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:6;}
+.fighter{ position:absolute; z-index:5; width:min(300px,52%);}
+.fighter .sprite{ font-size:104px; line-height:1; text-align:center; filter:drop-shadow(0 12px 14px rgba(0,0,0,.55)); animation:bob 2.2s ease-in-out infinite;}
+.fighter.boss{ top:14px; right:16px;}
+.fighter.boss .sprite{ font-size:118px;}
+.fighter.hero{ left:16px; bottom:16px;}
+@keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-9px);}}
+.fighter .plate{
+margin-top:6px; background:rgba(10,8,34,.82); border:2px solid rgba(255,255,255,.28);
+border-radius:14px; padding:8px 12px;
+}
+.fighter .fname{ font-weight:900; font-size:17px; display:flex; justify-content:space-between; gap:8px;}
+.hp-track{ height:18px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; margin-top:6px; border:1px solid rgba(0,0,0,.5);}
+.hp-fill{ height:100%; transition:width .6s ease;}
+#bossHpFill{ width:100%; background:linear-gradient(90deg,#ff2e4d,#ff7a45);}
+#heroHpFill{ width:100%; background:linear-gradient(90deg,#1fbf6b,#7be495);}
+.hearts{ font-size:19px; letter-spacing:2px; margin-top:4px;}
+.combo-badge{
+position:absolute; left:16px; top:14px; z-index:7;
+background:linear-gradient(135deg,#ff9d2e,#ff4d5e); color:#fff; font-weight:900;
+padding:9px 16px; border-radius:999px; font-size:18px; border:2px solid #ffe1a1;
+box-shadow:0 8px 20px rgba(0,0,0,.4); opacity:0; transform:scale(.8); transition:opacity .2s, transform .2s;
+}
+.combo-badge.show{ opacity:1; transform:scale(1);}
+.skill-banner{
+position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.7); z-index:9;
+background:linear-gradient(90deg,transparent, rgba(20,10,60,.92) 18%, rgba(20,10,60,.92) 82%, transparent);
+color:#ffe9a8; font-size:clamp(24px,5vw,40px); font-weight:900; letter-spacing:.12em;
+padding:14px 54px; text-align:center; white-space:nowrap; opacity:0; pointer-events:none;
+text-shadow:0 0 18px rgba(255,157,46,.9);
+}
+.skill-banner.show{ animation:bannerIn 1.5s ease forwards;}
+@keyframes bannerIn{ 0%{opacity:0; transform:translate(-50%,-50%) scale(.7);} 18%{opacity:1; transform:translate(-50%,-50%) scale(1.05);} 30%{transform:translate(-50%,-50%) scale(1);} 80%{opacity:1;} 100%{opacity:0; transform:translate(-50%,-58%) scale(1);}}
+.damage-float{
+position:absolute; right:9%; top:34%; z-index:9; font-size:clamp(30px,6vw,48px); font-weight:900;
+color:#ffd166; text-shadow:0 3px 0 #b4001e, 0 0 22px rgba(255,77,94,.9); opacity:0; pointer-events:none; white-space:nowrap;
+}
+.damage-float.show{ animation:dmgUp 1.5s ease forwards;}
+.damage-float.hero-hit{ right:auto; left:9%; top:auto; bottom:38%; color:#ff8fa0;}
+@keyframes dmgUp{ 0%{opacity:0; transform:translateY(16px) scale(.8);} 20%{opacity:1; transform:translateY(0) scale(1.12);} 35%{transform:translateY(-6px) scale(1);} 100%{opacity:0; transform:translateY(-52px) scale(1);}}
+.shake{ animation:shake.5s ease;}
+@keyframes shake{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-9px);} 40%{transform:translateX(8px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(4px);}}
+.flash-red{ animation:flashRed.55s ease;}
+@keyframes flashRed{ 0%,100%{filter:none;} 30%{filter:brightness(1.9) sepia(1) hue-rotate(-45deg) saturate(4);}}
+.boss-enraged .sprite{ filter:drop-shadow(0 0 26px rgba(255,46,77,.95));}
+
+/* ===== 答題框 ===== */
+.question-card{
+margin-top:16px; background:linear-gradient(180deg,var(--paper2),var(--paper)); color:var(--ink);
+border:3px solid #e8c877; border-radius:22px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.q-meta{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
+.subject-tag{ font-weight:900; font-size:16px; padding:7px 14px; border-radius:999px; color:#fff;}
+.tag-國語{ background:#c2410c;}.tag-數學{ background:#1d4ed8;}
+.tag-自然{ background:#15803d;}.tag-社會{ background:#7c3aed;}
+.topic-tag{ font-size:15px; font-weight:700; color:#5b5578; background:#efe9ff; padding:7px 12px; border-radius:999px;}
+.q-text{ font-size:clamp(19px,2.6vw,23px); line-height:1.75; font-weight:700; margin:4px 0 16px; white-space:pre-line;}
+.options{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.option-btn{
+display:flex; gap:12px; align-items:flex-start; text-align:left;
+min-height:64px; padding:14px 16px; border-radius:16px; font-size:18px; line-height:1.55; font-weight:700;
+background:#fff; color:var(--ink); border:3px solid #d8cfae;
+}
+.option-btn .letter{
+flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+background:#efe9ff; color:#5b21b6; font-weight:900; font-size:17px;
+}
+.option-btn:not(:disabled):active{ transform:scale(.98);}
+.option-btn.correct{ border-color:#16a34a; background:#dcfce7;}
+.option-btn.correct .letter{ background:#16a34a; color:#fff;}
+.option-btn.wrong{ border-color:#dc2626; background:#fee2e2;}
+.option-btn.wrong .letter{ background:#dc2626; color:#fff;}
+.option-btn:disabled{ opacity:.92; cursor:default;}
+.feedback{ margin-top:16px; border-radius:16px; padding:16px 18px; font-size:17px; line-height:1.7;}
+.feedback.good{ background:#dcfce7; border:2px solid #16a34a;}
+.feedback.bad{ background:#fee2e2; border:2px solid #dc2626;}
+.feedback .fb-title{ font-size:20px; font-weight:900; margin-bottom:4px;}
+.feedback .revive-note{ margin-top:8px; font-weight:900; color:#92400e; background:#fef3c7; border-radius:10px; padding:8px 12px;}
+.next-btn{
+display:block; width:100%; margin-top:14px; min-height:60px; border:none; border-radius:16px;
+font-size:21px; font-weight:900; color:#fff; background:linear-gradient(135deg,#7c3aed,#4f46e5);
+box-shadow:0 6px 0 #312e81;
+}
+.next-btn:active{ transform:translateY(3px); box-shadow:0 3px 0 #312e81;}
+.interlude{ text-align:center; padding:10px 4px;}
+.interlude .big-emoji{ font-size:72px;}
+.interlude h2{ font-size:30px; margin:10px 0 8px;}
+.interlude p{ font-size:18px; line-height:1.75; max-width:640px; margin:0 auto;}
+
+/* ===== 結算 ===== */
+.grade-wrap{ text-align:center;}
+.grade-letter{
+display:inline-flex; align-items:center; justify-content:center; width:130px; height:130px; border-radius:50%;
+font-size:76px; font-weight:900; color:#3a2400;
+background:radial-gradient(circle at 35% 30%, #fff3c4, var(--gold) 55%, var(--gold2));
+border:5px solid #fff; box-shadow:0 14px 34px rgba(180,95,0,.45);
+}
+.grade-title{ font-size:clamp(26px,5vw,38px); font-weight:900; margin:14px 0 6px;}
+.grade-sub{ font-size:17px; line-height:1.7; color:#55506e; max-width:640px; margin:0 auto;}
+.stat-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px;}
+.stat-box{ background:#efe9ff; border-radius:16px; padding:14px 8px; text-align:center;}
+.stat-box .num{ font-size:28px; font-weight:900; color:#5b21b6;}
+.stat-box .lbl{ font-size:14px; font-weight:700; color:#55506e; margin-top:2px;}
+.subject-bars{ margin-top:18px; display:grid; gap:14px;}
+.sbar .sbar-head{ display:flex; justify-content:space-between; font-weight:900; font-size:17px; margin-bottom:6px;}
+.sbar-track{ height:24px; border-radius:999px; background:#e7e2d2; overflow:hidden;}
+.sbar-fill{ height:100%; border-radius:999px; transition:width .8s ease;}
+.fill-國語{ background:#ea580c;}.fill-數學{ background:#2563eb;}
+.fill-自然{ background:#16a34a;}.fill-社會{ background:#7c3aed;}
+.verdict{ margin-top:18px; font-size:17px; line-height:1.8; background:#fff6dd; border:2px dashed #e8c877; border-radius:16px; padding:14px 18px;}
+.cheat-list{ margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px;}
+.cheat-list li{ background:#fff; border:2px solid #e7e2d2; border-radius:14px; padding:14px 16px; font-size:16px; line-height:1.7;}
+.cheat-list .cheat-head{ font-weight:900; margin-bottom:2px;}
+.cheat-list .cheat-ans{ color:#15803d; font-weight:800;}
+
+@media (max-width:760px){
+.subject-nav .links{ grid-template-columns:repeat(3,1fr);}
+.class-grid{ grid-template-columns:1fr 1fr;}
+.options{ grid-template-columns:1fr;}
+.arena{ height:330px;}
+.fighter{ width:47%;}
+.fighter.boss{ top:10px; right:10px;}
+.fighter.hero{ left:10px; bottom:10px;}
+.fighter .sprite{ font-size:62px;}
+.fighter.boss .sprite{ font-size:74px;}
+.fighter .plate{ padding:7px 9px;}
+.fighter .fname{ font-size:13px; flex-direction:column; gap:0;}
+.hearts{ font-size:14px; letter-spacing:1px;}
+.stat-row{ grid-template-columns:1fr 1fr;}
+.panel,.question-card{ padding:16px;}
+.skill-banner{ padding:12px 22px; white-space:normal; width:92%;}
+}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{ animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
+.fighter .sprite{ animation:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="subject-nav" aria-label="科目選單">
+<div class="inner">
+<div class="links">
+<a href="../">🔤 英文</a>
+<a href="../math/">📐 數學</a>
+<a href="../science/">🔬 自然</a>
+<a href="../social/">🏯 社會</a>
+<a href="../chinese/">📚 國語</a>
+<span class="current" aria-current="page">⚔️ 總複習</span>
+</div>
+<button id="soundToggle" type="button" aria-label="音效開關" aria-pressed="true">🔊</button>
+</div>
+</nav>
+
+<main>
+<!-- ===== 開場 ===== -->
+<section id="startScreen">
+<div class="hero-title">
+<div class="kicker">五上期末考總複習</div>
+<h1>⚔️ 期末考大魔王決戰<br>四科勇者傳說</h1>
+<p>「期末考混沌大魔王」擋住了寒假的大門！國語、數學、自然、社會四科知識，就是你的武器。答對 20 題、修好錯題，施放四科終極奧義，把寒假搶回來！</p>
+</div>
+
+<div class="panel">
+<h2>🛡️ 勇者登錄</h2>
+<div class="name-row">
+<label for="heroName">勇者名字</label>
+<input id="heroName" type="text" maxlength="12" placeholder="輸入你的名字（例如：小勇）" autocomplete="off">
+</div>
+<h2>✨ 選擇你的職業</h2>
+<div class="class-grid" id="classGrid" role="group" aria-label="選擇職業"></div>
+<div class="rules">
+<b>戰鬥規則：</b>共 20 題，國、數、自、社各 5 題隨機輪流出現。魔王 HP <b>2000</b>，答對造成 <b>100</b> 點傷害；連續答對觸發 <b>Combo</b>，2 連擊 +20、3 連擊 +40，越連越痛！職業對應科目答對再 <b>+30</b>。勇者 HP <b>500</b>（5 顆愛心），答錯被魔王反擊扣 100。20 題打完後，錯題會讓魔王狂暴復活——把錯題全部答對，才能施放終極奧義！<br>
+<span style="color:#55506e">範圍說明：五上總複習，包含前半學期累積重點與先備延伸題，考前一次練好練滿。</span>
+</div>
+<button class="big-btn" id="startBtn" type="button">⚔️ 出發討伐大魔王！</button>
+</div>
+</section>
+
+<!-- ===== 戰鬥 ===== -->
+<section id="battleScreen" class="hidden">
+<div class="battle-top">
+<span class="round-badge" id="roundBadge">第 1 / 20 回合</span>
+<div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div>
+<span class="round-badge" id="scoreBadge">答對 0 題</span>
+</div>
+
+<div class="arena" id="arena">
+<svg class="castle" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#120d33" d="M0 120 V70 h60 V40 h18 v-22 h14 v22 h18 v30 h90 V55 h22 v-30 h16 v30 h22 v15 h120 V45 h20 v-26 h15 v26 h20 v25 h110 V60 h22 v-34 h16 v34 h22 v10 h100 V48 h20 v-24 h15 v24 h20 v22 h95 v50 Z"/>
+</svg>
+<div class="ground"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="combo-badge" id="comboBadge">🔥 2 COMBO！</div>
+
+<div class="fighter boss" id="bossFighter">
+<div class="sprite" id="bossSprite" aria-hidden="true">👹</div>
+<div class="plate">
+<div class="fname"><span>期末考混沌大魔王</span><span id="bossHpText">2000 / 2000</span></div>
+<div class="hp-track"><div class="hp-fill" id="bossHpFill"></div></div>
+</div>
+</div>
+
+<div class="fighter hero" id="heroFighter">
+<div class="plate">
+<div class="fname"><span id="heroPlateName">勇者</span><span id="heroHpText">500 / 500</span></div>
+<div class="hp-track"><div class="hp-fill" id="heroHpFill"></div></div>
+<div class="hearts" id="hearts" aria-label="勇者愛心">❤️❤️❤️❤️❤️</div>
+</div>
+<div class="sprite" id="heroSprite" aria-hidden="true">⚔️</div>
+</div>
+
+<div class="skill-banner" id="skillBanner" aria-live="polite"></div>
+<div class="damage-float" id="damageFloat" aria-hidden="true"></div>
+</div>
+
+<div class="question-card" id="questionCard">
+<div id="questionArea">
+<div class="q-meta">
+<span class="subject-tag" id="subjectTag">📚 國語屬性考題</span>
+<span class="topic-tag" id="topicTag"></span>
+</div>
+<p class="q-text" id="questionText"></p>
+<div class="options" id="optionsBox"></div>
+<div class="feedback hidden" id="feedbackBox" aria-live="polite"></div>
+<button class="next-btn hidden" id="nextBtn" type="button">下一回合 ➜</button>
+</div>
+<div id="interludeArea" class="interlude hidden">
+<div class="big-emoji" id="interludeEmoji">🔥</div>
+<h2 id="interludeTitle"></h2>
+<p id="interludeText"></p>
+<button class="next-btn" id="interludeBtn" type="button">繼續戰鬥 ➜</button>
+</div>
+</div>
+</section>
+
+<!-- ===== 結算 ===== -->
+<section id="resultScreen" class="hidden">
+<div class="panel">
+<div class="grade-wrap">
+<div style="font-size:54px" aria-hidden="true">🏆</div>
+<div class="grade-letter" id="gradeLetter">S</div>
+<div class="grade-title" id="gradeTitle"></div>
+<p class="grade-sub" id="gradeSub"></p>
+</div>
+<div class="stat-row">
+<div class="stat-box"><div class="num" id="statCorrect">0/20</div><div class="lbl">第一次答對</div></div>
+<div class="stat-box"><div class="num" id="statCombo">0</div><div class="lbl">最高 Combo</div></div>
+<div class="stat-box"><div class="num" id="statDamage">0</div><div class="lbl">總傷害</div></div>
+<div class="stat-box"><div class="num" id="statHearts">0</div><div class="lbl">剩餘愛心</div></div>
+</div>
+<h2 style="margin-top:22px">📊 四科戰力分析（第一次作答）</h2>
+<div class="subject-bars" id="subjectBars"></div>
+<div class="verdict" id="verdictBox"></div>
+<h2 style="margin-top:24px">📝 錯題考點小抄</h2>
+<ul class="cheat-list" id="cheatList"></ul>
+<button class="big-btn" id="againBtn" type="button">🔁 再戰一次</button>
+</div>
+</section>
+</main>
+
+<script>
+"use strict";
+/* ================= 資料 ================= */
+var CLASSES = [
+{ id:"chinese", name:"文曲劍士", face:"🗡️", subject:"國語", desc:"以文字為劍，成語修辭信手拈來。", bonus:"國語題答對傷害 +30"},
+{ id:"math", name:"幾何法師", face:"🧙", subject:"數學", desc:"算式就是咒語，圖形面積難不倒他。", bonus:"數學題答對傷害 +30"},
+{ id:"science", name:"元素遊俠", face:"🏹", subject:"自然", desc:"熟悉太陽、植物與水溶液的祕密。", bonus:"自然題答對傷害 +30"},
+{ id:"social", name:"歷史騎士", face:"🛡️", subject:"社會", desc:"穿越時空，守護臺灣歷史的記憶。", bonus:"社會題答對傷害 +30"}
+];
+var SKILLS = { "國語":"文曲星辰斬", "數學":"幾何次元砲", "自然":"元素風暴擊", "社會":"時空歷史盾破"};
+var SUBJECT_ICON = { "國語":"📚", "數學":"📐", "自然":"🔬", "社會":"🏯"};
+
+/* 每題：subject 科目 / topic 考點 / q 題幹 / options 選項 / answer 正解索引 / explain 解析 */
+var QUESTIONS = [
+/* ---- 國語 ---- */
+{ subject:"國語", topic:"字音字形・一字多音", q:"下列哪一組「載」字的讀音相同？",
+options:["載重／記載","記載／三年五載","載重／三年五載","記載／載歌載舞"], answer:1,
+explain:"「記載」和「三年五載」的「載」都讀ㄗㄞˇ；「載重、載歌載舞」讀ㄗㄞˋ。看到「載」先想意思：記錄、年歲讀ㄗㄞˇ，裝載、又……又……讀ㄗㄞˋ。"},
+{ subject:"國語", topic:"成語語境應用", q:"阿哲原本很怕上台，經過每天放學後反覆練習，期末發表時終於能從容地把報告說完，讓同學刮目相看。最適合形容他克服困難過程的成語是？",
+options:["半途而廢","三心二意","持之以恆","臨陣磨槍"], answer:2,
+explain:"每天持續練習、不放棄，就是「持之以恆」。「臨陣磨槍」是事到臨頭才匆忙準備，和阿哲天天練習的情況不一樣。"},
+{ subject:"國語", topic:"修辭法判斷", q:"「風兒輕輕地唱著歌，喚醒了沉睡的山林。」這句話用了哪一種修辭？",
+options:["譬喻","擬人","誇飾","排比"], answer:1,
+explain:"風不會唱歌、山林不會沉睡，把事物寫得像人一樣有動作和感情，就是「擬人」。譬喻要有「像、如」這類比喻詞。"},
+{ subject:"國語", topic:"關聯詞與句型", q:"「＿＿這次比賽輸了，＿＿他沒有放棄，反而更努力練習。」空格依序填入哪一組關聯詞最恰當？",
+options:["因為／所以","只要／就","與其／不如","雖然／但是"], answer:3,
+explain:"前後意思相反、形成轉折，用「雖然……但是……」。輸了卻不放棄，正是轉折關係。"},
+{ subject:"國語", topic:"短文主旨與推論", q:"學校在菜園旁設置堆肥箱，把落葉和果皮收集起來，經過一段時間，變成養分豐富的土壤。老師說，這些原本要丟掉的東西，只要妥善處理，就能回到土地，幫助蔬菜生長，也減少垃圾。學生每天輪流記錄溫度與濕度，才發現環保不是口號，而是從觀察和動手做開始。\n這段短文主要想告訴我們什麼？",
+options:["堆肥箱的溫度每天都會改變","環保要從日常觀察與實際行動做起","蔬菜生長需要很多水分","落葉和果皮應該全部丟掉"], answer:1,
+explain:"短文從堆肥寫到「環保不是口號，而是從觀察和動手做開始」，這句就是主旨。其他選項只是細節或與文意相反。"},
+/* ---- 數學 ---- */
+{ subject:"數學", topic:"公因數應用（累積複習）", q:"一張長 36 公分、寬 24 公分的長方形紙，要剪成大小相同、邊長最大的正方形，而且不能有剩下。正方形的邊長是幾公分？",
+options:["6 公分","8 公分","12 公分","18 公分"], answer:2,
+explain:"邊長要同時整除 36 和 24，又要最大，就是最大公因數。36 和 24 的最大公因數是 12，所以邊長 12 公分（共可剪 6 張）。"},
+{ subject:"數學", topic:"異分母分數加減", q:"媽媽買了 2又1/4 公斤的蘋果和 1又2/3 公斤的橘子，兩種水果共重幾公斤？",
+options:["3又3/7 公斤","3又5/12 公斤","3又11/12 公斤","4又1/12 公斤"], answer:2,
+explain:"先通分：2又1/4＝2又3/12，1又2/3＝1又8/12，相加是 3又11/12 公斤。記住：分母不同不能直接相加，要先通分！"},
+{ subject:"數學", topic:"平行四邊形面積", q:"一個平行四邊形的底是 12 公分，高是 8 公分，斜邊長 10 公分。它的面積是多少平方公分？",
+options:["80 平方公分","96 平方公分","120 平方公分","48 平方公分"], answer:1,
+explain:"平行四邊形面積＝底×高，高必須和底互相垂直。12×8＝96，斜邊 10 公分是干擾資訊，不要拿來乘！"},
+{ subject:"數學", topic:"小數乘法（先備延伸）", q:"已知 35×24＝840，那麼 3.5×0.24 的結果是多少？",
+options:["8.4","0.84","84","0.084"], answer:1,
+explain:"3.5 有一位小數、0.24 有兩位小數，積共有三位小數：840 往前數三位是 0.840，也就是 0.84。"},
+{ subject:"數學", topic:"時間的乘法", q:"一台機器運作一次需要 2 小時 35 分，連續運作 4 次，共需要多少時間？",
+options:["8 小時 20 分","9 小時 40 分","10 小時 20 分","10 小時 40 分"], answer:2,
+explain:"2 小時×4＝8 小時，35 分×4＝140 分＝2 小時 20 分，合起來是 10 小時 20 分。分鐘滿 60 要進位成 1 小時。"},
+/* ---- 自然 ---- */
+{ subject:"自然", topic:"太陽與影子（累積複習）", q:"在臺灣觀測太陽，下列關於夏至與冬至的敘述，哪一個正確？",
+options:["夏至正午太陽仰角最高、影子最短、白晝最長","夏至正午太陽仰角最低、影子最長","冬至白晝最長、影子最短","夏至和冬至正午的影子一樣長"], answer:0,
+explain:"夏至太陽仰角最高，正午影子最短、白晝最長；冬至剛好相反，仰角最低、影子最長、白晝最短。"},
+{ subject:"自然", topic:"植物繁殖（累積複習）", q:"下列植物和「利用營養器官繁殖」部位的配對，哪一個正確？",
+options:["地瓜——用葉繁殖","落地生根——用塊根繁殖","馬鈴薯——用塊莖繁殖","芋頭——用葉繁殖"], answer:2,
+explain:"馬鈴薯用塊莖繁殖。地瓜用塊根、落地生根用葉、芋頭用球莖，這三組是考試最愛考的配對，要分清楚！"},
+{ subject:"自然", topic:"水溶液酸鹼與指示劑", q:"把紫色高麗菜汁滴入檸檬汁中，顏色最可能變成什麼樣子？",
+options:["偏紅色","偏藍綠色","完全不變，還是紫色","變成黑色"], answer:0,
+explain:"檸檬汁是酸性，紫色高麗菜汁遇酸偏紅色；遇到小蘇打水這種鹼性溶液則偏藍綠色，中性溶液大致維持紫色。"},
+{ subject:"自然", topic:"水溶液的導電性", q:"下列哪一組水溶液都比較容易導電？",
+options:["糖水、酒精","純水、糖水","酒精、純水","食鹽水、小蘇打水"], answer:3,
+explain:"食鹽水和酸、鹼性水溶液（如小蘇打水、醋）容易導電；糖水、純水、酒精不容易導電。實驗時手要擦乾、注意安全喔。"},
+{ subject:"自然", topic:"摩擦力與兩力平衡", q:"用力推一個箱子，但箱子完全不動。下列敘述哪一個正確？",
+options:["箱子沒有受到摩擦力","推力與摩擦力大小相等、方向相反，兩力平衡","推力一定比摩擦力大，所以箱子不動","接觸面越粗糙，摩擦力越小"], answer:1,
+explain:"物體靜止時，推力和摩擦力大小相等、方向相反、作用在同一直線上，兩力平衡。而且接觸面越粗糙，摩擦力越大。"},
+/* ---- 社會 ---- */
+{ subject:"社會", topic:"史前文化", q:"下列史前文化與特徵的配對，哪一個正確？",
+options:["卑南文化——會煉鐵、對外貿易","十三行文化——只會打製石器、不知道用火","長濱文化——燒製陶器、開始農耕","長濱文化——打製石器、已經知道用火"], answer:3,
+explain:"舊石器時代長濱文化：打製石器、已知用火；新石器時代卑南文化：磨製石器、燒陶、農耕；金屬器時代十三行文化：煉鐵、對外貿易。"},
+{ subject:"社會", topic:"原住民族文化", q:"下列關於臺灣原住民族文化的敘述，哪一個正確？",
+options:["達悟族有拼板舟，飛魚季有許多生態禁忌","排灣族以拼板舟捕飛魚聞名","泰雅族住在蘭嶼，以飛魚祭最有名","阿美族的傳統建築是石板屋"], answer:0,
+explain:"達悟族住在蘭嶼，拼板舟和飛魚季禁忌是重要文化；石板屋是排灣族、魯凱族的傳統建築，別配錯族群喔。"},
+{ subject:"社會", topic:"荷西時期比較", q:"大航海時代，下列關於荷蘭人與西班牙人在臺灣的敘述，哪一個正確？",
+options:["西班牙人在南部建熱蘭遮城，出口鹿皮","荷蘭人在北部建聖薩爾瓦多城","荷蘭人佔領南部熱蘭遮城，出口鹿皮、蔗糖，並招募漢人開墾","西班牙人用新港文向原住民族傳教"], answer:2,
+explain:"荷蘭人在南部（熱蘭遮城）貿易開墾，用新港文傳教；西班牙人在北部雞籠、淡水建聖薩爾瓦多城，後來被荷蘭人驅逐。南北別搞混！"},
+{ subject:"社會", topic:"郭懷一事件", q:"1652 年發生「郭懷一事件」，漢人起而反抗荷蘭人，主要原因是什麼？",
+options:["荷蘭人禁止漢人種稻","荷蘭人課徵重稅、管制嚴格，漢人生活困苦","西班牙人煽動漢人造反","鄭成功命令漢人起義"], answer:1,
+explain:"荷蘭統治後期課徵重稅又嚴格管制，漢人不堪負荷，在郭懷一帶領下反抗。事件雖失敗，卻顯示漢人對荷蘭統治的不滿。"},
+{ subject:"社會", topic:"鄭氏時期的經營", q:"下列哪一項最能說明鄭氏時期在臺灣的經營與建設？",
+options:["陳永華興建孔廟、設立學校，並實施軍屯開墾土地","禁止漢人移居臺灣","只做貿易，完全不開墾土地","把臺灣交給西班牙人管理"], answer:0,
+explain:"鄭成功 1661 年來臺，以臺灣為反清基地；陳永華建孔廟、設學校發展文教，「寓兵於農」的軍屯也促進土地開發。"}
+];
+
+/* ================= 狀態 ================= */
+var state = null;
+var selectedClass = CLASSES[0];
+var soundOn = true;
+var audioCtx = null;
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function $(id){ return document.getElementById(id);}
+function shuffle(arr){
+var a = arr.slice();
+for (var i = a.length - 1; i > 0; i--){
+var j = Math.floor(Math.random() * (i + 1));
+var t = a[i]; a[i] = a[j]; a[j] = t;
+}
+return a;
+}
+/* 四科輪流：每 4 題一輪、每輪四科各一題，輪內與題目順序隨機 */
+function buildQueue(){
+var bySubject = { "國語":[], "數學":[], "自然":[], "社會":[]};
+QUESTIONS.forEach(function(q){ bySubject[q.subject].push(q);});
+Object.keys(bySubject).forEach(function(s){ bySubject[s] = shuffle(bySubject[s]);});
+var queue = [];
+for (var round = 0; round < 5; round++){
+var subjects = shuffle(["國語","數學","自然","社會"]);
+subjects.forEach(function(s){ queue.push(bySubject[s][round]);});
+}
+return queue;
+}
+
+/* ================= 音效（Web Audio，使用者點擊後才啟動） ================= */
+function ensureAudio(){
+if (!soundOn) return null;
+try{
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (audioCtx.state === "suspended") audioCtx.resume();
+return audioCtx;
+}catch(e){ return null;}
+}
+function tone(freq, start, dur, type, vol){
+var ctx = ensureAudio(); if (!ctx) return;
+var osc = ctx.createOscillator(), gain = ctx.createGain();
+osc.type = type || "square"; osc.frequency.value = freq;
+var t = ctx.currentTime + start;
+gain.gain.setValueAtTime(vol || 0.08, t);
+gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+osc.connect(gain); gain.connect(ctx.destination);
+osc.start(t); osc.stop(t + dur + 0.02);
+}
+function sfx(name){
+if (!soundOn) return;
+if (name === "click") tone(660, 0, 0.08, "square", 0.05);
+else if (name === "correct"){ tone(523,0,0.12); tone(659,0.09,0.12); tone(784,0.18,0.2);}
+else if (name === "combo"){ tone(659,0,0.1); tone(784,0.07,0.1); tone(988,0.14,0.1); tone(1319,0.21,0.24);}
+else if (name === "wrong"){ tone(220,0,0.22,"sawtooth",0.07); tone(155,0.16,0.3,"sawtooth",0.07);}
+else if (name === "revive"){ tone(392,0,0.16,"triangle",0.1); tone(523,0.14,0.16,"triangle",0.1); tone(659,0.28,0.3,"triangle",0.1);}
+else if (name === "ultimate"){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f, i*0.13, 0.26, "square", 0.08);});}
+}
+$("soundToggle").addEventListener("click", function(){
+soundOn =!soundOn;
+this.textContent = soundOn? "🔊": "🔇";
+this.setAttribute("aria-pressed", soundOn? "true": "false");
+if (soundOn) sfx("click");
+});
+
+/* ================= 開場 ================= */
+function renderClasses(){
+var grid = $("classGrid"); grid.innerHTML = "";
+CLASSES.forEach(function(c){
+var btn = document.createElement("button");
+btn.type = "button"; btn.className = "class-card";
+btn.setAttribute("aria-pressed", c.id === selectedClass.id? "true": "false");
+btn.innerHTML = '<div class="face" aria-hidden="true">' + c.face + '</div>' +
+'<div class="cname">' + c.name + '</div>' +
+'<div class="cdesc">' + c.desc + '</div>' +
+'<div class="cbonus">⭐ ' + c.bonus + '</div>';
+btn.addEventListener("click", function(){
+selectedClass = c; sfx("click"); renderClasses();
+});
+grid.appendChild(btn);
+});
+}
+renderClasses();
+
+$("startBtn").addEventListener("click", function(){
+ensureAudio(); sfx("click");
+var name = $("heroName").value.trim() || "小勇者";
+state = {
+heroName: name, heroClass: selectedClass,
+bossHp: 2000, heroHp: 500,
+queue: buildQueue(), index: 0, phase: "main",
+streak: 0, maxCombo: 0, totalDamage: 0,
+correctFirst: 0, subjectCorrect: { "國語":0, "數學":0, "自然":0, "社會":0},
+wrongList: [], revengeQueue: [], revengeTotal: 0, revengeCleared: 0,
+reviveUsed: false, answered: false, current: null, currentOptions: []
+};
+$("startScreen").classList.add("hidden");
+$("resultScreen").classList.add("hidden");
+$("battleScreen").classList.remove("hidden");
+$("heroPlateName").textContent = name + "・" + selectedClass.name;
+$("heroSprite").textContent = selectedClass.face;
+$("bossSprite").textContent = "👹";
+$("bossFighter").classList.remove("boss-enraged");
+updateBars(); showQuestion();
+window.scrollTo(0, 0);
+});
+
+/* ================= 戰鬥 UI ================= */
+function updateBars(){
+$("bossHpFill").style.width = Math.max(0, state.bossHp / 2000 * 100) + "%";
+$("bossHpText").textContent = state.bossHp + " / 2000";
+$("heroHpFill").style.width = Math.max(0, state.heroHp / 500 * 100) + "%";
+$("heroHpText").textContent = state.heroHp + " / 500";
+var hearts = Math.ceil(state.heroHp / 100), s = "";
+for (var i = 0; i < 5; i++) s += i < hearts? "❤️": "🖤";
+$("hearts").textContent = s;
+var badge = $("roundBadge");
+if (state.phase === "main"){
+badge.textContent = "第 " + Math.min(state.index + 1, 20) + " / 20 回合";
+badge.classList.remove("rage");
+$("progressFill").style.width = (state.index / 20 * 100) + "%";
+} else {
+badge.textContent = "🔥 狂暴復活戰：錯題封印 " + state.revengeCleared + " / " + state.revengeTotal;
+badge.classList.add("rage");
+$("progressFill").style.width = (state.revengeTotal? state.revengeCleared / state.revengeTotal * 100: 100) + "%";
+}
+$("scoreBadge").textContent = "答對 " + state.correctFirst + " / 20 題";
+var combo = $("comboBadge");
+if (state.streak >= 2){
+combo.textContent = "🔥 " + state.streak + " COMBO！傷害 +" + (state.streak - 1) * 20;
+combo.classList.add("show");
+} else combo.classList.remove("show");
+}
+function showBanner(text){
+var b = $("skillBanner");
+b.textContent = text;
+b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+}
+function showDamage(text, heroHit){
+var d = $("damageFloat");
+d.textContent = text;
+d.className = "damage-float" + (heroHit? " hero-hit": "");
+void d.offsetWidth; d.classList.add("show");
+}
+function burstParticles(){
+if (reduceMotion) return;
+var canvas = $("fxCanvas"), arena = $("arena");
+canvas.width = arena.clientWidth; canvas.height = arena.clientHeight;
+var ctx = canvas.getContext("2d");
+var cx = canvas.width * 0.78, cy = canvas.height * 0.30;
+var colors = ["#ffc94d","#ff4d5e","#4da3ff","#3ddc84","#ffffff"];
+var parts = [];
+for (var i = 0; i < 46; i++){
+var ang = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
+parts.push({ x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 2,
+r:2 + Math.random()*4, c:colors[i % colors.length], life:1});
+}
+var start = null;
+function frame(ts){
+if (!start) start = ts;
+var t = (ts - start) / 750;
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+parts.forEach(function(p){
+p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.life = 1 - t;
+ctx.globalAlpha = Math.max(0, p.life);
+ctx.fillStyle = p.c;
+ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+});
+ctx.globalAlpha = 1;
+if (t < 1) requestAnimationFrame(frame);
+else ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+requestAnimationFrame(frame);
+}
+
+function showQuestion(){
+$("interludeArea").classList.add("hidden");
+$("questionArea").classList.remove("hidden");
+var q = state.phase === "main"? state.queue[state.index]: state.revengeQueue[0];
+state.current = q; state.answered = false;
+/* 選項隨機排序，記住正解文字 */
+var opts = q.options.map(function(text, i){ return { text:text, isAnswer: i === q.answer};});
+state.currentOptions = shuffle(opts);
+var tag = $("subjectTag");
+tag.textContent = SUBJECT_ICON[q.subject] + " " + q.subject + "屬性考題" +
+(state.phase === "revenge"? "・錯題封印": "");
+tag.className = "subject-tag tag-" + q.subject;
+$("topicTag").textContent = "考點：" + q.topic + "｜技能：" + SKILLS[q.subject];
+$("questionText").textContent = q.q;
+$("feedbackBox").className = "feedback hidden";
+$("feedbackBox").innerHTML = "";
+$("nextBtn").classList.add("hidden");
+var box = $("optionsBox"); box.innerHTML = "";
+var letters = ["A","B","C","D"];
+state.currentOptions.forEach(function(opt, i){
+var btn = document.createElement("button");
+btn.type = "button"; btn.className = "option-btn";
+btn.innerHTML = '<span class="letter">' + letters[i] + '</span><span></span>';
+btn.lastChild.textContent = opt.text;
+btn.addEventListener("click", function(){ answer(i, btn);});
+box.appendChild(btn);
+});
+updateBars();
+}
+
+function answer(choiceIdx, btn){
+if (state.answered) return;
+state.answered = true;
+ensureAudio();
+var q = state.current;
+var chosen = state.currentOptions[choiceIdx];
+if (state.phase === "revenge") state.lastRevengeCorrect = !!chosen.isAnswer;
+var buttons = $("optionsBox").children;
+for (var i = 0; i < buttons.length; i++){
+buttons[i].disabled = true;
+if (state.currentOptions[i].isAnswer) buttons[i].classList.add("correct");
+}
+var fb = $("feedbackBox");
+var reviveNote = "";
+
+if (chosen.isAnswer){
+state.streak += 1;
+state.maxCombo = Math.max(state.maxCombo, state.streak);
+var comboBonus = state.streak >= 2? (state.streak - 1) * 20: 0;
+var classBonus = q.subject === state.heroClass.subject? 30: 0;
+var dmg = 100 + comboBonus + classBonus;
+if (state.phase === "main"){
+state.correctFirst += 1;
+state.subjectCorrect[q.subject] += 1;
+state.totalDamage += dmg;
+/* 20 題完成前魔王至少保留 1 HP，避免提早結束 */
+state.bossHp = Math.max(1, state.bossHp - dmg);
+}
+showBanner("⚔️ " + SKILLS[q.subject] + "！");
+if (state.phase === "revenge"){
+state.revengeCleared += 1;
+showDamage("封印解除！", false);
+} else {
+showDamage("-" + dmg + " HP" + (comboBonus? "（暴擊！）": ""), false);
+}
+burstParticles();
+var boss = $("bossFighter");
+boss.classList.remove("shake","flash-red"); void boss.offsetWidth;
+boss.classList.add("shake","flash-red");
+sfx(state.streak >= 2? "combo": "correct");
+var parts = ["基礎 100"];
+if (comboBonus) parts.push(state.streak + " 連擊暴擊 +" + comboBonus);
+if (classBonus) parts.push(state.heroClass.name + "職業加成 +30");
+fb.className = "feedback good";
+fb.innerHTML = '<div class="fb-title">🎉 答對了，漂亮的一擊！</div>' +
+(state.phase === "revenge"
+? "錯題封印解除（" + state.revengeCleared + " / " + state.revengeTotal + "）！<br>"
+: "造成 <b>" + dmg + " 點傷害</b>（" + parts.join("＋") + "）。<br>") +
+"💡 <b>考點解析：</b>" + q.explain;
+} else {
+btn.classList.add("wrong");
+state.streak = 0;
+state.heroHp -= 100;
+if (state.phase === "main" && state.wrongList.indexOf(q) === -1) state.wrongList.push(q);
+showBanner("👹 魔王反擊：粗心大意波！");
+showDamage("-100 HP", true);
+var arena = $("arena");
+arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake");
+sfx("wrong");
+if (state.heroHp <= 0){
+if (!state.reviveUsed){
+state.reviveUsed = true;
+state.heroHp = 300;
+reviveNote = "✨ 守護之光降臨！" + state.heroName + " 鼓勵復活，HP 恢復至 300（3 顆愛心）。別放棄，寒假就在前方！";
+sfx("revive");
+} else {
+state.heroHp = 100;
+reviveNote = "💪 絕不放棄的意志燃燒！" + state.heroName + " 保留最後 100 HP 繼續戰鬥。慢慢看題目，你可以的！";
+sfx("revive");
+}
+}
+fb.className = "feedback bad";
+fb.innerHTML = '<div class="fb-title">💥 哎呀，被魔王反擊了！</div>' +
+"正確答案是綠色那一格。沒關係，記住解析，錯題等一下還有機會討回來！<br>" +
+"💡 <b>考點解析：</b>" + q.explain +
+(reviveNote? '<div class="revive-note">' + reviveNote + "</div>": "");
+}
+updateBars();
+var next = $("nextBtn");
+next.classList.remove("hidden");
+if (state.phase === "main") next.textContent = state.index >= 19? "查看戰況 ➜": "下一回合 ➜";
+else next.textContent = "繼續封印戰 ➜";
+next.focus({ preventScroll:true});
+}
+
+$("nextBtn").addEventListener("click", function(){
+sfx("click");
+if (state.phase === "main"){
+state.index += 1;
+if (state.index < 20){ showQuestion(); return;}
+/* 20 題結束 */
+if (state.wrongList.length > 0){
+state.phase = "revenge";
+state.revengeQueue = shuffle(state.wrongList);
+state.revengeTotal = state.wrongList.length;
+state.revengeCleared = 0;
+state.streak = 0;
+$("bossSprite").textContent = "😈";
+$("bossFighter").classList.add("boss-enraged");
+showInterlude("🔥", "魔王殘血狂暴復活！",
+"20 回合結束，魔王只剩 1 HP，卻靠著你答錯的 " + state.revengeTotal +
+" 題進入狂暴狀態！把這些錯題全部重新答對（答錯會再排回來重練），就能施放「四科終極奧義」徹底擊敗牠！",
+"迎戰狂暴魔王 ➜", function(){ showQuestion();});
+updateBars();
+} else {
+ultimate();
+}
+} else {
+/* 狂暴階段：答對移出佇列，答錯排到最後重練 */
+var q = state.revengeQueue.shift();
+if (state.lastRevengeCorrect){
+if (state.revengeQueue.length === 0){ ultimate(); return;}
+} else {
+state.revengeQueue.push(q);
+}
+showQuestion();
+}
+});
+
+function showInterlude(emoji, title, text, btnText, onClick){
+$("questionArea").classList.add("hidden");
+var area = $("interludeArea");
+area.classList.remove("hidden");
+$("interludeEmoji").textContent = emoji;
+$("interludeTitle").textContent = title;
+$("interludeText").textContent = text;
+var btn = $("interludeBtn");
+btn.textContent = btnText;
+btn.onclick = function(){ sfx("click"); onClick();};
+btn.focus({ preventScroll:true});
+}
+
+function ultimate(){
+state.bossHp = 0;
+updateBars();
+showBanner("🌟 四科終極奧義！🌟");
+showDamage("-1 HP（終結！）", false);
+burstParticles();
+setTimeout(burstParticles, 350);
+var boss = $("bossFighter");
+boss.classList.remove("shake","flash-red"); void boss.offsetWidth;
+boss.classList.add("shake","flash-red");
+sfx("ultimate");
+showInterlude("🌈", "大魔王被擊敗了！",
+state.heroName + " 施放四科終極奧義，期末考混沌大魔王化作星光消散，寒假的大門敞開了！來看看你的勇者戰績吧。",
+"查看勇者戰績 🏆", showResult);
+}
+
+function showResult(){
+$("battleScreen").classList.add("hidden");
+$("resultScreen").classList.remove("hidden");
+var correct = state.correctFirst;
+var grade, title, sub;
+if (correct >= 18){ grade = "S"; title = state.heroName + "・四科傳說勇者";}
+else if (correct >= 14){ grade = "A"; title = state.heroName + "・知識騎士團長";}
+else { grade = "B"; title = state.heroName + "・寒假守護者";}
+sub = "第一次作答答對 " + correct + " / 20 題" +
+(state.wrongList.length? "，並在狂暴復活戰把 " + state.wrongList.length + " 道錯題全部修好": "，全程零失誤") +
+"，成功擊敗期末考混沌大魔王！" +
+(grade === "S"? "這個實力，期末考穩穩的！": grade === "A"? "再把錯題小抄看一遍，就更完美了！": "把錯題小抄複習完，再戰一次挑戰 A 級吧！");
+$("gradeLetter").textContent = grade;
+$("gradeTitle").textContent = grade + " 級・" + title;
+$("gradeSub").textContent = sub;
+$("statCorrect").textContent = correct + "/20";
+$("statCombo").textContent = state.maxCombo + " 連擊";
+$("statDamage").textContent = state.totalDamage;
+$("statHearts").textContent = "❤️×" + Math.ceil(state.heroHp / 100);
+
+var subjects = ["國語","數學","自然","社會"];
+var bars = $("subjectBars"); bars.innerHTML = "";
+subjects.forEach(function(s){
+var n = state.subjectCorrect[s];
+var row = document.createElement("div");
+row.className = "sbar";
+row.innerHTML = '<div class="sbar-head"><span>' + SUBJECT_ICON[s] + " " + s + '</span><span>' +
+n + " / 5（" + n * 20 + "%）</span></div>" +
+'<div class="sbar-track"><div class="sbar-fill fill-' + s + '" style="width:' + n * 20 + '%"></div></div>';
+bars.appendChild(row);
+});
+var maxN = Math.max.apply(null, subjects.map(function(s){ return state.subjectCorrect[s];}));
+var minN = Math.min.apply(null, subjects.map(function(s){ return state.subjectCorrect[s];}));
+var strongest = subjects.filter(function(s){ return state.subjectCorrect[s] === maxN;}).join("、");
+var weakest = subjects.filter(function(s){ return state.subjectCorrect[s] === minN;}).join("、");
+$("verdictBox").innerHTML = maxN === minN
+? "⚖️ 四科表現非常平均，每科都答對 " + maxN + " / 5 題。考前把錯題小抄再看一遍，四科一起衝刺！"
+: "💪 最強科目：<b>" + strongest + "</b>（" + maxN + " / 5），這是你的王牌武器！<br>" +
+"📖 考前再複習：<b>" + weakest + "</b>（" + minN + " / 5），把下面小抄的考點看熟，期末考就更有把握。";
+
+var list = $("cheatList"); list.innerHTML = "";
+if (state.wrongList.length === 0){
+var li = document.createElement("li");
+li.innerHTML = "🎉 <b>零錯題！</b>20 題第一次就全部答對，沒有需要修補的考點。帶著這份自信去期末考吧！";
+list.appendChild(li);
+} else {
+state.wrongList.forEach(function(q){
+var li = document.createElement("li");
+li.innerHTML = '<div class="cheat-head">' + SUBJECT_ICON[q.subject] + " " + q.subject + "｜" + q.topic + "</div>" +
+'<div class="cheat-ans">正確答案：' + q.options[q.answer] + "</div>" +
+"<div>💡 " + q.explain + "</div>";
+list.appendChild(li);
+});
+}
+window.scrollTo(0, 0);
+}
+
+$("againBtn").addEventListener("click", function(){
+sfx("click");
+$("resultScreen").classList.add("hidden");
+$("startScreen").classList.remove("hidden");
+window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
