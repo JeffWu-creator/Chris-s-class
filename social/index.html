@@ -46,8 +46,13 @@
   .subj.soon{ color:#9a8f7a; background:#faf6ec; }
   .subj.play{ background:var(--teal); border-color:var(--teal); color:#fff; box-shadow:0 4px 12px rgba(23,126,122,.35); }
   .subj.play small{ color:#c8f0ec; }
+  .subj.review{
+    background:linear-gradient(180deg,#8f6fc0,#7a5aa6); border-color:#7a5aa6; color:#fff;
+    box-shadow:0 4px 12px rgba(122,90,166,.4); letter-spacing:1px;
+  }
   a.subj:hover{ border-color:var(--gold); }
   a.subj.play:hover{ filter:brightness(1.08); border-color:var(--teal); }
+  a.subj.review:hover{ filter:brightness(1.1); border-color:#ffd76e; }
 
   /* ---------- 標題、模式列與狀態列 ---------- */
   .titlebar{ text-align:center; margin:14px 0 10px; }
@@ -408,6 +413,7 @@
     <a class="subj" href="../science/">自然</a>
     <span class="subj current" aria-current="page">社會 <small>目前科目</small></span>
     <a class="subj" href="../chinese/">國語</a>
+    <a class="subj review" href="../review/">⚔️ 總複習</a>
   </nav>
 
   <div class="titlebar">

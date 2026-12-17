@@ -14,6 +14,7 @@
   --bg:#eef4ff; --paper:#ffffff; --paper2:#f6f9ff; --ink:#17365d; --muted:#5b6b82;
   --coral:#ff6b57; --coral-soft:#ffe9e4; --teal:#0b8f8c; --teal-soft:#dcf3f1;
   --math:#5457d6; --math-soft:#e6e7ff; --math-on:#ffffff;
+  --review:#b4232a; --review-soft:#ffe4e0; --review-on:#ffffff;
   --mustard:#f5b921; --mustard-soft:#fff3d6; --line:#d9e4f5; --good:#1d9e63; --good-soft:#dff6e9;
   --bad:#e0483e; --bad-soft:#ffe3e0; --shadow:0 10px 28px rgba(23,54,93,.12);
   --radius:20px;
@@ -23,6 +24,7 @@
     --bg:#0e1a2e; --paper:#17283f; --paper2:#1c3049; --ink:#eef4ff; --muted:#a9bcd4;
     --coral:#ff8570; --coral-soft:#3d2a33; --teal:#2fc4c0; --teal-soft:#173b3e;
     --math:#a5a8ff; --math-soft:#292a4d; --math-on:#1d1e3f;
+    --review:#ff9a8a; --review-soft:#402726; --review-on:#2b1410;
     --mustard:#ffc94d; --mustard-soft:#3a3220; --line:#2c4462; --good:#3ecf8a; --good-soft:#173a2a;
     --bad:#ff7a6e; --bad-soft:#402726; --shadow:0 10px 28px rgba(0,0,0,.35);
   }
@@ -38,7 +40,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
 
 /* ---------- subject switcher ---------- */
-.subject-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+.subject-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
   background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
   padding:10px;margin-bottom:20px;box-shadow:var(--shadow)}
 .subject-item{min-height:58px;border-radius:14px;border:2px solid var(--line);
@@ -65,17 +67,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .subject-item.available.math .s-sub{color:var(--math)}
 .subject-item.available.math:hover{border-color:var(--math)}
 .subject-item.available.math:active{box-shadow:0 1px 0 var(--math)}
+.subject-item.available.review{background:var(--review-soft);border-color:var(--review);
+  box-shadow:0 4px 0 var(--review)}
+.subject-item.available.review .s-ico{background:var(--review);color:var(--review-on);font-size:19px}
+.subject-item.available.review .s-sub{color:var(--review)}
+.subject-item.available.review:hover{border-color:var(--review)}
+.subject-item.available.review:active{box-shadow:0 1px 0 var(--review)}
 .subject-item:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
 @media (max-width:900px){
-  /* tablet: 3 on the first row, 2 stretched across the second */
-  .subject-nav{grid-template-columns:repeat(6,1fr)}
-  .subject-item{grid-column:span 2}
-  .subject-item:nth-child(4),.subject-item:nth-child(5){grid-column:span 3}
+  /* tablet: 3 per row, two rows */
+  .subject-nav{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:560px){
   .subject-nav{grid-template-columns:repeat(2,1fr)}
-  .subject-item,.subject-item:nth-child(4){grid-column:auto;min-height:56px;font-size:17px;justify-content:flex-start;padding-left:14px}
-  .subject-item:nth-child(5){grid-column:span 2}
+  .subject-item{min-height:56px;font-size:17px;justify-content:flex-start;padding-left:14px}
 }
 
 /* ---------- header / lesson picker ---------- */
@@ -399,7 +404,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
 </head>
 <body>
 <div class="wrap">
-  <!-- 科目切換：五科皆已啟用（英文為目前科目）。 -->
+  <!-- 科目切換：五科加總複習皆已啟用（英文為目前科目）。 -->
   <nav class="subject-nav" aria-label="科目切換">
     <span class="subject-item current" aria-current="page">
       <span class="s-ico" aria-hidden="true">Aa</span>
@@ -424,6 +429,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
     <a class="subject-item available" href="chinese/" aria-label="國語，點我去玩">
       <span class="s-ico" aria-hidden="true">字</span>
       <span class="s-text">國語<span class="s-sub">點我去玩 →</span></span>
+    </a>
+    <a class="subject-item available review" href="review/" aria-label="總複習，點我去玩">
+      <span class="s-ico" aria-hidden="true">⚔️</span>
+      <span class="s-text">總複習<span class="s-sub">點我去玩 →</span></span>
     </a>
   </nav>
 

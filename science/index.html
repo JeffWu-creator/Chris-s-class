@@ -12,14 +12,16 @@
 body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e8f6ee 0,#f4faf6 220px,#f7fbf8 100%);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font-family:inherit;cursor:pointer;min-height:44px}
 .wrap{max-width:980px;margin:0 auto;padding:10px 14px 48px}
-.subjects{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:stretch;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0 14px;box-shadow:0 4px 16px rgba(20,80,55,.08)}
+.subjects{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0 14px;box-shadow:0 4px 16px rgba(20,80,55,.08)}
 .subjects .label{align-self:center;font-weight:800;color:var(--green-d);font-size:15px;padding:0 2px}
-.subj{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border-radius:12px;border:1.5px dashed #b9d6c7;background:#fbfefc;color:#46655a;text-decoration:none;font-weight:800;font-size:17px;padding:5px 2px}
+.subj{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border-radius:12px;border:1.5px dashed #b9d6c7;background:#fbfefc;color:#46655a;text-decoration:none;font-weight:800;font-size:17px;padding:5px 2px;white-space:nowrap}
 .subj small{font-size:11.5px;font-weight:700;color:#8aa79a}
 .subj.play{border-style:solid;border-color:#7fd3ae;background:#e7f8ef;color:var(--green-d)}
 .subj.play small{color:var(--green)}
 .subj.current{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
 .subj.current small{color:#d9f5e6}
+.subj.review{border-style:solid;border-color:#f2b544;background:linear-gradient(180deg,#fff7df,#ffe9b8);color:#8a4b00;box-shadow:inset 0 0 0 1px rgba(245,158,11,.25)}
+.subj.review small{color:#b06a00}
 .hero{text-align:center;padding:18px 10px 6px}
 .hero .lab{font-size:64px;line-height:1}
 .hero h1{margin:8px 0 4px;font-size:clamp(28px,5.5vw,42px);letter-spacing:.02em}
@@ -117,8 +119,10 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .hidden{display:none!important}
 @media(max-width:640px){
  .modes{grid-template-columns:1fr}
+ .subjects{gap:6px;padding:6px}
  .subjects .label{display:none}
- .subj{font-size:15.5px}
+ .subj{flex:1 1 30%;font-size:15.5px}
+ .subj small{font-size:11px}
  .stage .npc{width:92px}.stage .npc .face{font-size:50px}
  .bins{grid-template-columns:1fr}
  .matchgrid{gap:8px 10px}
@@ -137,6 +141,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
     <span class="subj current" aria-current="page">自然<small>目前科目</small></span>
     <a class="subj play" href="../social/">社會<small>點我去玩 →</small></a>
     <a class="subj play" href="../chinese/">國語<small>點我去玩 →</small></a>
+    <a class="subj review" href="../review/">⚔️ 總複習<small>大魔王戰 →</small></a>
   </nav>
 
   <main id="home">

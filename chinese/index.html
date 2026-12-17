@@ -20,6 +20,8 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .subj.play small{color:var(--green)}
 .subj.current{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
 .subj.current small{color:#fbe3de}
+.subj.review{border-style:solid;border-color:#7c3aed;background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.28);padding:5px 2px;margin-top:0}
+.subj.review small{color:#fde68a}
 .subj.soon{opacity:.75}
 .toast{display:none;background:#fff7e6;border:1.5px solid #f2c94c;color:#7a5b00;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;margin:-4px 0 14px;text-align:center}
 .toast.show{display:block}
@@ -119,10 +121,15 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .review h3{margin:4px 0 10px;color:var(--green-d)}
 .review li{line-height:1.75;font-size:16px;margin-bottom:6px}
 .hidden{display:none!important}
+@media(max-width:900px){
+ .subjects .label{display:none}
+ .subj{font-size:15.5px;min-width:0}
+}
 @media(max-width:640px){
  .modes{grid-template-columns:1fr}
+ .subjects{flex-wrap:wrap}
  .subjects .label{display:none}
- .subj{font-size:15.5px}
+ .subj{flex:1 1 30%;font-size:15.5px}
  .stage .npc{width:92px}.stage .npc .face{font-size:50px}
  .bins{grid-template-columns:1fr}
  .matchgrid{gap:8px 10px}
@@ -141,6 +148,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
     <a class="subj play" href="../science/">自然<small>點我去玩 →</small></a>
     <a class="subj play" href="../social/">社會<small>點我去玩 →</small></a>
     <span class="subj current" aria-current="page">國語<small>目前科目</small></span>
+    <a class="subj review" href="../review/">⚔️ 總複習<small>大魔王決戰 →</small></a>
   </nav>
   <div class="toast" id="toast"></div>
 
