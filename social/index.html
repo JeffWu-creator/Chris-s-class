@@ -75,7 +75,7 @@
   .status .place{ flex:1 1 200px; }
   .status .cap{ font-size:12px; font-weight:800; color:#a08c5f; letter-spacing:1px; }
   .status .val{ font-size:18px; font-weight:800; }
-  .hearts{ font-size:24px; letter-spacing:3px; line-height:1; }
+  .hearts{ font-size:21px; letter-spacing:3px; line-height:1; }
   .hearts .on{ color:#e23b4e; }
   .hearts .off{ color:#ddd3bd; }
   .hearts .pop{ display:inline-block; animation:heartpop .5s ease; }
@@ -359,6 +359,13 @@
   .review .unit h3{ margin:0 0 4px; font-size:18px; color:#7a3b1e; }
   .review .unit p{ margin:0; font-size:16px; line-height:1.65; }
 
+  .timeline{ margin-top:10px; background:#fff; border:2px solid #e8dcc4; border-radius:12px; padding:12px 14px; }
+  .timeline h4{ margin:0 0 8px; font-size:17px; color:#7a3b1e; }
+  .tl-row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed #e8dcc4; font-size:15px; line-height:1.55; }
+  .tl-row:first-of-type{ border-top:none; }
+  .tl-year{ flex:0 0 58px; font-weight:900; color:#b5502f; }
+  .home-timeline{ text-align:left; background:#fff8e8; border:2px dashed #e9a13b; border-radius:14px; padding:12px 16px; margin-top:14px; font-size:15px; line-height:1.7; }
+  .home-timeline b{ color:#7a3b1e; }
   .toast{
     position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translate(-50%,20px); z-index:60; background:#2d2a26; color:#ffe9bd;
@@ -405,7 +412,7 @@
 
   <div class="titlebar">
     <h1>🏯 臺灣古蹟修復師</h1>
-    <p>五年級社會・康軒版五上　期中考與期末考分開特訓，跟著 NPC 修復臺灣的歷史現場！</p>
+    <p>五年級社會・康軒版五上　期中考與期末考各 16 題分開特訓，期末考還有重要年份大事紀，跟著 NPC 修復臺灣的歷史現場！</p>
   </div>
 
   <div class="mode-row">
@@ -472,7 +479,7 @@
 <div class="overlay show" id="homeOverlay">
   <div class="panel">
     <h2>🗺️ 社會科複習任務</h2>
-    <p>文化資產局傳來消息：臺灣的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>出發修復。先選這次要複習的考試範圍，兩個模式的愛心、錯題裂痕、工具箱和證書都分開記錄喔！</p>
+    <p>文化資產局傳來消息：臺灣的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>出發修復。先選這次要複習的考試範圍，兩個模式各有 16 題，愛心、錯題裂痕、工具箱和證書都分開記錄喔！</p>
     <label for="nameInput" style="font-weight:800;font-size:18px;">先告訴大家你的修復師名字（兩個模式共用）：</label>
     <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="例如：小修、阿哲、晴晴" autocomplete="off">
     <div class="mode-cards">
@@ -483,8 +490,8 @@
           <li>地理位置地圖點擊、經緯度與半球</li>
           <li>社會規範雙欄分類、文化資產保存法</li>
           <li>五大地形配對、河川特徵</li>
-          <li>氣候圖判讀、季風與防災</li>
-          <li>最後進「古蹟裂痕修補密室」重做錯題</li>
+          <li>氣候圖判讀、季風、梅雨、颱風與防災</li>
+          <li>共 16 題・8 顆愛心，最後進「古蹟裂痕修補密室」重做錯題</li>
         </ul>
         <div class="progress-note" id="midProgress">尚未開始</div>
         <div class="spacer"></div>
@@ -499,7 +506,8 @@
           <li>原住民族文化配對、分布與生態規範</li>
           <li>荷西時期文獻找碴、雙城比較</li>
           <li>鄭氏時期建設分類、文教與貿易</li>
-          <li>最後進「歷史時間軸修復密室」重做錯題</li>
+          <li>📅 重要年份大事紀：6 事件排序＋年份配對＋38 年推算</li>
+          <li>共 16 題・8 顆愛心，最後進「歷史時間軸修復密室」重做錯題</li>
         </ul>
         <div class="progress-note" id="finProgress">尚未開始</div>
         <div class="spacer"></div>
@@ -507,7 +515,8 @@
         <button type="button" class="restart-btn" id="finRestartBtn" style="display:none;">重新開始期末考模式</button>
       </div>
     </div>
-    <p style="font-size:15px;color:#8a6d3b;font-weight:700;">❤️ 每個模式有 5 顆愛心，答錯扣 1 顆並留下一道錯題裂痕，NPC 會給課本線索提示；8 題結束後，要把錯題在密室裡重新答對才能領證書。</p>
+    <div class="home-timeline"><b>📅 期末考大事紀預覽：</b>1624 荷蘭人建熱蘭遮城 → 1626 西班牙人建聖薩爾瓦多城 → 1642 荷蘭人驅逐西班牙人 → 1652 郭懷一事件 → 1661 鄭成功來臺 → 1662 荷蘭人投降離臺 → 1665 興建臺灣孔廟 → 1683 鄭氏政權結束（銜接大事紀）。期末考會用排序與配對把這些年份練熟！</div>
+    <p style="font-size:15px;color:#8a6d3b;font-weight:700;">❤️ 新版題目增加為每模式 16 題、8 顆愛心，答錯扣 1 顆並留下一道錯題裂痕，NPC 會給課本線索提示；16 題結束後，要把錯題在密室裡重新答對才能領證書。因題目大幅增加，舊版進度無法對應新版，進度會重新開始（修復師名字會保留）。</p>
   </div>
 </div>
 
@@ -757,7 +766,7 @@ var MIDTERM = {
   title:"臺灣古蹟修復師：期中考特訓篇",
   pill:"📗 期中考複習・第 1、2 單元",
   placeCap:"目前關卡",
-  saveKey:"taiwan-restorer-midterm-v1",
+  saveKey:"taiwan-restorer-midterm-v2",
   reviewRoom:"古蹟裂痕修補密室",
   perfectTitle:"🏆 滿分金獎・期中考特訓全對！",
   tools:[
@@ -801,6 +810,32 @@ var MIDTERM = {
         hint:"課本線索：赤道以北是北半球，臺灣在赤道北方；北回歸線大約從臺灣中間偏南穿過，嘉義水上、花蓮瑞穗都有北回歸線標誌。",
         knowledge:"臺灣位在北半球與東半球。北回歸線通過臺灣中南部，經過嘉義、南投、花蓮一帶；北回歸線以南屬於熱帶，以北屬於副熱帶，所以臺灣南部冬天比較溫暖，這也是段考愛考的地理特徵。"
       }
+,
+
+      {
+        id:"m9", type:"choice", tool:-1,
+        prompt:"再確認周邊海域方位：臺灣東、西、南、北分別面對哪一片海？",
+        choices:[
+          "東邊太平洋、西邊臺灣海峽、北邊東海、南邊巴士海峽",
+          "東邊臺灣海峽、西邊太平洋、北邊巴士海峽、南邊東海",
+          "四面都是太平洋，沒有其他海域名稱"
+        ],
+        answer:0,
+        hint:"課本線索：臺灣西邊隔著海峽和大陸相望，那條海峽就叫臺灣海峽；東邊是世界最大的太平洋。北邊往日本方向是東海，南邊往菲律賓方向是巴士海峽。",
+        knowledge:"臺灣四面環海：東臨太平洋，西隔臺灣海峽與歐亞大陸相望，北邊是東海，南邊是巴士海峽。記方位時可以想：西邊靠大陸、東邊靠大洋，這也是判斷地圖題的關鍵。"
+      },
+      {
+        id:"m10", type:"choice", tool:-1,
+        prompt:"為什麼說臺灣的位置很重要、是海上交通要道？",
+        choices:[
+          "因為臺灣位在沙漠中央，駱駝商隊都會經過",
+          "因為臺灣介於東北亞與東南亞之間，又在歐亞大陸與太平洋交界，船隻往來東亞各地常經過臺灣附近海域",
+          "因為臺灣完全不靠海，所以飛機一定要停在臺灣"
+        ],
+        answer:1,
+        hint:"課本線索：想想臺灣在東亞島弧的中段，往北是日本、韓國等東北亞，往南是菲律賓等東南亞，位置剛好在中間。",
+        knowledge:"臺灣位在東亞島弧中段、歐亞大陸與太平洋交界，介於東北亞與東南亞之間，是東亞海上航線的重要節點。位置優勢帶來貿易與文化交流，也讓臺灣歷史充滿多元文化的色彩。"
+      }
     ],
     done:"地圖上的迷霧散開了，臺灣的位置閃閃發亮！{name}，下一站去看看守護古蹟的社會規範。"
   },
@@ -843,6 +878,36 @@ var MIDTERM = {
         hint:"課本線索：想想「權利」和「義務」是一體兩面——我們能參觀、欣賞古蹟，就也要負起保護它的責任；而法律和道德最大的不同，就是具有強制力。",
         knowledge:"《文化資產保存法》是為了保存與活用具有歷史、藝術、科學價值的文化資產而制定的法律。臺灣的古蹟依主管機關分為國定、直轄市定和縣（市）定三類；刻字、塗鴉會毀損古蹟的價值，依法會受到處罰。享受文化資產是權利，保護它則是每個人的義務。"
       }
+,
+
+      {
+        id:"m11", type:"classify", tool:-1,
+        prompt:"再分類一次：點一張卡片，再點它應該放進的箱子。分辨「法律」和「風俗習慣／道德」！",
+        bins:[
+          { title:"⚖️ 具有強制力的法律", sub:"違反會受到處罰" },
+          { title:"🤝 風俗習慣／道德", sub:"約定俗成或應該做的事，不具強制力" }
+        ],
+        items:[
+          { text:"騎機車不戴安全帽", bin:0 },
+          { text:"過年時貼春聯、說吉祥話", bin:1 },
+          { text:"排隊時不插隊、禮讓他人", bin:1 },
+          { text:"亂丟垃圾被依規定罰款", bin:0 }
+        ],
+        hint:"課本線索：會被開罰單、受處罰的是法律；過年習俗、排隊禮讓是大家約定俗成或認為應該做的事，靠自律與勸導。",
+        knowledge:"法律具有強制力，違反會受處罰，例如不戴安全帽、亂丟垃圾；貼春聯是風俗習慣，排隊禮讓是道德。段考常把這幾種社會規範放在一起比較，記住「有沒有強制力、會不會受處罰」就能分辨。"
+      },
+      {
+        id:"m12", type:"choice", tool:-1,
+        prompt:"情境題：全班去參觀古蹟，老師說可以拍照欣賞，但不能觸摸、刻字，也要遵守參觀規定。這最能說明什麼？",
+        choices:[
+          "我們只有義務、沒有權利，古蹟最好都不要參觀",
+          "我們有欣賞文化資產的權利，也有保護它的義務；權利與義務是一體兩面",
+          "只要是為了拍照留念，刻字也沒關係"
+        ],
+        answer:1,
+        hint:"課本線索：想想「權利」是我們可以享有的，「義務」是我們應該負起的責任，兩者常常一起出現。",
+        knowledge:"欣賞、學習文化資產是我們的權利，保護它、不破壞它則是我們的義務。權利與義務相輔相成：大家都負起保護責任，古蹟才能保存下來，讓更多人欣賞。"
+      }
     ],
     done:"城牆的裂痕修好了，巡守徽章也到手了！{name}，下一站去測量臺灣的地形。"
   },
@@ -883,6 +948,33 @@ var MIDTERM = {
         hint:"課本線索：臺灣山地多、島身狹窄，雨水很快就從山上衝下來；下大雨時河水暴漲，沒下雨時又可能變小。想想這樣的河川旁邊，蓋房子要注意什麼？",
         knowledge:"臺灣地勢高、島身狹窄，河川大多坡陡流急，由中央山地向東、西分流注入海洋；流量受降雨影響很大，雨季暴漲、旱季變小。因此早期聚落會選擇地勢較高、不易淹水的地方，古蹟維護也要重視排水與防洪。"
       }
+,
+
+      {
+        id:"m13", type:"match", tool:-1,
+        prompt:"地形判讀配對：先點左邊的地點，再點右邊正確的地形說明。4 組全部配對成功！",
+        pairs:[
+          { left:"嘉南平原", right:"地勢低平、適合農耕的平原" },
+          { left:"桃園台地", right:"地勢較高、表面較平坦的台地" },
+          { left:"臺北盆地", right:"四周高、中間低平的盆地" },
+          { left:"中央山脈", right:"海拔高、起伏大的山地" }
+        ],
+        rightOrder:[2,3,0,1],
+        hint:"課本線索：名字裡就有線索——「平原」「台地」「盆地」直接告訴你地形；中央山脈是臺灣的屋脊，海拔最高。",
+        knowledge:"從地名常能判讀地形：嘉南平原是平原、桃園台地是台地、臺北盆地是盆地、中央山脈是山地。山地約占臺灣面積的三分之二，平原與盆地則是人口、聚落與農耕最集中的地方。"
+      },
+      {
+        id:"m14", type:"choice", tool:-1,
+        prompt:"早期聚落為什麼常靠近河川，卻又不直接蓋在容易淹水的低窪河邊？",
+        choices:[
+          "靠近河川方便取水、灌溉與交通，但要避開低窪易淹水處，並修水圳、排水設施",
+          "古人喜歡淹水，所以專門把房子蓋在河中央",
+          "河川對聚落完全沒有影響，蓋在哪裡都一樣"
+        ],
+        answer:0,
+        hint:"課本線索：水是生活與農耕必需的，但臺灣河川坡陡流急、雨季暴漲，選址時要同時考慮水源與安全。",
+        knowledge:"河川提供飲水、灌溉與交通，早期聚落多靠近水源；但臺灣河川流量變化大，聚落會選地勢稍高、不易淹水的地方，並開鑿水圳引水灌溉、做好排水，兼顧用水與防洪。"
+      }
     ],
     done:"測量圖恢復原狀，五大地形一目了然！{name}，最後一站去氣象站，看看氣候怎麼影響古蹟。"
   },
@@ -921,8 +1013,38 @@ var MIDTERM = {
         hint:"課本線索：植物的根能抓住土壤，排水暢通能減少積水；面對颱風，事前準備和留意警報最重要。",
         knowledge:"夏、秋兩季是臺灣的颱風季，颱風帶來強風豪雨，可能造成淹水、土石流；夏天吹西南季風，中南部雨量集中在夏季、冬天乾燥。做好水土保持（保護植被、不亂開發山坡地）、清理排水、提前防颱準備，才能減少災害，也保護珍貴的古蹟。"
       }
+,
+
+      {
+        id:"m15", type:"choice", tool:-1,
+        prompt:"每年 5、6 月左右，臺灣常出現連續多天降雨的天氣，這是什麼現象？對生活有什麼影響？",
+        choices:[
+          "梅雨：鋒面停留帶來連續降雨，能為水庫帶來蓄水，但也要防潮、防淹水",
+          "颱風：每天固定在同一時間下雪",
+          "東北季風：只在夏天出現，讓中南部整年乾燥"
+        ],
+        answer:0,
+        hint:"課本線索：春末夏初、梅子成熟的季節，冷暖空氣相遇的鋒面在臺灣附近停留，就會連續下雨。",
+        knowledge:"5、6 月是臺灣的梅雨季，鋒面停留帶來連續降雨。梅雨是水庫重要的蓄水來源，但連日潮濕也讓古蹟與住家要加強防潮、清理排水，避免淹水與霉害。"
+      },
+      {
+        id:"m16", type:"classify", tool:-1,
+        prompt:"防災行為分類：點一張卡片，再點正確的箱子。颱風豪雨來臨前，哪些是正確防災、哪些是危險行為？",
+        bins:[
+          { title:"✅ 正確防災", sub:"事前準備、保護自己與古蹟" },
+          { title:"⚠️ 危險行為", sub:"可能造成傷害或災害" }
+        ],
+        items:[
+          { text:"颱風前清理排水溝、固定招牌", bin:0 },
+          { text:"颱風天跑到海邊觀浪拍照", bin:1 },
+          { text:"關注氣象警報、準備防災用品", bin:0 },
+          { text:"在山坡地亂砍樹木、任意開發", bin:1 }
+        ],
+        hint:"課本線索：事前清理排水、固定設施、留意警報是防災準備；海邊觀浪、破壞坡地植被會增加危險。",
+        knowledge:"面對颱風豪雨，正確防災包括清理排水溝、固定易被風吹落的物品、關注氣象警報與準備防災用品；颱風天到海邊觀浪、亂砍坡地樹木則很危險。保護植被、做好水土保持，能減少土石流與淹水災害。"
+      }
     ],
-    done:"石牆乾爽又堅固，氣候大考驗通過了！{name}，期中考特訓的 8 道修復難題全部完成！"
+    done:"石牆乾爽又堅固，氣候大考驗通過了！{name}，期中考特訓的 16 道修復難題全部完成！"
   }
   ]
 };
@@ -936,7 +1058,7 @@ var FINAL = {
   title:"臺灣古蹟修復師：期末考特訓篇",
   pill:"📕 期末考複習・第 3、4 單元",
   placeCap:"目前修復遺址",
-  saveKey:"taiwan-restorer-final-v1",
+  saveKey:"taiwan-restorer-final-v2",
   reviewRoom:"歷史時間軸修復密室",
   perfectTitle:"🏆 段考滿分預備軍・期末考特訓全對！",
   tools:[
@@ -986,6 +1108,33 @@ var FINAL = {
         hint:"課本線索：「史前」的意思是「歷史記載之前」。想想看，歷史是靠什麼被記錄下來的？",
         knowledge:"史前時代與歷史時代的分界，是看有沒有「文字記載」。沒有文字記載的時代稱為史前時代，我們只能靠考古挖掘的遺物來了解；有文字記載之後，才進入歷史時代。"
       }
+,
+
+      {
+        id:"f9", type:"match", tool:-1,
+        prompt:"遺址配對：先點左邊的文化遺址，再點右邊正確的地點與文物。3 組全部配對成功！",
+        pairs:[
+          { left:"長濱文化", right:"臺東長濱・打製石器、已知用火" },
+          { left:"卑南文化", right:"臺東卑南・石板棺、磨製石器與陶器" },
+          { left:"十三行文化", right:"新北八里・煉鐵遺跡與瑪瑙珠" }
+        ],
+        rightOrder:[1,2,0],
+        hint:"課本線索：長濱和卑南都在臺東；十三行在新北市八里，靠近淡水河口，會煉鐵。先配最有把握的！",
+        knowledge:"長濱文化在臺東長濱，出土打製石器，屬於舊石器時代；卑南文化在臺東卑南，有石板棺、磨製石器與陶器，屬於新石器時代；十三行文化在新北市八里，有煉鐵遺跡與瑪瑙珠，屬於金屬器時代。",
+        confuse:"⚠️ 易混淆：長濱、卑南都在臺東，但年代不同；十三行在北部八里，不要和卑南搞混！"
+      },
+      {
+        id:"f10", type:"choice", tool:-1,
+        prompt:"史前三時期比較：哪一個敘述正確？",
+        choices:[
+          "舊石器時代已經會煉鐵，還和海外大量貿易瑪瑙珠",
+          "新石器時代開始農耕、定居，磨製石器並燒製陶器；金屬器時代才出現煉鐵技術",
+          "金屬器時代的人只會打製石器，完全不會用火"
+        ],
+        answer:1,
+        hint:"課本線索：工具與生活一步步進步——打製石器採集狩獵 → 磨製石器農耕定居 → 煉鐵與貿易。",
+        knowledge:"舊石器時代打製石器、已知用火，靠採集狩獵；新石器時代磨製石器、燒製陶器，開始農耕與定居；金屬器時代會煉鐵，並與海外貿易。生活方式的改變，是分辨三個時期的關鍵。"
+      }
     ],
     done:"時間軸恢復正常，遺址文物閃閃發亮！{name}，下一站去原住民族文化村，修復被弄亂的文化解說牌。"
   },
@@ -1025,6 +1174,36 @@ var FINAL = {
         hint:"課本線索：從名字想——「平埔」和地勢較低的平原、丘陵有關；「高山」則和山地有關。再想想飛魚季、狩獵禁忌這些規範，是為了保護什麼？",
         knowledge:"平埔族群早期多生活在西部平原與丘陵，與漢人接觸較早；高山族群（原住民族）多分布在山地、東部與蘭嶼等地。原住民族的傳統規範尊重自然：依季節限制獵捕與採集、讓土地休養，順應環境生活，資源才能永續利用。",
         confuse:"⚠️ 易混淆：「平埔」在平原丘陵、「高山」在山地，分布和名稱是對應的，不要記反了！"
+      }
+,
+
+      {
+        id:"f11", type:"classify", tool:-1,
+        prompt:"生態智慧分類：點一張卡片，再點正確的箱子。哪些做法符合原住民族尊重自然的傳統規範？",
+        bins:[
+          { title:"🌿 尊重自然的智慧", sub:"節制取用、讓資源永續" },
+          { title:"⚠️ 破壞生態", sub:"過度取用、傷害環境" }
+        ],
+        items:[
+          { text:"依飛魚季規範捕魚、節制漁獲", bin:0 },
+          { text:"把山林樹木全部砍光賣錢", bin:1 },
+          { text:"狩獵遵守禁忌，讓動物休養繁殖", bin:0 },
+          { text:"想獵多少就獵多少，不分季節", bin:1 }
+        ],
+        hint:"課本線索：想想飛魚季、狩獵禁忌的目的——是不是為了讓魚和動物有時間繁殖、資源生生不息？",
+        knowledge:"原住民族的傳統規範尊重自然：依季節捕魚、狩獵遵守禁忌、節制取用，讓動物植物休養繁殖。這種順應環境、永續利用的生態智慧，是我們今天學習環境保護的重要榜樣。"
+      },
+      {
+        id:"f12", type:"choice", tool:-1,
+        prompt:"平埔族群因為早與漢人接觸，語言文化曾逐漸流失。我們應該怎麼做？",
+        choices:[
+          "反正已經流失，完全不用保存或認識",
+          "尊重並保存平埔族群的語言、祭儀與歷史，讓多元文化能傳承下去",
+          "把所有族群的文化都改成一模一樣才方便"
+        ],
+        answer:1,
+        hint:"課本線索：臺灣文化多元，每個族群的語言與祭儀都是珍貴的文化資產，需要尊重與保存。",
+        knowledge:"平埔族群早期分布在西部平原丘陵，與漢人接觸較早，語言文化曾逐漸流失；近年透過復振運動保存語言、祭儀與歷史。尊重多元文化、保存各族群的文化資產，是公民重要的責任。"
       }
     ],
     done:"文化解說牌恢復正確，文化村重新熱鬧起來！{name}，下一站去大員港口，那裡有一塊被寫錯的解說牌。"
@@ -1068,6 +1247,36 @@ var FINAL = {
         hint:"課本線索：記住方向——荷蘭在「南」邊的大員，西班牙在「北」邊的雞籠（基隆）、淡水。最後留在臺灣比較久的是荷蘭人。",
         knowledge:"17 世紀，荷蘭人佔領臺灣南部，招募漢人開墾、發展貿易，但苛稅曾引發郭懷一事件；西班牙人佔領北部雞籠、淡水，建造聖薩爾瓦多城等堡壘，後來被荷蘭人驅逐。臺灣因此被捲入世界貿易的網絡中。",
         confuse:"⚠️ 易混淆：熱蘭遮城是荷蘭人在南部建的，聖薩爾瓦多城是西班牙人在北部建的，方向不要記反！"
+      }
+,
+
+      {
+        id:"f13", type:"order", tool:-1, showTimeline:true,
+        prompt:"📅 重要年份大事紀排序：請依照年份先後，依序點出 6 個事件（先點最早的）。",
+        items:[
+          { order:3, text:"1652 年・郭懷一事件（漢人反抗荷蘭苛稅）" },
+          { order:0, text:"1624 年・荷蘭人在大員建熱蘭遮城" },
+          { order:5, text:"1662 年・荷蘭人投降離臺，鄭氏政權建立" },
+          { order:1, text:"1626 年・西班牙人到雞籠建聖薩爾瓦多城" },
+          { order:4, text:"1661 年・鄭成功來臺，攻下普羅民遮城" },
+          { order:2, text:"1642 年・荷蘭人驅逐西班牙人" }
+        ],
+        hint:"課本線索：先想誰先來臺灣——荷蘭人 1624 年先到南部，西班牙人 1626 年到北部；之後荷蘭人驅逐西班牙人、發生郭懷一事件，最後鄭成功來臺。",
+        knowledge:"大事紀順序：1624 荷蘭人建熱蘭遮城 → 1626 西班牙人建聖薩爾瓦多城 → 1642 荷蘭人驅逐西班牙人 → 1652 郭懷一事件 → 1661 鄭成功來臺攻下普羅民遮城 → 1662 荷蘭人投降離臺。把年份和事件連起來記，考試就不怕搞混！",
+        confuse:"⚠️ 易混淆：1661 是鄭成功來臺、攻下普羅民遮城；1662 才是熱蘭遮城荷蘭人投降離臺，兩個年份不要對調！"
+      },
+      {
+        id:"f14", type:"match", tool:-1, showTimeline:true,
+        prompt:"📅 年份配對：先點左邊的年份，再點右邊正確的事件。4 組全部配對成功！",
+        pairs:[
+          { left:"1624 年", right:"荷蘭人在大員建熱蘭遮城" },
+          { left:"1642 年", right:"荷蘭人驅逐西班牙人，控制臺灣" },
+          { left:"1652 年", right:"郭懷一事件，漢人反抗荷蘭苛稅" },
+          { left:"1662 年", right:"荷蘭人投降離臺，鄭氏政權建立" }
+        ],
+        rightOrder:[2,0,3,1],
+        hint:"課本線索：1624 是荷蘭人來臺築城的開始；1662 是荷蘭人離開、鄭氏政權建立。中間兩個年份，一個是驅逐西班牙人，一個是郭懷一事件。",
+        knowledge:"1624 荷蘭人建熱蘭遮城、1642 荷蘭人驅逐西班牙人、1652 郭懷一事件、1662 荷蘭人投降離臺。這四個年份是五上歷史的必考大事紀，答對後看看下面的時間軸，再複習一次！"
       }
     ],
     done:"解說牌正確了，熱蘭遮城的紅磚閃閃發亮！{name}，最後一站去赤崁樓，分辨荷西與鄭氏時期的建設。"
@@ -1113,11 +1322,57 @@ var FINAL = {
         knowledge:"1661 年鄭成功率軍來臺，先攻下普羅民遮城，再迫使熱蘭遮城的荷蘭人投降離開，以臺灣作為反清復明的基地。鄭經繼位後，與陳永華推動文教（建孔廟、設學校）、開墾土地，並發展與日本、東南亞等地的海外貿易。",
         confuse:"⚠️ 易混淆：攻下熱蘭遮城的是鄭成功，建孔廟、辦學校的是鄭經時期的陳永華，兩代人的功績不要混在一起！"
       }
+,
+
+      {
+        id:"f15", type:"choice", tool:-1, showTimeline:true,
+        prompt:"📅 年份推算：荷蘭人 1624 年在大員建熱蘭遮城，1662 年投降離臺。荷蘭人在臺灣的統治大約幾年？",
+        choices:[
+          "大約 18 年（1662－1644）",
+          "大約 38 年（1662－1624＝38）",
+          "大約 100 年（1662－1562）"
+        ],
+        answer:1,
+        hint:"課本線索：用離開的年份減去來到的年份：1662 減 1624，等於多少？慢慢算，不用急。",
+        knowledge:"1662－1624＝38，荷蘭人在臺灣統治大約 38 年。記住「1624 來、1662 走、約 38 年」，就能快速回答年份推算題。"
+      },
+      {
+        id:"f16", type:"choice", tool:-1, showTimeline:true,
+        prompt:"📅 大事紀因果：下面哪一個順序與因果關係正確？",
+        choices:[
+          "1665 年先建孔廟，之後鄭成功才在 1661 年來臺",
+          "1661 年鄭成功來臺攻下普羅民遮城 → 1662 年荷蘭人投降、鄭氏政權建立 → 1665 年鄭經與陳永華興建臺灣孔廟推動文教 → 1683 年施琅攻臺、鄭氏政權結束（銜接大事紀）",
+          "1683 年鄭氏政權結束後，荷蘭人才在 1624 年來臺灣"
+        ],
+        answer:1,
+        hint:"課本線索：先有鄭成功來臺、荷蘭人離開，鄭氏政權站穩後才建孔廟辦學校；1683 年是鄭氏政權結束的銜接大事紀，年份最大、排最後。",
+        knowledge:"1661 鄭成功來臺攻下普羅民遮城，1662 荷蘭人投降離臺、鄭氏政權建立，1665 鄭經與陳永華興建臺灣孔廟、設立學校推動文教。1683 施琅攻臺、鄭氏政權結束，是銜接下一個單元的大事紀，先記住順序即可。",
+        confuse:"⚠️ 易混淆：建孔廟是 1665 年鄭經時期的陳永華，不是鄭成功本人；1683 是銜接大事紀，不要和 1662 搞混！"
+      }
     ],
-    done:"歷史時間軸完全修復，赤崁樓在陽光下閃閃發亮！{name}，期末考特訓的 8 道修復難題全部完成！"
+    done:"歷史時間軸完全修復，赤崁樓在陽光下閃閃發亮！{name}，期末考特訓的 16 道修復難題全部完成！"
   }
   ]
 };
+var TIMELINE = [
+  { year:"1624", event:"荷蘭人在大員建熱蘭遮城" },
+  { year:"1626", event:"西班牙人到雞籠建聖薩爾瓦多城" },
+  { year:"1642", event:"荷蘭人驅逐西班牙人" },
+  { year:"1652", event:"郭懷一事件（漢人反抗荷蘭苛稅）" },
+  { year:"1661", event:"鄭成功來臺，攻下普羅民遮城" },
+  { year:"1662", event:"荷蘭人投降離臺，鄭氏政權建立（荷蘭統治約 38 年）" },
+  { year:"1665", event:"鄭經與陳永華興建臺灣孔廟，推動文教" },
+  { year:"1683", event:"施琅攻臺，鄭氏政權結束（銜接大事紀）" }
+];
+function timelineHTML(){
+  var h = '<div class="timeline"><h4>📅 重要年份大事紀時間軸（考前回顧）</h4>';
+  TIMELINE.forEach(function(t){
+    h += '<div class="tl-row"><span class="tl-year">'+t.year+'</span><span>'+t.event+'</span></div>';
+  });
+  return h + '</div>';
+}
+FINAL.timeline = true;
+FINAL.reviewUnits.push({ title:"📅 重要年份大事紀總表", body:"1624 荷蘭人建熱蘭遮城 → 1626 西班牙人建聖薩爾瓦多城 → 1642 荷蘭人驅逐西班牙人 → 1652 郭懷一事件 → 1661 鄭成功來臺攻下普羅民遮城 → 1662 荷蘭人投降離臺（統治約 38 年）→ 1665 鄭經與陳永華建臺灣孔廟 → 1683 施琅攻臺、鄭氏政權結束（銜接大事紀）。" });
 var MODES = { midterm:MIDTERM, final:FINAL };
 </script>
 
@@ -1134,7 +1389,7 @@ function $(id){ return document.getElementById(id); }
 function fillName(t){ return t.split("{name}").join(playerName || "修復師"); }
 
 function defaultState(){
-  return { hearts:5, ch:0, q:0, tools:[], wrongIds:[], mistakes:0, refills:0,
+  return { hearts:8, ch:0, q:0, tools:[], wrongIds:[], mistakes:0, refills:0,
            started:false, finished:false, phase:"chapter", reviewIndex:0, grade:"", answered:false };
 }
 function loadModeState(id){
@@ -1167,6 +1422,7 @@ function questionById(id){
       if (mode.chapters[c].questions[i].id === id) return mode.chapters[c].questions[i];
   return null;
 }
+function totalQuestions(m){ var n=0; (m||mode).chapters.forEach(function(c){ n+=c.questions.length; }); return n; }
 function currentChapter(){ return mode.chapters[Math.min(state.ch, mode.chapters.length-1)]; }
 function currentQuestion(){
   if (state.phase === "review") return questionById(state.wrongIds[state.reviewIndex]);
@@ -1175,9 +1431,9 @@ function currentQuestion(){
 
 /* ---------- 畫面更新 ---------- */
 function renderHearts(popIndex){
-  var hearts = state ? state.hearts : 5;
+  var hearts = state ? state.hearts : 8;
   var h = "";
-  for (var i=0;i<5;i++){
+  for (var i=0;i<8;i++){
     var cls = i < hearts ? "on" : "off";
     if (i === popIndex) cls += " pop";
     h += '<span class="'+cls+'">♥</span>';
@@ -1336,7 +1592,7 @@ function askCurrent(){
   } else {
     var ch = currentChapter();
     setupStage(ch);
-    renderRestore(state.q === 1 ? 55 : 0);
+    renderRestore(Math.round(state.q / ch.questions.length * 100));
   }
   renderStatus(-1, -1);
   saveState();
@@ -1375,7 +1631,7 @@ function completeQuestion(q){
   setNPC(npcCfg, "happy", "bounce");
   var justTool = -1;
   if (state.phase === "chapter"){
-    renderRestore(state.q === 0 ? 55 : 100);
+    renderRestore(Math.round((state.q + 1) / currentChapter().questions.length * 100));
     if (q.tool >= 0 && state.tools.indexOf(q.tool) < 0){
       state.tools.push(q.tool);
       justTool = q.tool;
@@ -1394,18 +1650,23 @@ function completeQuestion(q){
     c.textContent = q.confuse;
     k.appendChild(c);
   }
+  if (q.showTimeline){
+    var tl = document.createElement("div");
+    tl.innerHTML = timelineHTML();
+    k.appendChild(tl.firstChild);
+  }
   k.className = "knowledge show";
   saveState();
   var praise = ["答對了，裂痕消失了一大半！", "太棒了，古蹟閃閃發亮！", "正確！修復進度大幅前進！", "答對了，你越來越像特級修復師了！"];
-  var seed = state.phase === "review" ? state.reviewIndex : state.ch * 2 + state.q;
+  var seed = state.phase === "review" ? state.reviewIndex : state.ch * 4 + state.q;
   typeText(praise[seed % praise.length] + "看看下面的考點解析，把重點記下來吧。", function(){
     if (state.phase === "review"){
       if (state.reviewIndex < state.wrongIds.length - 1)
         showNext("修補下一道裂痕 ▶", function(){ state.reviewIndex++; saveState(); askCurrent(); });
       else
         showNext("裂痕全部修好，領取證書 ▶", showCertificate);
-    } else if (state.q === 0){
-      showNext("繼續修復 ▶", function(){ state.q = 1; saveState(); askCurrent(); });
+    } else if (state.q < currentChapter().questions.length - 1){
+      showNext("繼續修復 ▶", function(){ state.q = state.q + 1; saveState(); askCurrent(); });
     } else {
       showNext(state.ch < mode.chapters.length - 1 ? "前往下一站 ▶" : "完成本章 ▶", showChapterDone);
     }
@@ -1439,7 +1700,7 @@ function startReviewRoom(){
   renderRestore(0);
   renderStatus(-1, -1);
   setNPC(mode.reviewNpc, "normal");
-  typeText(playerName + "修復師，你完成了 8 道修復難題！不過工具箱旁邊還留著 " + state.wrongIds.length + " 道錯題裂痕。進入「" + mode.reviewRoom + "」，把曾經答錯的題目重新答對，裂痕修好才能領取證書喔！", function(){
+  typeText(playerName + "修復師，你完成了 " + totalQuestions() + " 道修復難題！不過工具箱旁邊還留著 " + state.wrongIds.length + " 道錯題裂痕。進入「" + mode.reviewRoom + "」，把曾經答錯的題目重新答對，裂痕修好才能領取證書喔！", function(){
     showNext("開始修補裂痕 ▶", askCurrent);
   });
 }
@@ -1452,7 +1713,7 @@ function showTired(){
 }
 $("refillBtn").addEventListener("click", function(){
   $("tiredOverlay").classList.remove("show");
-  state.hearts = 5;
+  state.hearts = 8;
   state.refills++;
   if (state.phase === "review"){
     saveState();
@@ -1497,13 +1758,14 @@ function showCertificate(){
   $("gradeBadge").textContent = state.grade;
   $("certName").textContent = playerName + " 修復師";
   $("certText").textContent = "恭喜完成《" + mode.title + "》的修復任務！"
-    + (perfect ? "8 題全部一次答對，沒有留下任何錯題裂痕！" : "錯題裂痕已在密室裡全部修補完成！")
-    + "剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / 4 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
+    + (perfect ? totalQuestions() + " 題全部一次答對，沒有留下任何錯題裂痕！" : "錯題裂痕已在密室裡全部修補完成！")
+    + "剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / " + mode.tools.length + " 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
   $("reviewHeading").textContent = "📚 本次複習重點回顧";
   var html = "";
   mode.reviewUnits.forEach(function(u){
     html += '<div class="unit"><h3>' + u.title + '</h3><p>' + u.body + '</p></div>';
   });
+  if (mode.timeline) html += timelineHTML();
   $("reviewList").innerHTML = html;
   $("certOverlay").classList.add("show");
   $("certOverlay").scrollTop = 0;
@@ -1853,10 +2115,10 @@ function renderSpot(q, box){
 /* ---------- 社會首頁：選擇期中考／期末考 ---------- */
 function progressText(id){
   var s = loadModeState(id);
-  if (!s.started) return "尚未開始・5 顆愛心等你出發";
+  if (!s.started) return "尚未開始・8 顆愛心等你出發";
   if (s.finished) return "✅ 已完成・證書等級 " + (s.grade || "") + "・錯題裂痕 " + s.wrongIds.length + " 道（已修補）";
   if (s.phase === "review") return "🔧 進行中・" + MODES[id].reviewRoom + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道";
-  return "▶️ 進行中・" + MODES[id].chapters[Math.min(s.ch,3)].tag + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道・道具 " + s.tools.length + " / 4";
+  return "▶️ 進行中・" + MODES[id].chapters[Math.min(s.ch,MODES[id].chapters.length-1)].tag + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道・道具 " + s.tools.length + " / " + MODES[id].tools.length;
 }
 function refreshHomeCards(){
   [["midterm","midProgress","midStartBtn","midRestartBtn","期中考"],
@@ -1943,8 +2205,8 @@ function enterMode(id){
         setupStage(lastCh); renderRestore(100); renderStatus(-1,-1); hidePanels();
         showCertificate();
       }
-    } else if (state.q === 0){
-      state.q = 1; saveState();
+    } else if (state.q < currentChapter().questions.length - 1){
+      state.q = state.q + 1; saveState();
       setupStage(currentChapter());
       askCurrent();
     } else if (state.ch < mode.chapters.length - 1){
@@ -1964,10 +2226,10 @@ function enterMode(id){
     askCurrent();
   } else {
     var chIndex = Math.min(state.ch, mode.chapters.length - 1);
-    var qIndex = state.q || 0;
+    var qIndex = Math.min(state.q || 0, mode.chapters[chIndex].questions.length - 1);
     startChapter(chIndex, true);
     state.q = qIndex;
-    renderRestore(qIndex === 1 ? 55 : 0);
+    renderRestore(Math.round(qIndex / mode.chapters[chIndex].questions.length * 100));
     hidePanels();
     typeText("歡迎回來，" + playerName + "修復師！我們接著修復「" + mode.chapters[chIndex].place + "」，繼續加油！", function(){
       showNext("繼續修復 ▶", askCurrent);
