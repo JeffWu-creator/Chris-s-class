@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>小小科學家實驗室｜五年級自然期中・期末特訓</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#17352b;--muted:#5b7268;--green:#0e9f6e;--green-d:#077a52;--teal:#0ea5a4;--sun:#f59e0b;--card:#ffffff;--line:#d7e8df;--soft:#eef7f2;--bad:#e05252;--radius:18px}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#e8f6ee 0,#f4faf6 220px,#f7fbf8 100%);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:10px 14px 48px}
+.subjects{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:stretch;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0 14px;box-shadow:0 4px 16px rgba(20,80,55,.08)}
+.subjects .label{align-self:center;font-weight:800;color:var(--green-d);font-size:15px;padding:0 2px}
+.subj{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border-radius:12px;border:1.5px dashed #b9d6c7;background:#fbfefc;color:#46655a;text-decoration:none;font-weight:800;font-size:17px;padding:5px 2px}
+.subj small{font-size:11.5px;font-weight:700;color:#8aa79a}
+.subj.play{border-style:solid;border-color:#7fd3ae;background:#e7f8ef;color:var(--green-d)}
+.subj.play small{color:var(--green)}
+.subj.current{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
+.subj.current small{color:#d9f5e6}
+.subj.soon{opacity:.75}
+.toast{display:none;background:#fff7e6;border:1.5px solid #f2c94c;color:#7a5b00;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;margin:-4px 0 14px;text-align:center}
+.toast.show{display:block}
+.hero{text-align:center;padding:18px 10px 6px}
+.hero .lab{font-size:64px;line-height:1}
+.hero h1{margin:8px 0 4px;font-size:clamp(28px,5.5vw,42px);letter-spacing:.02em}
+.hero p{margin:4px auto;max-width:640px;color:var(--muted);font-size:16.5px;line-height:1.65}
+.namebox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px auto;max-width:560px;text-align:left;box-shadow:0 6px 20px rgba(20,80,55,.07)}
+.namebox label{font-weight:800;font-size:16px;display:block;margin-bottom:8px}
+.namebox input{width:100%;min-height:50px;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
+.namebox input:focus{outline:none;border-color:var(--green)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.modecard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 8px 24px rgba(20,80,55,.08);display:flex;flex-direction:column;gap:8px}
+.modecard .ic{font-size:44px}
+.modecard h2{margin:0;font-size:24px}
+.modecard .units{color:var(--muted);line-height:1.6;font-size:15.5px;flex:1}
+.modecard .prog{font-size:14.5px;font-weight:700;color:var(--green-d);background:var(--soft);border-radius:10px;padding:8px 12px}
+.bigbtn{min-height:54px;border:none;border-radius:14px;background:var(--green);color:#fff;font-size:19px;font-weight:800;padding:12px 18px}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.alt{background:var(--teal)}
+.ghostbtn{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-weight:700;font-size:15px;padding:10px 16px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px;line-height:1.7}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+.status .where{color:var(--green-d)}
+.status .sp{flex:1}
+.hearts{letter-spacing:1px;font-size:15px}
+.cracks{color:var(--bad)}
+.toolbox{font-size:19px;letter-spacing:2px}
+.progressbar{height:10px;background:#e2efe7;border-radius:99px;margin:10px 0;overflow:hidden}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .4s}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:190px;display:flex;align-items:flex-end;gap:6px;padding:16px;background:linear-gradient(180deg,#bfe8ff,#eaf7ff 60%,#d9f2df)}
+.stage.final{background:linear-gradient(180deg,#d8f3e3,#eefaf0 60%,#e3f0ff)}
+.stage .scene{flex:1;text-align:center;font-size:clamp(56px,12vw,92px);line-height:1.15;filter:grayscale(.55) brightness(.92);transition:filter .5s,transform .5s}
+.stage.glow .scene{filter:none;transform:scale(1.06);text-shadow:0 0 34px rgba(245,158,11,.85)}
+.stage .npc{text-align:center;width:118px;flex:none}
+.stage .npc .face{font-size:64px;line-height:1.1}
+.stage .npc .nm{font-weight:800;background:rgba(255,255,255,.88);border-radius:99px;padding:3px 10px;font-size:14px;display:inline-block}
+.dialog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:12px;box-shadow:0 6px 20px rgba(20,80,55,.07)}
+.dialog .who{font-weight:800;color:var(--green-d);margin-bottom:4px}
+.dialog .say{font-size:17.5px;line-height:1.7}
+.qtype{display:inline-block;background:#fff3d6;color:#8a6100;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 12px;margin:12px 0 2px}
+.qtext{font-size:19px;font-weight:800;line-height:1.65;margin:6px 0 12px}
+.visual{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;overflow-x:auto}
+.visual table{border-collapse:collapse;margin:0 auto;font-size:16px}
+.visual th,.visual td{border:1.5px solid #bcd8c9;padding:8px 14px;text-align:center;background:#fff;white-space:nowrap}
+.visual th{background:#dff2e6}
+.bars{display:flex;align-items:flex-end;gap:26px;justify-content:center;height:150px;padding-top:8px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14.5px}
+.bar i{display:block;width:52px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.opts{display:grid;gap:10px}
+.opt{min-height:54px;text-align:left;font-size:17px;font-weight:700;line-height:1.5;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink)}
+.opt:hover{border-color:var(--green)}
+.opt.wrong{border-color:var(--bad);background:#fdf0f0;color:#9b3a3a;opacity:.75}
+.opt.right{border-color:var(--green);background:#e7f8ef}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chip{min-height:50px;font-size:16.5px;font-weight:700;background:#fff;border:2px solid #bcd8c9;border-radius:99px;padding:10px 18px;color:var(--ink)}
+.chip.sel{border-color:var(--sun);background:#fff7e0;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.chip.done{opacity:.45}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{min-height:96px;border:2.5px dashed #9fcbb4;border-radius:16px;background:#fbfefc;padding:12px;text-align:left;width:100%}
+.bin h4{margin:0 0 8px;font-size:17px;color:var(--green-d)}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#e7f8ef;border:1.5px solid #7fd3ae;border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.matchcol{display:grid;gap:10px;align-content:start}
+.mitem{min-height:54px;font-size:16.5px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-align:left;line-height:1.45}
+.mitem.sel{border-color:var(--sun);background:#fff7e0}
+.mitem.paired{border-color:var(--teal);background:#e6f7f7}
+.pairno{display:inline-block;background:var(--teal);color:#fff;border-radius:99px;min-width:24px;text-align:center;padding:1px 6px;margin-right:7px;font-size:14px}
+.orderlist{display:grid;gap:10px}
+.oitem{min-height:54px;font-size:17px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;color:var(--ink);line-height:1.5}
+.oitem.picked{border-color:var(--green);background:#e7f8ef}
+.oitem .num{display:inline-block;background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;margin-right:9px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.actions .bigbtn{flex:1}
+.hint{display:none;background:#fff7e6;border:1.5px solid #f2c94c;border-radius:14px;padding:13px 16px;margin-top:14px;font-size:16.5px;line-height:1.65}
+.hint.show{display:block}
+.explain{display:none;background:#e7f8ef;border:1.5px solid #7fd3ae;border-radius:14px;padding:15px 17px;margin-top:14px;font-size:16.5px;line-height:1.7}
+.explain.show{display:block}
+.explain b{color:var(--green-d)}
+.badgeget{font-size:19px;font-weight:800;color:#8a6100;margin-top:8px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.overlay{position:fixed;inset:0;background:rgba(15,45,35,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.overlay.show{display:flex}
+.sheet{background:#fff;border-radius:22px;padding:28px 24px;max-width:480px;width:100%;text-align:center}
+.sheet .ic{font-size:56px}
+.sheet h2{margin:8px 0}
+.sheet p{color:var(--muted);line-height:1.7;font-size:16px}
+.cert{background:linear-gradient(180deg,#fffdf4,#fff8e1);border:3px solid #f2c94c;border-radius:22px;padding:28px 22px;text-align:center;margin-top:14px}
+.cert .ic{font-size:64px}
+.cert h2{margin:6px 0;font-size:28px}
+.cert .grade{font-size:52px;font-weight:900;color:var(--sun);line-height:1.1}
+.cert p{line-height:1.75;font-size:16.5px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
+.review h3{margin:4px 0 10px;color:var(--green-d)}
+.review li{line-height:1.75;font-size:16px;margin-bottom:6px}
+.hidden{display:none!important}
+@media(max-width:640px){
+ .modes{grid-template-columns:1fr}
+ .subjects .label{display:none}
+ .subj{font-size:15.5px}
+ .stage .npc{width:92px}.stage .npc .face{font-size:50px}
+ .bins{grid-template-columns:1fr}
+ .matchgrid{gap:8px 10px}
+ .qtext{font-size:18px}
+ .bars{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="subjects" aria-label="科目切換">
+    <span class="label">科目</span>
+    <a class="subj play" href="../">英文<small>點我去玩 →</small></a>
+    <a class="subj play" href="../math/">數學<small>點我去玩 →</small></a>
+    <span class="subj current" aria-current="page">自然<small>目前科目</small></span>
+    <a class="subj play" href="../social/">社會<small>點我去玩 →</small></a>
+    <button type="button" class="subj soon" id="soonBtn">國語<small>即將推出</small></button>
+  </nav>
+  <div class="toast" id="toast">🚧 「國語」即將推出，先在自然實驗室做實驗吧！</div>
+
+  <main id="home">
+    <div class="hero">
+      <div class="lab">🔬</div>
+      <h1>小小科學家實驗室</h1>
+      <p>南一版國小自然五年級上學期複習特訓！跟著實驗室的夥伴做觀察、判讀圖表、完成實驗挑戰，收集實驗徽章，領取科學家證書。</p>
+    </div>
+    <div class="namebox">
+      <label for="nameInput">🧑‍🔬 小小科學家的名字</label>
+      <input id="nameInput" type="text" maxlength="12" placeholder="輸入你的名字，例如：小明" autocomplete="off">
+    </div>
+    <div class="modes">
+      <section class="modecard">
+        <div class="ic">☀️🌱</div>
+        <h2>期中考複習</h2>
+        <div class="units">第 1 單元「太陽與光」<br>第 2 單元「植物世界」<br>共 16 題・8 顆愛心・4 枚實驗徽章</div>
+        <div class="prog" id="progMid">尚未開始</div>
+        <button class="bigbtn" id="startMid">開始期中考特訓</button>
+        <button class="ghostbtn hidden" id="resetMid">重新開始期中考模式</button>
+      </section>
+      <section class="modecard">
+        <div class="ic">🧪🏃</div>
+        <h2>期末考複習</h2>
+        <div class="units">第 3 單元「水溶液」<br>第 4 單元「力與運動」<br>共 16 題・8 顆愛心・4 枚實驗徽章</div>
+        <div class="prog" id="progFin">尚未開始</div>
+        <button class="bigbtn alt" id="startFin">開始期末考特訓</button>
+        <button class="ghostbtn hidden" id="resetFin">重新開始期末考模式</button>
+      </section>
+    </div>
+    <p class="note">答錯會扣 1 顆愛心，但夥伴會給你線索，不會直接公布答案。<br>答錯過的題目最後要進「實驗錯題修復室」重新答對，才能領證書喔！</p>
+  </main>
+
+  <main id="game" class="hidden">
+    <div class="status">
+      <span class="where" id="stWhere"></span>
+      <span class="sp"></span>
+      <span class="hearts" id="stHearts" aria-label="愛心"></span>
+      <span class="cracks" id="stCracks"></span>
+      <span class="toolbox" id="stTools" aria-label="實驗徽章"></span>
+    </div>
+    <div class="progressbar"><i id="progBar" style="width:0%"></i></div>
+    <div class="stage" id="stage">
+      <div class="npc"><div class="face" id="npcFace">🧑‍🔬</div><span class="nm" id="npcName"></span></div>
+      <div class="scene" id="scene">🔬</div>
+    </div>
+    <div class="dialog" id="dialog">
+      <div class="who" id="who"></div>
+      <div class="say" id="say"></div>
+      <span class="qtype" id="qtype"></span>
+      <div class="qtext" id="qtext"></div>
+      <div id="visual"></div>
+      <div id="interact"></div>
+      <div class="hint" id="hint"></div>
+      <div class="explain" id="explain"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+    <div class="actions"><button class="ghostbtn" id="backHome" style="flex:1">🏠 回首頁（進度會保存）</button></div>
+  </main>
+
+  <main id="result" class="hidden"></main>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="ic">💔</div>
+    <h2>愛心用完了，實驗先暫停</h2>
+    <p>沒關係，科學家做實驗本來就會失敗很多次！補充愛心後，重新挑戰這一章，慢慢想、看清楚線索再作答。</p>
+    <button class="bigbtn" id="refillBtn" style="width:100%">❤️ 補充愛心，重新挑戰本章</button>
+  </div>
+</div>
+<script>
+"use strict";
+var CHAPTERS={
+midterm:[
+ {title:"第一章・追蹤太陽的腳步",unit:"第1單元 太陽與光",npc:"天文觀測員阿光",face:"🔭",scene:"☀️🌤️🏫",badge:"☀️",badgeName:"太陽觀測徽章"},
+ {title:"第二章・光的魔法實驗室",unit:"第1單元 太陽與光",npc:"光學博士小稜",face:"👩‍🔬",scene:"🌈💧🔦",badge:"🌈",badgeName:"彩虹光學徽章"},
+ {title:"第三章・植物身體大探索",unit:"第2單元 植物世界",npc:"植物學家葉子老師",face:"🧑‍🌾",scene:"🌳🌿🪴",badge:"🌿",badgeName:"植物構造徽章"},
+ {title:"第四章・種子的旅行計畫",unit:"第2單元 植物世界",npc:"種子郵差阿籽",face:"🐿️",scene:"🌻🌼🐝",badge:"🌻",badgeName:"種子傳播徽章"}],
+final:[
+ {title:"第一章・溶解消失之謎",unit:"第3單元 水溶液",npc:"溶液偵探阿溶",face:"🕵️",scene:"🧂🥛🥄",badge:"🧂",badgeName:"溶解偵探徽章"},
+ {title:"第二章・酸鹼變色實驗室",unit:"第3單元 水溶液",npc:"變色博士紫高麗",face:"👩‍🔬",scene:"🧪🍋🫧",badge:"🧪",badgeName:"酸鹼指示徽章"},
+ {title:"第三章・看不見的力",unit:"第4單元 力與運動",npc:"彈簧工程師阿彈",face:"👨‍🔧",scene:"🧲🍎⚖️",badge:"🧲",badgeName:"力的測量徽章"},
+ {title:"第四章・摩擦與速度賽道",unit:"第4單元 力與運動",npc:"賽道教練阿速",face:"🏃",scene:"🛝🚗💨",badge:"🏁",badgeName:"速度賽道徽章"}]};
+
+var QUESTIONS={
+midterm:[
+{id:"m1",ch:0,type:"choice",typeName:"實驗觀察判讀",
+ say:"我們在操場立了一根竿子，從早上觀察到下午。咦，影子一直在變！",
+ q:"一天之中，竿子的影子通常在什麼時候最短？",
+ opts:["清晨太陽剛升起時","中午太陽高度角最大時","傍晚太陽快下山時","影子長度整天都一樣"],ans:1,
+ hint:"想一想：太陽升得愈高，影子會變長還是變短？",
+ exp:"太陽高度角愈大，影子愈短。中午太陽升到一天中最高的位置，所以影子通常最短；清晨和傍晚太陽低，影子就拉得長長的。"},
+{id:"m2",ch:0,type:"order",typeName:"順序排列",
+ say:"把今天太陽在天空中的位置，依照時間先後排好，我要記錄在觀測本上！",
+ q:"請依時間先後，依序點選太陽的位置：",
+ items:["中午：太陽在南方，位置最高","傍晚：太陽在西方，位置很低","清晨：太陽在東方，位置很低","上午：太陽在東南方，慢慢升高"],order:[2,3,0,1],
+ hint:"太陽每天大致由東方升起，經過南方，再到西方落下。",
+ exp:"一天中太陽大致由東→南→西移動，高度角由小變大、再變小，中午時高度角最大。"},
+{id:"m3",ch:0,type:"choice",typeName:"圖表判讀",
+ say:"這是我們記錄一整年中午太陽高度角的長條圖，你看得出哪個季節太陽升得最高嗎？",
+ q:"根據圖表，中午太陽高度角最大的是哪一天？",
+ visual:'<div class="bars"><div class="bar"><i style="height:105px"></i>夏至</div><div class="bar"><i style="height:72px"></i>春分</div><div class="bar"><i style="height:72px"></i>秋分</div><div class="bar"><i style="height:42px"></i>冬至</div></div>',
+ opts:["冬至","春分","夏至","四天都一樣高"],ans:2,
+ hint:"長條愈高，代表高度角愈大。找最高的長條！",
+ exp:"夏至中午太陽高度角最大，白天也最長；冬至高度角最小，白天最短。春分和秋分則差不多。"},
+{id:"m4",ch:0,type:"choice",typeName:"情境決策",
+ say:"冬天放學時天很快就黑了，夏天卻到傍晚還很亮，這是為什麼呢？",
+ q:"關於白天長短和季節的關係，下列哪一個說法正確？",
+ opts:["夏天白天較長，冬天白天較短","冬天白天較長，夏天白天較短","白天長短和季節完全無關","只有下雨天白天才會變短"],ans:0,
+ hint:"回想暑假和寒假，太陽下山的時間有什麼不同？",
+ exp:"太陽升落的時間和位置會隨季節改變：夏天日出早、日落晚，白天較長；冬天則相反，白天較短。"},
+{id:"m5",ch:1,type:"classify",typeName:"分類歸納",
+ say:"光有兩種調皮的把戲：一種會轉彎，一種會彈回來。幫我把這些現象分好類！",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["光的折射","光的反射"],
+ items:[{t:"水中筷子看起來彎折",b:0},{t:"鏡子照出自己的臉",b:1},{t:"池底看起來比實際淺",b:0},{t:"平靜水面出現倒影",b:1}],
+ hint:"光進入不同介質（例如從空氣進入水）方向改變，叫做折射；光碰到物體表面彈回來，叫做反射。",
+ exp:"筷子彎折、池底變淺都是光在空氣和水的交界處偏折的「折射」；鏡子成像、水面倒影則是光彈回來的「反射」。"},
+{id:"m6",ch:1,type:"choice",typeName:"實驗觀察判讀",
+ say:"把吸管斜斜放進水杯裡，吸管看起來在水面處折斷了！這是光在搞鬼。",
+ q:"吸管看起來彎折，主要是因為什麼現象？",
+ opts:["光的反射","光的折射","水把吸管泡軟了","眼睛看錯了"],ans:1,
+ hint:"光從水進入空氣時，行進方向會改變喔。",
+ exp:"光斜斜地從一種介質進入另一種介質時，會在交界處偏折，這就是折射，所以水中的吸管看起來像折斷一樣。"},
+{id:"m7",ch:1,type:"choice",typeName:"情境決策",
+ say:"下過雨的下午，天空出現一道彩虹！你知道彩虹出現需要哪些條件嗎？",
+ q:"下列哪一種情況最容易看到彩虹？",
+ opts:["半夜沒有月光時","雨後空氣中有小水滴，陽光照射時","完全沒有雲的正中午，抬頭直視太陽","在密閉的房間裡開燈時"],ans:1,
+ hint:"彩虹需要陽光，還需要空氣中的小水滴幫忙。",
+ exp:"陽光是由不同顏色的色光組成的。雨後空氣中飄浮小水滴，陽光照進水滴產生折射和反射，分散成各種色光，就形成彩虹。記得不要直視太陽喔！"},
+{id:"m8",ch:1,type:"match",typeName:"配對題",
+ say:"太陽能是乾淨又用不完的能源！把這些太陽能裝置和它們的能量轉換配成一對吧。",
+ q:"先點左邊的裝置，再點右邊正確的能量轉換：",
+ pairs:[["太陽能板","光能 → 電能"],["太陽能熱水器","光能 → 熱能"],["植物行光合作用","光能 → 養分中的能量"]],
+ rightOrder:[1,2,0],
+ hint:"太陽能板是拿來發電的；熱水器是把水加熱的。",
+ exp:"太陽能板把光能轉換成電能，太陽能熱水器把光能轉換成熱能，植物則利用光能製造養分。能量可以互相轉換。"},
+{id:"m9",ch:2,type:"match",typeName:"配對題",
+ say:"植物的根、莖、葉各有工作，少了誰都不行。幫它們找到正確的任務！",
+ q:"先點左邊的器官，再點右邊正確的功能：",
+ pairs:[["根","吸收水分、固定植物"],["莖","輸送水分和養分、支撐"],["葉","行光合作用、蒸散水分"]],
+ rightOrder:[2,0,1],
+ hint:"葉子是植物的廚房，負責製造養分；根埋在土裡負責喝水。",
+ exp:"根吸收水分並固定植物，莖負責輸送與支撐，葉行光合作用製造養分，也會蒸散水分。"},
+{id:"m10",ch:2,type:"classify",typeName:"分類歸納",
+ say:"有些植物把養分儲存在變胖的根或莖裡面。馬鈴薯和甘藷長得很像，你分得出來嗎？",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["儲存養分在莖","儲存養分在根"],
+ items:[{t:"馬鈴薯（塊莖）",b:0},{t:"甘藷（塊根）",b:1},{t:"洋蔥（鱗莖）",b:0},{t:"蘿蔔（塊根）",b:1}],
+ hint:"馬鈴薯上面有芽眼，是莖；甘藷是根膨大形成的。",
+ exp:"馬鈴薯的塊莖、洋蔥的鱗莖是莖的變態；甘藷和蘿蔔的塊根是根的變態。分辨的小訣竅：莖上有芽，根上沒有。"},
+{id:"m11",ch:2,type:"choice",typeName:"易混淆觀念比較",
+ say:"葉子是植物的廚房，它用陽光來煮「養分大餐」。你知道這道料理的祕方嗎？",
+ q:"關於光合作用，下列哪一個說法正確？",
+ opts:["植物吸收氧氣，製造二氧化碳","植物利用陽光、水和二氧化碳製造養分，並釋放氧氣","植物只在晚上行光合作用","光合作用不需要水分"],ans:1,
+ hint:"想一想：我們呼吸需要的氧氣，是誰製造的？",
+ exp:"植物行光合作用時，利用陽光、水和二氧化碳製造養分，同時釋放氧氣。沒有陽光或水分，光合作用就無法順利進行。"},
+{id:"m12",ch:2,type:"choice",typeName:"控制變因",
+ say:"我想研究「光線強弱會不會影響植物生長」，幫我檢查實驗設計對不對！",
+ q:"下列哪一個實驗設計最公平、正確？",
+ opts:["一盆放陽光下多澆水，一盆放暗處少澆水","兩盆同樣大小的植物，土壤和水量相同，一盆照光、一盆放暗處","一盆用大盆、一盆用小盆，都放在陽光下","隨便種，長得高就是光的功勞"],ans:1,
+ hint:"一次只能改變一個條件，其他條件都要保持相同。",
+ exp:"做實驗時，一次只改變一個變因（光線），其他條件如植物大小、土壤、水量都要相同，結果才公平可信。"},
+{id:"m13",ch:3,type:"order",typeName:"順序排列",
+ say:"花開了，蜜蜂來採蜜，之後會發生什麼事呢？把開花結果的過程排好順序吧！",
+ q:"請依先後順序，依序點選：",
+ items:["子房發育成果實，胚珠變成種子","蜜蜂把花粉帶到雌蕊的柱頭上","花粉和胚珠結合，完成受精","花朵開放，雄蕊產生花粉"],order:[3,1,2,0],
+ hint:"先開花、授粉，再受精，最後才結果。",
+ exp:"開花後，昆蟲或風把花粉傳到雌蕊柱頭（授粉），花粉與胚珠結合（受精），之後子房發育成果實，胚珠發育成種子。"},
+{id:"m14",ch:3,type:"match",typeName:"配對題",
+ say:"種子們要出發去旅行，找新家了！每種種子搭的交通工具都不一樣喔。",
+ q:"先點左邊的種子，再點右邊正確的傳播方式：",
+ pairs:[["蒲公英種子","靠風力飄送"],["鬼針草種子","勾住動物毛皮"],["椰子","靠水流漂送"],["鳳仙花種子","果實裂開彈射"]],
+ rightOrder:[2,0,3,1],
+ hint:"蒲公英有像降落傘的冠毛；鬼針草有倒鉤，會黏在褲子上。",
+ exp:"蒲公英靠風、鬼針草靠動物、椰子靠水、鳳仙花靠果實彈射來傳播種子，讓後代能在新地方生長。"},
+{id:"m15",ch:3,type:"choice",typeName:"實驗觀察判讀",
+ say:"我們解剖了一朵花來觀察，裡面有雄蕊也有雌蕊。你知道花粉要落在哪裡嗎？",
+ q:"授粉時，花粉必須落到雌蕊的哪個部位？",
+ opts:["花瓣","柱頭","花萼","子房外面"],ans:1,
+ hint:"雌蕊最頂端、黏黏的那個部位，就是接收花粉的地方。",
+ exp:"雌蕊頂端的柱頭通常黏黏的，能黏住花粉；雄蕊的花藥則負責產生花粉。花瓣負責吸引昆蟲，花萼保護花苞。"},
+{id:"m16",ch:3,type:"classify",typeName:"分類歸納",
+ say:"植物生寶寶的方法不只一種！有些靠種子，有些靠自己的根、莖、葉就能長出新植物。",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["用種子繁殖","用根、莖、葉繁殖"],
+ items:[{t:"綠豆種子發芽",b:0},{t:"馬鈴薯塊莖長出新芽",b:1},{t:"落地生根葉緣長小苗",b:1},{t:"向日葵種子發芽",b:0}],
+ hint:"馬鈴薯和落地生根沒有用到種子，是用身體的一部分繁殖。",
+ exp:"綠豆、向日葵用種子繁殖；馬鈴薯用塊莖、落地生根用葉子繁殖，屬於營養繁殖，長出的新植物和母株幾乎一模一樣。"}
+],
+final:[
+{id:"f1",ch:0,type:"choice",typeName:"實驗觀察判讀",
+ say:"我把10公克食鹽倒進100公克水裡攪拌，食鹽不見了！整杯水溶液會變多重呢？",
+ q:"食鹽完全溶解後，水溶液的重量是多少？",
+ opts:["100公克，食鹽消失了","110公克","90公克","無法測量"],ans:1,
+ hint:"溶解只是變成看不見的小顆粒，物質並沒有消失。",
+ exp:"物質溶解前後重量不變：100公克水＋10公克食鹽＝110公克。食鹽只是分散在水中看不見，並沒有消失。"},
+{id:"f2",ch:0,type:"choice",typeName:"控制變因",
+ say:"我想研究「水溫會不會影響砂糖溶解的快慢」，幫我選出最公平的實驗方法！",
+ q:"下列哪一個設計最正確？",
+ opts:["熱水放很多糖，冷水放很少糖","兩杯水量相同、糖量相同、攪拌相同，只有水溫不同","熱水用力攪拌，冷水不攪拌","兩杯都用熱水，比較誰先溶解"],ans:1,
+ hint:"要研究的只有水溫，其他條件全部要一樣。",
+ exp:"控制變因的原則：一次只改變想研究的變因（水溫），水量、糖量、攪拌方式都要相同，比較才公平。"},
+{id:"f3",ch:0,type:"classify",typeName:"分類歸納",
+ say:"廚房裡有些東西放進水裡會溶解，有些卻不會。幫我分分類，別把沙子當成糖喔！",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["可以溶解在水中","不能溶解在水中"],
+ items:[{t:"食鹽",b:0},{t:"沙子",b:1},{t:"砂糖",b:0},{t:"食用油",b:1}],
+ hint:"油會浮在水面上，和水互不相溶；沙子會沉到杯底。",
+ exp:"食鹽和砂糖能溶解在水中形成水溶液；沙子不會溶解會沉澱，食用油則會浮在水面上。"},
+{id:"f4",ch:0,type:"order",typeName:"步驟排序",
+ say:"海水曬鹽就是把溶解的鹽拿回來的方法！把取回食鹽的步驟排好順序吧。",
+ q:"請依先後順序，依序點選：",
+ items:["水分慢慢蒸發，鹽開始結晶","把食鹽溶解在水中","收集結晶的食鹽","加熱食鹽水（由大人操作）"],order:[1,3,0,2],
+ hint:"先溶解，再讓水分蒸發，鹽就會現形了。",
+ exp:"利用蒸發可以取回溶解的物質：加熱讓水分蒸發，食鹽結晶出現，再收集起來。加熱實驗一定要有大人陪同喔！"},
+{id:"f5",ch:1,type:"classify",typeName:"分類歸納",
+ say:"石蕊試紙是酸鹼小偵探！藍色試紙遇到酸會變紅，紅色試紙遇到鹼會變藍。",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["酸性水溶液","鹼性水溶液"],
+ items:[{t:"使藍色石蕊試紙變紅",b:0},{t:"使紅色石蕊試紙變藍",b:1},{t:"醋",b:0},{t:"小蘇打水",b:1}],
+ hint:"醋是酸的；小蘇打水摸起來滑滑的，是鹼性。",
+ exp:"酸性溶液使藍色石蕊試紙變紅，鹼性溶液使紅色石蕊試紙變藍。醋是酸性，小蘇打水是鹼性。"},
+{id:"f6",ch:1,type:"choice",typeName:"情境決策",
+ say:"桌上有三杯不明液體，千萬不能用嘴巴嚐！我們可以用什麼方法分辨酸鹼呢？",
+ q:"下列哪一種方法最安全又正確？",
+ opts:["每杯都喝一小口嚐嚐看","用紫色高麗菜汁或石蕊試紙檢測顏色變化","用手摸摸看滑不滑","聞起來酸的就是酸性，不用檢測"],ans:1,
+ hint:"酸鹼指示劑遇到酸鹼會變色，是安全的檢測方法。",
+ exp:"石蕊試紙和紫色高麗菜汁都是酸鹼指示劑，會依酸鹼性改變顏色。不明液體絕對不能品嚐或隨意觸摸。"},
+{id:"f7",ch:1,type:"match",typeName:"配對題",
+ say:"酸和鹼在生活中各有用途，幫這些常見物質找到它們的酸鹼性質吧！",
+ q:"先點左邊的物質，再點右邊正確的性質：",
+ pairs:[["檸檬汁","酸性"],["肥皂水","鹼性"],["純水","中性"]],
+ rightOrder:[1,2,0],
+ hint:"檸檬酸酸的；肥皂水滑滑的，是鹼性；純水不酸也不鹼。",
+ exp:"檸檬汁是酸性，肥皂水是鹼性，純水是中性。生活中的酸鹼物質各有用途，但都要小心使用。"},
+{id:"f8",ch:1,type:"choice",typeName:"實驗觀察判讀",
+ say:"我們用電路測試不同水溶液能不能導電，小燈泡亮起來的就是會導電的！",
+ q:"下列哪一種水溶液最容易導電？",
+ opts:["純水","砂糖水","食鹽水","蒸餾水"],ans:2,
+ hint:"想一想課堂實驗：哪一杯讓小燈泡亮了？",
+ exp:"食鹽水可以導電，純水、蒸餾水和砂糖水則幾乎不導電。所以手濕濕的時候絕對不能碰電器和插座，非常危險！"},
+{id:"f9",ch:2,type:"choice",typeName:"易混淆觀念比較",
+ say:"蘋果從樹上掉下來，水往低處流，這都是同一個看不見的力在拉我們！",
+ q:"物體的重量是受到什麼力的影響？",
+ opts:["摩擦力","地球的重力（地心引力）","磁力","彈力"],ans:1,
+ hint:"地球會把所有物體往自己的中心拉。",
+ exp:"地球對物體的吸引力叫做重力，物體的重量就是受到重力影響的結果。彈簧秤就是利用彈力來測量重量的大小。"},
+{id:"f10",ch:2,type:"choice",typeName:"圖表判讀",
+ say:"我在彈簧下掛砝碼，記錄彈簧的長度。你能從表格推測下一個長度嗎？",
+ q:"照這個規律，掛150公克砝碼時彈簧長度大約是多少？（在彈性限度內）",
+ visual:'<table><tr><th>砝碼重量</th><th>0公克</th><th>50公克</th><th>100公克</th><th>150公克</th></tr><tr><td>彈簧長度</td><td>10公分</td><td>12公分</td><td>14公分</td><td>？</td></tr></table>',
+ opts:["14公分","15公分","16公分","20公分"],ans:2,
+ hint:"每多掛50公克，彈簧就多伸長2公分。",
+ exp:"在彈性限度內，施力愈大，彈簧伸長愈多，而且有固定規律：每增加50公克伸長2公分，所以150公克時約為16公分。"},
+{id:"f11",ch:2,type:"choice",typeName:"情境決策",
+ say:"糟糕！有人把彈簧拉得太用力，鬆手後彈簧回不去原來的長度了。",
+ q:"這是因為發生了什麼事？",
+ opts:["彈簧睡著了","超過彈簧的彈性限度，形狀被破壞","彈簧變得更有力","地心引力消失了"],ans:1,
+ hint:"每條彈簧能承受的拉力都有上限。",
+ exp:"彈簧能承受的最大拉力叫做彈性限度，超過限度彈簧會變形、無法恢復原狀。使用彈簧秤時不能掛太重的物體。"},
+{id:"f12",ch:2,type:"classify",typeName:"分類歸納",
+ say:"有些力要碰到物體才有用，有些力隔空就能作用。你分得出來嗎？",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["接觸力（碰到才作用）","非接觸力（隔空作用）"],
+ items:[{t:"用手推車子",b:0},{t:"磁鐵吸引迴紋針",b:1},{t:"地心引力拉住蘋果",b:1},{t:"鞋底和地面的摩擦力",b:0}],
+ hint:"磁力和重力不用碰到物體，就能產生作用。",
+ exp:"推力、摩擦力必須接觸物體才作用，是接觸力；磁力和重力隔空就能作用，是非接觸力。"},
+{id:"f13",ch:3,type:"choice",typeName:"控制變因",
+ say:"我想研究「接觸面粗糙程度會不會影響摩擦力」，幫我選出正確的實驗方法！",
+ q:"下列哪一個設計最公平？",
+ opts:["用不同重量的木塊，在不同桌面上拉","同一個木塊，分別在砂紙和光滑桌面上拉，測量拉力","在砂紙上用力拉，在桌面上輕輕拉","只拉一次，感覺一下就好"],ans:1,
+ hint:"只改變接觸面，木塊重量和拉法都要相同。",
+ exp:"研究摩擦力時，只改變接觸面的粗糙程度，木塊重量保持相同，並測量拉力大小，才能公平比較。接觸面愈粗糙，摩擦力通常愈大。"},
+{id:"f14",ch:3,type:"choice",typeName:"情境決策",
+ say:"下雨天地板濕滑好危險！我們可以怎麼增加摩擦力，避免滑倒呢？",
+ q:"下列哪一種做法可以增加摩擦力、防止滑倒？",
+ opts:["在鞋底塗油","穿鞋底有紋路的鞋子","把地板打蠟打得更亮","穿襪子在磁磚上滑行"],ans:1,
+ hint:"讓接觸面變粗糙，摩擦力就會變大。",
+ exp:"鞋底的紋路讓接觸面更粗糙，增加摩擦力，就不容易滑倒。塗油、打蠟則會減少摩擦力，變得更滑。"},
+{id:"f15",ch:3,type:"choice",typeName:"圖表判讀",
+ say:"運動會賽跑成績出來了！三位選手跑完60公尺的時間如下，誰跑得最快？",
+ q:"根據表格，誰的速度最快？",
+ visual:'<table><tr><th>選手</th><th>小明</th><th>小華</th><th>小美</th></tr><tr><td>跑60公尺的時間</td><td>12秒</td><td>10秒</td><td>11秒</td></tr></table>',
+ opts:["小明","小華","小美","三個人一樣快"],ans:1,
+ hint:"距離相同時，花的時間愈少，跑得愈快。",
+ exp:"比較快慢的方法：相同距離比時間，時間愈少愈快；相同時間比距離，距離愈遠愈快。小華只花10秒，所以最快。"},
+{id:"f16",ch:3,type:"match",typeName:"配對題",
+ say:"力可以改變物體的形狀，也可以改變運動狀態。把例子和效果配成一對吧！",
+ q:"先點左邊的例子，再點右邊正確的效果：",
+ pairs:[["用手壓扁海綿","形狀改變"],["守門員接住飛來的球","由運動變成靜止"],["用力推靜止的鞦韆","由靜止開始運動"]],
+ rightOrder:[1,2,0],
+ hint:"壓海綿改變的是形狀；接球讓球停下來。",
+ exp:"力可以改變物體的形狀（壓海綿、拉彈簧），也可以改變運動狀態（讓物體開始動、停下來，或改變方向和快慢）。"}
+]};
+
+var REVIEWS={
+midterm:["第1單元 太陽與光：太陽東升西落，經過南方；中午高度角最大、影子最短。夏至白天最長，冬至最短。","光斜射進入不同介質會折射（筷子彎折、池底變淺）；鏡子成像和水面倒影是反射。","陽光由不同色光組成，雨後小水滴讓陽光折射、反射形成彩虹；太陽能可轉換成電能、熱能。","第2單元 植物世界：根吸水固定、莖輸送支撐、葉行光合作用與蒸散；馬鈴薯是塊莖，甘藷是塊根。","光合作用需要陽光、水和二氧化碳，製造養分並釋放氧氣；實驗一次只改變一個變因。","開花→授粉→受精→結果；種子靠風、水、動物或彈射傳播；植物也能用根、莖、葉繁殖。"],
+final:["第3單元 水溶液：溶解前後重量不變；食鹽、砂糖可溶解，沙子、油不能。蒸發結晶可取回溶解的物質。","酸性使藍色石蕊試紙變紅，鹼性使紅色石蕊試紙變藍；紫色高麗菜汁也是酸鹼指示劑，不明液體不可品嚐。","食鹽水能導電，純水、砂糖水幾乎不導電；手濕時不可碰電器。","第4單元 力與運動：重量來自地球重力；彈性限度內施力愈大，彈簧伸長愈多，超過限度會變形。","接觸力要碰到才作用（推力、摩擦力），非接觸力隔空作用（重力、磁力）。","接觸面愈粗糙摩擦力愈大；相同距離時間愈少愈快，相同時間距離愈遠愈快；力可改變形狀與運動狀態。"]};
+
+var KEY="science5-nanyi-v1";
+function freshState(){return{idx:0,hearts:8,wrong:[],badges:[],phase:"quiz",reviewQueue:[],reviewIdx:0,done:false,started:false};}
+var store={name:"",midterm:freshState(),final:freshState()};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.midterm&&p.final)store=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+var mode=null,cur=null,answered=false,sel={};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+$("soonBtn").addEventListener("click",function(){$("toast").classList.add("show");});
+$("nameInput").value=store.name||"";
+$("nameInput").addEventListener("input",function(){store.name=this.value.trim();save();});
+function progText(m){var s=store[m];
+ if(s.done)return "🏆 已完成！證書已領取，可再次挑戰";
+ if(!s.started)return "尚未開始";
+ if(s.phase==="review")return "🔧 錯題修復室進行中（"+(s.reviewIdx+1)+" / "+s.reviewQueue.length+"）";
+ return "▶ 進行中：第 "+(s.idx+1)+" / 16 題・❤️ "+s.hearts+"・徽章 "+s.badges.length+" / 4";}
+function refreshHome(){
+ $("progMid").textContent=progText("midterm");
+ $("progFin").textContent=progText("final");
+ $("startMid").textContent=store.midterm.started&&!store.midterm.done?"繼續期中考特訓":"開始期中考特訓";
+ $("startFin").textContent=store.final.started&&!store.final.done?"繼續期末考特訓":"開始期末考特訓";
+ $("resetMid").classList.toggle("hidden",!store.midterm.started);
+ $("resetFin").classList.toggle("hidden",!store.final.started);}
+function resetMode(m){store[m]=freshState();save();refreshHome();}
+$("resetMid").addEventListener("click",function(){resetMode("midterm");});
+$("resetFin").addEventListener("click",function(){resetMode("final");});
+$("startMid").addEventListener("click",function(){startMode("midterm");});
+$("startFin").addEventListener("click",function(){startMode("final");});
+$("backHome").addEventListener("click",function(){
+ $("game").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");refreshHome();window.scrollTo(0,0);});
+function startMode(m){mode=m;$("toast").classList.remove("show");
+ if(!store.name){store.name=$("nameInput").value.trim()||"小小科學家";$("nameInput").value=store.name;}
+ var s=store[m];
+ if(s.done){showResult();return;}
+ s.started=true;save();
+ $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+ renderQuestion();window.scrollTo(0,0);}
+function currentQ(){var s=store[mode];
+ if(s.phase==="review"){var id=s.reviewQueue[s.reviewIdx];
+   return QUESTIONS[mode].filter(function(q){return q.id===id;})[0];}
+ return QUESTIONS[mode][s.idx];}
+function renderStatus(q){var s=store[mode],ch=CHAPTERS[mode][q.ch];
+ $("stWhere").textContent=(s.phase==="review"?"🔧 實驗錯題修復室":ch.title)+"｜"+ch.unit;
+ var h="";for(var i=0;i<8;i++)h+=i<s.hearts?"❤️":"🖤";
+ $("stHearts").textContent=h;
+ $("stCracks").textContent="💔 錯題裂痕 "+s.wrong.length;
+ var t="";CHAPTERS[mode].forEach(function(c,i){t+=s.badges.indexOf(i)>=0?c.badge:"▢";});
+ $("stTools").textContent="🧰 "+t;
+ var total=s.phase==="review"?s.reviewQueue.length:16;
+ var doneN=s.phase==="review"?s.reviewIdx:s.idx;
+ $("progBar").style.width=Math.round(doneN/total*100)+"%";}
+function renderQuestion(){var s=store[mode],q=currentQ();cur=q;answered=false;sel={};
+ var ch=CHAPTERS[mode][q.ch];renderStatus(q);
+ $("stage").className="stage"+(mode==="final"?" final":"");
+ $("scene").textContent=s.phase==="review"?"🔧🧪✨":ch.scene;
+ $("npcFace").textContent=ch.face;$("npcName").textContent=ch.npc;
+ $("who").textContent=ch.npc+(s.phase==="review"?"（錯題修復室）":"");
+ $("say").textContent=s.phase==="review"?"這題之前答錯過，仔細想想線索，再挑戰一次！":q.say;
+ $("qtype").textContent="題型："+q.typeName+(s.phase==="review"?"・錯題重練":"・第 "+(s.idx+1)+" / 16 題");
+ $("qtext").textContent=q.q;
+ $("visual").innerHTML=q.visual?'<div class="visual">'+q.visual+"</div>":"";
+ $("hint").className="hint";$("hint").innerHTML="";
+ $("explain").className="explain";$("explain").innerHTML="";
+ $("actions").innerHTML="";buildInteract(q);}
+function btn(label,cls,fn){var b=document.createElement("button");b.className=cls;b.type="button";b.textContent=label;b.addEventListener("click",fn);return b;}
+var checkReady=null,checkJudge=null;
+function addCheck(judge,ready){checkJudge=judge;checkReady=ready;
+ var b=btn("✅ 完成，檢查答案","bigbtn",function(){if(answered)return;
+   if(!checkReady()){showHint("還沒完成喔！把每一張卡片都安排好，再按檢查。");return;}
+   if(checkJudge())onCorrect();else onWrong();});
+ b.id="checkBtn";$("actions").appendChild(b);}
+function buildInteract(q){var box=$("interact");box.innerHTML="";
+ if(q.type==="choice"){var wrap=document.createElement("div");wrap.className="opts";
+   q.opts.forEach(function(o,i){
+     var b=btn("ABCD"[i]+"．"+o,"opt",function(){if(answered)return;
+       if(i===q.ans){b.classList.add("right");onCorrect();}
+       else{b.classList.add("wrong");b.disabled=true;onWrong();}});
+     wrap.appendChild(b);});
+   box.appendChild(wrap);}
+ else if(q.type==="classify"){sel.assign={};sel.pick=null;
+   var chips=document.createElement("div");chips.className="chips";
+   q.items.forEach(function(it,i){
+     var c=btn(it.t,"chip",function(){if(answered)return;sel.pick=i;
+       chips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");});
+       c.classList.add("sel");});
+     c.id="chip"+i;chips.appendChild(c);});
+   box.appendChild(chips);
+   var bins=document.createElement("div");bins.className="bins";
+   q.bins.forEach(function(bn,bi){
+     var bin=document.createElement("button");bin.className="bin";bin.type="button";
+     bin.innerHTML="<h4>"+esc(bn)+"</h4><div class='in' id='bin"+bi+"'></div>";
+     bin.addEventListener("click",function(){if(answered||sel.pick===null||sel.pick===undefined)return;
+       sel.assign[sel.pick]=bi;
+       var chip=$("chip"+sel.pick);chip.classList.remove("sel");chip.classList.add("done");
+       redrawBins(q);sel.pick=null;});
+     bins.appendChild(bin);});
+   box.appendChild(bins);
+   addCheck(function(){return q.items.every(function(it,i){return sel.assign[i]===it.b;});},
+            function(){return Object.keys(sel.assign).length===q.items.length;});}
+ else if(q.type==="match"){sel.pair={};sel.left=null;
+   var grid=document.createElement("div");grid.className="matchgrid";
+   var lc=document.createElement("div");lc.className="matchcol";
+   var rc=document.createElement("div");rc.className="matchcol";
+   q.pairs.forEach(function(pr,i){
+     var b=btn(pr[0],"mitem",function(){if(answered)return;sel.left=i;
+       lc.querySelectorAll(".mitem").forEach(function(x){x.classList.remove("sel");});
+       b.classList.add("sel");});
+     b.id="ml"+i;lc.appendChild(b);});
+   q.rightOrder.forEach(function(pi){
+     var b=btn(q.pairs[pi][1],"mitem",function(){if(answered||sel.left===null||sel.left===undefined)return;
+       Object.keys(sel.pair).forEach(function(k){if(sel.pair[k]===pi)delete sel.pair[k];});
+       sel.pair[sel.left]=pi;redrawMatch(q);sel.left=null;
+       lc.querySelectorAll(".mitem").forEach(function(x){x.classList.remove("sel");});});
+     b.id="mr"+pi;rc.appendChild(b);});
+   grid.appendChild(lc);grid.appendChild(rc);box.appendChild(grid);
+   addCheck(function(){return q.pairs.every(function(pr,i){return sel.pair[i]===i;});},
+            function(){return Object.keys(sel.pair).length===q.pairs.length;});}
+ else if(q.type==="order"){sel.seq=[];
+   var list=document.createElement("div");list.className="orderlist";
+   q.items.forEach(function(t,i){
+     var b=btn(t,"oitem",function(){if(answered||sel.seq.indexOf(i)>=0)return;
+       sel.seq.push(i);redrawOrder(q);});
+     b.id="oi"+i;list.appendChild(b);});
+   box.appendChild(list);
+   $("actions").appendChild(btn("↩️ 清除重排","ghostbtn",function(){
+     if(answered)return;sel.seq=[];redrawOrder(q);}));
+   addCheck(function(){return q.order.every(function(v,i){return sel.seq[i]===v;});},
+            function(){return sel.seq.length===q.items.length;});}}
+function redrawBins(q){q.bins.forEach(function(bn,bi){$("bin"+bi).innerHTML="";});
+ q.items.forEach(function(it,i){if(sel.assign[i]!==undefined){
+   var s=document.createElement("span");s.textContent=it.t;$("bin"+sel.assign[i]).appendChild(s);}});}
+function redrawMatch(q){q.pairs.forEach(function(pr,i){
+ var l=$("ml"+i),r=$("mr"+i);
+ l.classList.toggle("paired",sel.pair[i]!==undefined);
+ l.innerHTML=(sel.pair[i]!==undefined?"<span class='pairno'>"+(i+1)+"</span>":"")+esc(pr[0]);
+ var owner=null;Object.keys(sel.pair).forEach(function(k){if(sel.pair[k]===i)owner=+k;});
+ r.classList.toggle("paired",owner!==null);
+ r.innerHTML=(owner!==null?"<span class='pairno'>"+(owner+1)+"</span>":"")+esc(pr[1]);});}
+function redrawOrder(q){q.items.forEach(function(t,i){
+ var b=$("oi"+i),pos=sel.seq.indexOf(i);
+ b.classList.toggle("picked",pos>=0);
+ b.innerHTML=(pos>=0?"<span class='num'>"+(pos+1)+"</span>":"")+esc(t);});}
+function showHint(t){var h=$("hint");h.innerHTML="💡 <b>線索提示：</b>"+esc(t);h.classList.add("show");}
+function onWrong(){var s=store[mode];
+ if(s.phase==="quiz"){if(s.wrong.indexOf(cur.id)<0)s.wrong.push(cur.id);
+   s.hearts=Math.max(0,s.hearts-1);save();renderStatus(cur);}
+ var d=$("dialog");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
+ showHint(cur.hint+"（再試一次，你可以的！）");
+ if(s.phase==="quiz"&&s.hearts<=0)setTimeout(function(){$("overlay").classList.add("show");},650);}
+$("refillBtn").addEventListener("click",function(){var s=store[mode];
+ s.hearts=8;s.idx=cur.ch*4;save();
+ $("overlay").classList.remove("show");renderQuestion();window.scrollTo(0,0);});
+function onCorrect(){answered=true;
+ var s=store[mode],ch=CHAPTERS[mode][cur.ch];
+ $("stage").classList.add("glow");$("hint").classList.remove("show");
+ var gotBadge=false;
+ if(s.phase==="quiz"&&s.idx%4===3&&s.badges.indexOf(cur.ch)<0){s.badges.push(cur.ch);gotBadge=true;}
+ save();renderStatus(cur);
+ var ex=$("explain");
+ ex.innerHTML="🎉 <b>答對了！實驗成功！</b><br>"+esc(cur.exp)+
+   (gotBadge?'<div class="badgeget">🏅 獲得「'+esc(ch.badgeName)+"」"+ch.badge+"</div>":"");
+ ex.classList.add("show");
+ var acts=$("actions");acts.innerHTML="";
+ var label=(s.phase==="quiz"&&s.idx===15)?(s.wrong.length?"🔧 前往實驗錯題修復室":"🏆 領取證書")
+   :(s.phase==="review"&&s.reviewIdx===s.reviewQueue.length-1)?"🏆 錯題全部修復，領取證書":"前往下一站 ➜";
+ acts.appendChild(btn(label,"bigbtn",function(){
+   if(s.phase==="quiz"){
+     if(s.idx<15){s.idx++;save();renderQuestion();}
+     else if(s.wrong.length){s.phase="review";s.reviewQueue=s.wrong.slice();s.reviewIdx=0;save();renderQuestion();}
+     else{s.done=true;save();showResult();}}
+   else{
+     if(s.reviewIdx<s.reviewQueue.length-1){s.reviewIdx++;save();renderQuestion();}
+     else{s.done=true;save();showResult();}}
+   window.scrollTo(0,0);}));
+ ex.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function showResult(){var s=store[mode];
+ $("home").classList.add("hidden");$("game").classList.add("hidden");
+ var r=$("result");r.classList.remove("hidden");
+ var wrongN=s.wrong.length;
+ var grade=wrongN===0?"S":(wrongN<=3?"A":"B");
+ var title=wrongN===0?"🌟 段考滿分預備軍！全部答對，太厲害了！"
+   :(mode==="midterm"?"期中考特訓完成，科學家證書到手！":"期末考特訓完成，科學家證書到手！");
+ var badges=CHAPTERS[mode].map(function(c){return c.badge;}).join(" ");
+ var lis=REVIEWS[mode].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+ r.innerHTML='<div class="cert"><div class="ic">🏆</div><h2>小小科學家證書</h2>'+
+  '<div class="grade">'+grade+' 級</div>'+
+  "<p>恭喜 <b>"+esc(store.name||"小小科學家")+"</b> 完成「"+(mode==="midterm"?"期中考":"期末考")+"複習特訓」！<br>"+esc(title)+"</p>"+
+  "<p>剩餘愛心 ❤️ "+s.hearts+" / 8　・　錯題裂痕 💔 "+wrongN+" 題"+(wrongN?"（已全部修復）":"")+"<br>實驗徽章："+badges+"</p></div>"+
+  '<div class="review"><h3>📚 考前重點回顧（'+(mode==="midterm"?"第1–2單元":"第3–4單元")+"）</h3><ul>"+lis+"</ul></div>"+
+  '<div class="actions"><button class="bigbtn" id="againBtn">🔄 再玩一次這個模式</button>'+
+  '<button class="ghostbtn" id="homeBtn" style="flex:1">🏠 回首頁選另一個模式</button></div>';
+ $("againBtn").addEventListener("click",function(){resetMode(mode);startMode(mode);});
+ $("homeBtn").addEventListener("click",function(){
+   r.classList.add("hidden");$("home").classList.remove("hidden");refreshHome();window.scrollTo(0,0);});
+ window.scrollTo(0,0);}
+refreshHome();
+</script>
+</body>
+</html>

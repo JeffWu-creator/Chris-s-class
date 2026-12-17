@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>小小文學家書房｜五年級國語期中・期末特訓</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#2b2a4a;--muted:#6b6a8a;--green:#b23a2e;--green-d:#93302a;--teal:#3b4a8f;--sun:#f59e0b;--card:#ffffff;--line:#ddd8ee;--soft:#f1eefb;--bad:#e05252;--radius:18px}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ece9fa 0,#f6f4fc 220px,#faf9fd 100%);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:10px 14px 48px}
+.subjects{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:stretch;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:8px;margin:8px 0 14px;box-shadow:0 4px 16px rgba(60,50,120,.08)}
+.subjects .label{align-self:center;font-weight:800;color:var(--green-d);font-size:15px;padding:0 2px}
+.subj{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border-radius:12px;border:1.5px dashed #c4bde0;background:#fbfefc;color:#4c4a70;text-decoration:none;font-weight:800;font-size:17px;padding:5px 2px}
+.subj small{font-size:11.5px;font-weight:700;color:#8f8cb0}
+.subj.play{border-style:solid;border-color:#e0a49c;background:#fbeae7;color:var(--green-d)}
+.subj.play small{color:var(--green)}
+.subj.current{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
+.subj.current small{color:#fbe3de}
+.subj.soon{opacity:.75}
+.toast{display:none;background:#fff7e6;border:1.5px solid #f2c94c;color:#7a5b00;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;margin:-4px 0 14px;text-align:center}
+.toast.show{display:block}
+.hero{text-align:center;padding:18px 10px 6px}
+.hero .lab{font-size:64px;line-height:1}
+.hero h1{margin:8px 0 4px;font-size:clamp(28px,5.5vw,42px);letter-spacing:.02em}
+.hero p{margin:4px auto;max-width:640px;color:var(--muted);font-size:16.5px;line-height:1.65}
+.namebox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px auto;max-width:560px;text-align:left;box-shadow:0 6px 20px rgba(60,50,120,.07)}
+.namebox label{font-weight:800;font-size:16px;display:block;margin-bottom:8px}
+.namebox input{width:100%;min-height:50px;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
+.namebox input:focus{outline:none;border-color:var(--green)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.modecard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 8px 24px rgba(60,50,120,.08);display:flex;flex-direction:column;gap:8px}
+.modecard .ic{font-size:44px}
+.modecard h2{margin:0;font-size:24px}
+.modecard .units{color:var(--muted);line-height:1.6;font-size:15.5px;flex:1}
+.modecard .prog{font-size:14.5px;font-weight:700;color:var(--green-d);background:var(--soft);border-radius:10px;padding:8px 12px}
+.bigbtn{min-height:54px;border:none;border-radius:14px;background:var(--green);color:#fff;font-size:19px;font-weight:800;padding:12px 18px}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.alt{background:var(--teal)}
+.ghostbtn{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-weight:700;font-size:15px;padding:10px 16px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px;line-height:1.7}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+.status .where{color:var(--green-d)}
+.status .sp{flex:1}
+.hearts{letter-spacing:1px;font-size:15px}
+.cracks{color:var(--bad)}
+.toolbox{font-size:19px;letter-spacing:2px}
+.progressbar{height:10px;background:#e6e1f2;border-radius:99px;margin:10px 0;overflow:hidden}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .4s}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:190px;display:flex;align-items:flex-end;gap:6px;padding:16px;background:linear-gradient(180deg,#d9d4f5,#f3eefc 60%,#fbe9e4)}
+.stage.final{background:linear-gradient(180deg,#f6ddda,#fdf0ec 60%,#e6e2f8)}
+.stage .scene{flex:1;text-align:center;font-size:clamp(56px,12vw,92px);line-height:1.15;filter:grayscale(.55) brightness(.92);transition:filter .5s,transform .5s}
+.stage.glow .scene{filter:none;transform:scale(1.06);text-shadow:0 0 34px rgba(245,158,11,.85)}
+.stage .npc{text-align:center;width:118px;flex:none}
+.stage .npc .face{font-size:64px;line-height:1.1}
+.stage .npc .nm{font-weight:800;background:rgba(255,255,255,.88);border-radius:99px;padding:3px 10px;font-size:14px;display:inline-block}
+.dialog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:12px;box-shadow:0 6px 20px rgba(60,50,120,.07)}
+.dialog .who{font-weight:800;color:var(--green-d);margin-bottom:4px}
+.dialog .say{font-size:17.5px;line-height:1.7}
+.qtype{display:inline-block;background:#fff3d6;color:#8a6100;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 12px;margin:12px 0 2px}
+.qtext{font-size:19px;font-weight:800;line-height:1.65;margin:6px 0 12px}
+.visual{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;overflow-x:auto}
+.passage{font-size:18px;line-height:1.9;background:#fff;border:1.5px solid #ddd6f0;border-radius:12px;padding:14px 16px;text-align:left}
+.visual table{border-collapse:collapse;margin:0 auto;font-size:16px}
+.visual th,.visual td{border:1.5px solid #c9c2e4;padding:8px 14px;text-align:center;background:#fff;white-space:nowrap}
+.visual th{background:#e6e1f6}
+.bars{display:flex;align-items:flex-end;gap:26px;justify-content:center;height:150px;padding-top:8px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14.5px}
+.bar i{display:block;width:52px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#fbbf24,#f59e0b)}
+.opts{display:grid;gap:10px}
+.opt{min-height:54px;text-align:left;font-size:17px;font-weight:700;line-height:1.5;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink)}
+.opt:hover{border-color:var(--green)}
+.opt.wrong{border-color:var(--bad);background:#fdf0f0;color:#9b3a3a;opacity:.75}
+.opt.right{border-color:var(--green);background:#fbeae7}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chip{min-height:50px;font-size:16.5px;font-weight:700;background:#fff;border:2px solid #c9c2e4;border-radius:99px;padding:10px 18px;color:var(--ink)}
+.chip.sel{border-color:var(--sun);background:#fff7e0;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.chip.done{opacity:.45}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bin{min-height:96px;border:2.5px dashed #a99fd0;border-radius:16px;background:#fbfefc;padding:12px;text-align:left;width:100%}
+.bin h4{margin:0 0 8px;font-size:17px;color:var(--green-d)}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#fbeae7;border:1.5px solid #e0a49c;border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.matchcol{display:grid;gap:10px;align-content:start}
+.mitem{min-height:54px;font-size:16.5px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-align:left;line-height:1.45}
+.mitem.sel{border-color:var(--sun);background:#fff7e0}
+.mitem.paired{border-color:var(--teal);background:#e8eaf8}
+.pairno{display:inline-block;background:var(--teal);color:#fff;border-radius:99px;min-width:24px;text-align:center;padding:1px 6px;margin-right:7px;font-size:14px}
+.orderlist{display:grid;gap:10px}
+.oitem{min-height:54px;font-size:17px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;color:var(--ink);line-height:1.5}
+.oitem.picked{border-color:var(--green);background:#fbeae7}
+.oitem .num{display:inline-block;background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;margin-right:9px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.actions .bigbtn{flex:1}
+.hint{display:none;background:#fff7e6;border:1.5px solid #f2c94c;border-radius:14px;padding:13px 16px;margin-top:14px;font-size:16.5px;line-height:1.65}
+.hint.show{display:block}
+.explain{display:none;background:#fbeae7;border:1.5px solid #e0a49c;border-radius:14px;padding:15px 17px;margin-top:14px;font-size:16.5px;line-height:1.7}
+.explain.show{display:block}
+.explain b{color:var(--green-d)}
+.badgeget{font-size:19px;font-weight:800;color:#8a6100;margin-top:8px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.overlay{position:fixed;inset:0;background:rgba(35,30,70,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.overlay.show{display:flex}
+.sheet{background:#fff;border-radius:22px;padding:28px 24px;max-width:480px;width:100%;text-align:center}
+.sheet .ic{font-size:56px}
+.sheet h2{margin:8px 0}
+.sheet p{color:var(--muted);line-height:1.7;font-size:16px}
+.cert{background:linear-gradient(180deg,#fffdf4,#fff8e1);border:3px solid #f2c94c;border-radius:22px;padding:28px 22px;text-align:center;margin-top:14px}
+.cert .ic{font-size:64px}
+.cert h2{margin:6px 0;font-size:28px}
+.cert .grade{font-size:52px;font-weight:900;color:var(--sun);line-height:1.1}
+.cert p{line-height:1.75;font-size:16.5px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
+.review h3{margin:4px 0 10px;color:var(--green-d)}
+.review li{line-height:1.75;font-size:16px;margin-bottom:6px}
+.hidden{display:none!important}
+@media(max-width:640px){
+ .modes{grid-template-columns:1fr}
+ .subjects .label{display:none}
+ .subj{font-size:15.5px}
+ .stage .npc{width:92px}.stage .npc .face{font-size:50px}
+ .bins{grid-template-columns:1fr}
+ .matchgrid{gap:8px 10px}
+ .qtext{font-size:18px}
+ .bars{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="subjects" aria-label="科目切換">
+    <span class="label">科目</span>
+    <a class="subj play" href="../">英文<small>點我去玩 →</small></a>
+    <a class="subj play" href="../math/">數學<small>點我去玩 →</small></a>
+    <a class="subj play" href="../science/">自然<small>點我去玩 →</small></a>
+    <a class="subj play" href="../social/">社會<small>點我去玩 →</small></a>
+    <span class="subj current" aria-current="page">國語<small>目前科目</small></span>
+  </nav>
+  <div class="toast" id="toast"></div>
+
+  <main id="home">
+    <div class="hero">
+      <div class="lab">📚</div>
+      <h1>小小文學家書房</h1>
+      <p>南一版國小國語五年級上學期複習特訓！跟著書房的夥伴練字詞、辨修辭、讀故事，收集語文徽章，領取小小文學家證書。</p>
+    </div>
+    <div class="namebox">
+      <label for="nameInput">✍️ 小小文學家的名字</label>
+      <input id="nameInput" type="text" maxlength="12" placeholder="輸入你的名字，例如：小明" autocomplete="off">
+    </div>
+    <div class="modes">
+      <section class="modecard">
+        <div class="ic">📓🦀</div>
+        <h2>期中考複習</h2>
+        <div class="units">第壹單元「品格小學堂」第1–3課<br>第貳單元「自然筆記」第4–6課<br>共 16 題・8 顆愛心・4 枚語文徽章</div>
+        <div class="prog" id="progMid">尚未開始</div>
+        <button class="bigbtn" id="startMid">開始期中考特訓</button>
+        <button class="ghostbtn hidden" id="resetMid">重新開始期中考模式</button>
+      </section>
+      <section class="modecard">
+        <div class="ic">🏰🌙</div>
+        <h2>期末考複習</h2>
+        <div class="units">第參單元「用心看世界」第7–9課<br>第肆單元「作家風華」第10–12課<br>共 16 題・8 顆愛心・4 枚語文徽章</div>
+        <div class="prog" id="progFin">尚未開始</div>
+        <button class="bigbtn alt" id="startFin">開始期末考特訓</button>
+        <button class="ghostbtn hidden" id="resetFin">重新開始期末考模式</button>
+      </section>
+    </div>
+    <p class="note">答錯會扣 1 顆愛心，但夥伴會給你線索，不會直接公布答案。<br>答錯過的題目最後要進「語文錯題修復室」重新答對，才能領證書喔！</p>
+  </main>
+
+  <main id="game" class="hidden">
+    <div class="status">
+      <span class="where" id="stWhere"></span>
+      <span class="sp"></span>
+      <span class="hearts" id="stHearts" aria-label="愛心"></span>
+      <span class="cracks" id="stCracks"></span>
+      <span class="toolbox" id="stTools" aria-label="語文徽章"></span>
+    </div>
+    <div class="progressbar"><i id="progBar" style="width:0%"></i></div>
+    <div class="stage" id="stage">
+      <div class="npc"><div class="face" id="npcFace">🧑‍🔬</div><span class="nm" id="npcName"></span></div>
+      <div class="scene" id="scene">🔬</div>
+    </div>
+    <div class="dialog" id="dialog">
+      <div class="who" id="who"></div>
+      <div class="say" id="say"></div>
+      <span class="qtype" id="qtype"></span>
+      <div class="qtext" id="qtext"></div>
+      <div id="visual"></div>
+      <div id="interact"></div>
+      <div class="hint" id="hint"></div>
+      <div class="explain" id="explain"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+    <div class="actions"><button class="ghostbtn" id="backHome" style="flex:1">🏠 回首頁（進度會保存）</button></div>
+  </main>
+
+  <main id="result" class="hidden"></main>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="ic">💔</div>
+    <h2>愛心用完了，閱讀先暫停</h2>
+    <p>沒關係，文學家讀書本來就會遇到難題！補充愛心後，重新挑戰這一章，慢慢想、看清楚線索再作答。</p>
+    <button class="bigbtn" id="refillBtn" style="width:100%">❤️ 補充愛心，重新挑戰本章</button>
+  </div>
+</div>
+<script>
+"use strict";
+var CHAPTERS={
+midterm:[
+ {title:"第一章・幸福筆記本的祕密",unit:"第壹單元 品格小學堂（第1–2課）",npc:"筆記本精靈小幸",face:"📓",scene:"✏️📓🌸",badge:"🌸",badgeName:"感恩品格徽章"},
+ {title:"第二章・孔雀的反省大會",unit:"第壹單元 品格小學堂（第3課・語文天地一）",npc:"貓頭鷹老師",face:"🦉",scene:"🦚🌳🪶",badge:"🦚",badgeName:"寓言智慧徽章"},
+ {title:"第三章・海與花東的旅行",unit:"第貳單元 自然筆記（第4–5課）",npc:"海鷗郵差阿浪",face:"🕊️",scene:"🌊🏖️🌾",badge:"🌊",badgeName:"自然觀察徽章"},
+ {title:"第四章・護送螃蟹回家",unit:"第貳單元 自然筆記（第6課・語文天地二）",npc:"螃蟹護衛隊長阿螯",face:"🦀",scene:"🦀🌙🏝️",badge:"🦀",badgeName:"生態守護徽章"}],
+final:[
+ {title:"第一章・魔法建築與家鄉味",unit:"第參單元 用心看世界（第7–8課）",npc:"建築師小高",face:"👷",scene:"🏰🍜🌍",badge:"🏰",badgeName:"世界探索徽章"},
+ {title:"第二章・小小力量大集合",unit:"第參單元 用心看世界（第9課・語文天地三）",npc:"點燈人阿亮",face:"🕯️",scene:"💡🤝🌟",badge:"💡",badgeName:"助人力量徽章"},
+ {title:"第三章・作家風華故事屋",unit:"第肆單元 作家風華（第10–11課）",npc:"說書人阿文",face:"📚",scene:"🎁🎄📖",badge:"🎁",badgeName:"故事閱讀徽章"},
+ {title:"第四章・漫遊詩情練功房",unit:"第肆單元 作家風華（第12課・讀寫練功房）",npc:"詩人小月",face:"🌙",scene:"🌙✨🖋️",badge:"🌙",badgeName:"詩情寫作徽章"}]};
+
+var QUESTIONS={
+midterm:[
+{id:"m1",ch:0,type:"choice",typeName:"字音字形",
+ say:"第一課的生字裡有「渲」這個字，夕陽把天空染成橘紅色，就像渲染開來一樣。它的注音是哪一個呢？",
+ q:"「渲」染的「渲」，正確注音是？",
+ opts:["ㄒㄩㄢˋ","ㄒㄩㄢˊ","ㄑㄩㄢˋ","ㄒㄩㄢ"],ans:0,
+ hint:"想一想「渲染」唸起來的聲調，是往下沉的第四聲喔。",
+ exp:"「渲」讀作ㄒㄩㄢˋ，渲染是指顏色逐漸散開、瀰漫開來。寫字時注意右邊是「宣」，不要寫成「喧」或「瑄」。"},
+{id:"m2",ch:0,type:"choice",typeName:"課文主旨",
+ say:"《幸福筆記本》裡，主角每天記錄值得感謝的小事。讀完這一課，你覺得作者最想告訴我們什麼？",
+ q:"《幸福筆記本》的主旨最接近下列哪一項？",
+ opts:["只要買一本漂亮的筆記本就會幸福","記錄並感謝生活中的小事，能體會幸福、保持正向態度","幸福只來自得到昂貴的禮物","把不開心的事全部忘掉就好"],ans:1,
+ hint:"關鍵在「記錄感恩」這個行動帶來的改變。",
+ exp:"這一課的主旨是：透過每天記錄感恩事件、反思生活，我們能發現身邊的幸福，培養正向積極的態度。主旨就是作者最想傳達的中心思想。"},
+{id:"m3",ch:0,type:"match",typeName:"成語配對",
+ say:"第二課《做人做事做長久》提醒我們做事要認真踏實。把這些成語和它們的意思配成一對吧！",
+ q:"先點左邊的成語，再點右邊正確的意思：",
+ pairs:[["持之以恆","有恆心，長時間堅持不放棄"],["精益求精","已經很好，還追求更好"],["見賢思齊","看到優秀的人，就想向他學習"]],
+ rightOrder:[1,2,0],
+ hint:"「恆」是長久不變；「賢」是有才能、有品德的人。",
+ exp:"持之以恆＝堅持到底不放棄；精益求精＝好還要更好；見賢思齊＝向優秀的人看齊學習。這三個成語都和認真做事、自我成長有關。"},
+{id:"m4",ch:0,type:"classify",typeName:"修辭辨識・分類",
+ say:"修辭是文字的魔法！「譬喻」把甲事物比作乙事物；「擬人」把事物當成人來寫。幫我分分類！",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["譬喻","擬人"],
+ items:[{t:"月亮像一艘小船",b:0},{t:"小草探出頭來打招呼",b:1},{t:"她的笑容像陽光一樣溫暖",b:0},{t:"風兒輕輕唱著歌",b:1}],
+ hint:"看到「像……一樣」通常是譬喻；事物做出人的動作，是擬人。",
+ exp:"「像小船」「像陽光」是把月亮、笑容比作別的事物，屬於譬喻；小草打招呼、風兒唱歌是把事物當成人，屬於擬人。"},
+{id:"m5",ch:1,type:"choice",typeName:"課文主旨・寓言寓意",
+ say:"《孔雀錯了》是一則寓言故事，孔雀總愛和別人比較、炫耀自己。這個故事想提醒我們什麼呢？",
+ q:"《孔雀錯了》的寓意最接近下列哪一項？",
+ opts:["孔雀的羽毛最漂亮，所以應該驕傲","要學會欣賞別人的優點、反省自己，不要驕傲自大","只要會炫耀，就能交到好朋友","和別人比較才能進步"],ans:1,
+ hint:"寓言常常用動物的行為，來提醒人們做人處事的道理。",
+ exp:"這則寓言提醒我們：不要驕傲自大、只顧比較，要能欣賞別人的優點並反省自己，才能和同學好好相處、一起進步。"},
+{id:"m6",ch:1,type:"choice",typeName:"句型判讀",
+ say:"語文天地學過各種複句。先提出一個假設的情況，再說出結果，這是什麼句型呢？",
+ q:"「如果每天練習朗讀，口語表達就會越來越流利。」這是什麼句型？",
+ opts:["轉折句","假設句","選擇句","因果句"],ans:1,
+ hint:"「如果……就……」是典型的假設關係連詞。",
+ exp:"「如果……就……」先假設一個情況，再推想結果，屬於假設句。轉折句常用「雖然……但是……」，選擇句常用「不是……就是……」。"},
+{id:"m7",ch:1,type:"choice",typeName:"易混淆字詞比較",
+ say:"「再」和「在」讀音相同，意思卻不一樣，是段考最愛考的陷阱字！哪一句用得正確？",
+ q:"下列哪一句的用字完全正確？",
+ opts:["我明天在去圖書館看書。","他站在操場上等我。","請你在說一次，我沒聽清楚。","我們在見面時，要互相打招呼。"],ans:1,
+ hint:"「再」表示又一次、然後；「在」表示位置或正在進行。",
+ exp:"「站在操場上」的「在」表示位置，正確。其他句子都應該用「再」：明天再去、再說一次、再見面。「再」和「在」要依意思分辨。"},
+{id:"m8",ch:1,type:"order",typeName:"寫作技巧・段落排序",
+ say:"寫一篇文章就像蓋房子，要有順序。把寫作的段落安排排好順序吧！",
+ q:"請依一般記敘文的寫作順序，依序點選：",
+ items:["結尾：寫出感受或收穫","經過：詳細描寫事件的發展","開頭：點出主題，引起興趣","結果：交代事件的結局"],order:[2,1,3,0],
+ hint:"先開頭介紹，再寫經過和結果，最後抒發感受。",
+ exp:"記敘文常見結構是「開頭點題→經過描寫→結果交代→結尾抒感」。段落分明、順序清楚，讀者才容易理解。"},
+{id:"m9",ch:2,type:"choice",typeName:"文體判讀",
+ say:"《特別的海》用科學知識解釋海水顏色特別的原因。這種文章和故事不一樣喔！",
+ q:"像《特別的海》這樣，用事實和知識解釋現象成因的文章，屬於哪一種文體？",
+ opts:["說明文","寓言故事","詩歌","劇本"],ans:0,
+ hint:"說明文的目的是「讓讀者了解知識」，常用客觀的語氣。",
+ exp:"說明文以介紹知識、解釋現象為目的，語氣客觀有條理。寓言是藉故事說道理，詩歌重視節奏與意象，劇本則以對話和舞台指示呈現。"},
+{id:"m10",ch:2,type:"choice",typeName:"詞語運用",
+ say:"《漫遊花東》描寫花東的山海風景。選一個最適合的詞語填進句子裡吧！",
+ q:"「老鷹展開翅膀，在藍天中自由地＿＿。」空格中應填入哪個詞語？",
+ opts:["漫遊","翱翔","徘徊","奔馳"],ans:1,
+ hint:"鳥在空中飛翔，用哪個詞最生動？「奔馳」是形容在陸地上快跑。",
+ exp:"「翱翔」形容鳥在空中盤旋飛翔，最適合老鷹。「漫遊」是悠閒地遊覽，「徘徊」是來回走動、猶豫不前，「奔馳」多用於車馬在陸地上快跑。"},
+{id:"m11",ch:2,type:"match",typeName:"課名與主題配對",
+ say:"自然筆記單元的三課各有主題，你還記得嗎？把課名和主題配成一對！",
+ q:"先點左邊的課名，再點右邊正確的主題：",
+ pairs:[["特別的海","認識海洋環境的獨特與珍貴"],["漫遊花東","欣賞花東山海風景之美"],["護送螃蟹過馬路","保護生態、尊重生命"]],
+ rightOrder:[2,0,1],
+ hint:"從課名就能猜主題：海、花東、螃蟹，各和什麼有關？",
+ exp:"《特別的海》談海洋環境，《漫遊花東》寫花東風景，《護送螃蟹過馬路》談生態保育。先看課名預測主題，是很好的閱讀策略。"},
+{id:"m12",ch:2,type:"classify",typeName:"句型與標點・分類",
+ say:"問號和驚嘆號長得不一樣，用途也不同。把這些句子分到正確的箱子裡！",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["疑問句（？）","感嘆句（！）"],
+ items:[{t:"你去過花東旅行嗎",b:0},{t:"哇，海邊的夕陽好美啊",b:1},{t:"螃蟹為什麼要過馬路呢",b:0},{t:"大家一起護送螃蟹，太棒了",b:1}],
+ hint:"提出問題、需要回答的是疑問句；表達強烈感情的是感嘆句。",
+ exp:"「嗎」「呢」結尾、提出問題的是疑問句，用問號；表達讚嘆、驚喜等強烈感情的是感嘆句，用驚嘆號。標點符號能幫助讀者讀出語氣。"},
+{id:"m13",ch:3,type:"choice",typeName:"課文主旨",
+ say:"到了繁殖季，螃蟹要橫越馬路到海邊產卵，志工們守在路邊護送牠們。這一課最想傳達什麼？",
+ q:"《護送螃蟹過馬路》的主旨最接近下列哪一項？",
+ opts:["螃蟹過馬路很好玩，應該多去看熱鬧","人類應尊重生命、保護生態，讓動物安全繁衍","馬路應該全部封閉，不讓車子通行","只要有志工，環境問題就全部解決了"],ans:1,
+ hint:"想一想人們為什麼要花時間守護小小的螃蟹。",
+ exp:"這一課的主旨是尊重生命與生態保育：人類的道路切斷了螃蟹的繁殖路線，我們應該用行動保護牠們，與自然和諧共存。"},
+{id:"m14",ch:3,type:"choice",typeName:"閱讀理解・原創短文",
+ say:"讀一讀這篇小短文，再回答問題。閱讀時先抓關鍵字句喔！",
+ q:"根據短文，阿哲最後明白了什麼道理？",
+ visual:'<div class="passage">阿哲在海邊撿到一個漂亮的貝殼，正想帶回家，旁邊的志工姐姐說：「貝殼是寄居蟹的家，拿走它，寄居蟹就沒地方住了。」阿哲想了想，把貝殼放回沙灘上。他發現，看著寄居蟹鑽進貝殼裡，比把貝殼帶回家更快樂。</div>',
+ opts:["貝殼越漂亮越值得收藏","不拿走屬於自然的東西，才能保護生物的家","海邊的東西都可以隨便撿","志工姐姐的話不用聽"],ans:1,
+ hint:"注意志工姐姐說的話，以及阿哲最後的感受。",
+ exp:"短文的重點是：貝殼是寄居蟹的家，不任意拿走自然的東西，就是保護生態。阿哲把貝殼放回去，體會到守護生命的快樂。"},
+{id:"m15",ch:3,type:"choice",typeName:"成語運用",
+ say:"護蟹志工們風雨無阻地守在路邊。哪個成語最適合形容他們？",
+ q:"「志工們＿＿，每個夜晚都守在馬路旁護送螃蟹。」空格應填入哪個成語？",
+ opts:["不辭辛勞","半途而廢","袖手旁觀","漠不關心"],ans:0,
+ hint:"想一想：志工是積極付出，還是站在旁邊看？",
+ exp:"「不辭辛勞」指不怕辛苦、努力付出，最適合形容志工。半途而廢是做到一半放棄，袖手旁觀和漠不關心則是完全不幫忙，意思正好相反。"},
+{id:"m16",ch:3,type:"order",typeName:"閱讀理解・事件排序",
+ say:"把這個護蟹小故事的事件，依照發生順序排好吧！",
+ q:"請依事件發生的先後，依序點選：",
+ items:["螃蟹安全抵達海邊產卵","夜幕低垂，螃蟹開始過馬路","志工舉起紅燈，請車輛暫停","小螃蟹孵化後爬向大海"],order:[1,2,0,3],
+ hint:"先有螃蟹出發，才有志工護送，最後小螃蟹出生。",
+ exp:"事件順序是：螃蟹夜間出發→志工攔車護送→母蟹到海邊產卵→小螃蟹孵化回大海。閱讀時抓住時間先後，就能理清故事脈絡。"}
+],
+final:[
+{id:"f1",ch:0,type:"choice",typeName:"課文主題判讀",
+ say:"《高第的魔法建築》介紹西班牙建築師高第，他把建築做得像大自然一樣彎曲多彩。這一課的重點是什麼？",
+ q:"《高第的魔法建築》主要想讓我們認識什麼？",
+ opts:["建築只要蓋得高就好","發揮想像力、向大自然學習，能創造獨特的建築藝術","西班牙的房子都很便宜","建築師不需要學習美術"],ans:1,
+ hint:"想一想高第的建築為什麼被稱為「魔法」建築。",
+ exp:"高第從大自然的曲線與色彩得到靈感，創造出獨一無二的建築。這一課讓我們認識藝術創意與用心觀察世界的重要。"},
+{id:"f2",ch:0,type:"choice",typeName:"字音字形",
+ say:"第九課的生字有「藉」這個字，「藉由大家的幫忙」就是靠著大家的意思。它的注音是？",
+ q:"「藉」由的「藉」，正確注音是？",
+ opts:["ㄐㄧˊ","ㄐㄧㄝˋ","ㄒㄧˊ","ㄐㄧㄝ"],ans:1,
+ hint:"「藉口」「憑藉」都讀同一個音，是第四聲喔。",
+ exp:"「藉」讀作ㄐㄧㄝˋ，如藉由、憑藉、藉口。注意不要和「籍」（ㄐㄧˊ，如書籍、戶籍）混淆，兩個字部首不同、讀音也不同。"},
+{id:"f3",ch:0,type:"match",typeName:"課名與主題配對",
+ say:"用心看世界單元帶我們看建築、嚐美食、做好事。把課名和主題配成一對！",
+ q:"先點左邊的課名，再點右邊正確的主題：",
+ pairs:[["高第的魔法建築","欣賞建築藝術與創意"],["嘗嘗我的家鄉味","認識多元文化與飲食"],["小小力量將世界照亮","微小善行匯聚成大力量"]],
+ rightOrder:[1,2,0],
+ hint:"從課名猜主題：建築、家鄉味、小小力量。",
+ exp:"《高第的魔法建築》談藝術創意，《嘗嘗我的家鄉味》談多元文化飲食，《小小力量將世界照亮》談善行助人。"},
+{id:"f4",ch:0,type:"choice",typeName:"修辭辨識",
+ say:"修辭魔法再來一招！三個以上結構相似的句子排在一起，會形成強烈的節奏感。",
+ q:"「他喜歡閱讀，他喜歡寫作，他喜歡分享故事。」這句話使用了哪種修辭？",
+ opts:["譬喻","擬人","排比","誇飾"],ans:2,
+ hint:"三個句子開頭都是「他喜歡」，結構整齊地排列。",
+ exp:"排比是把結構相似、語氣一致的詞句並列排列，能加強語勢和節奏感。譬喻是打比方，擬人是把事物當成人，誇飾是故意誇大。"},
+{id:"f5",ch:1,type:"choice",typeName:"課文主旨",
+ say:"《小小力量將世界照亮》說的是許多人各出一點力，幫助需要的人。這一課的主旨是什麼？",
+ q:"《小小力量將世界照亮》的主旨最接近下列哪一項？",
+ opts:["只有有錢人才能幫助別人","每個人微小的善行匯聚起來，能讓世界更美好","幫助別人一定要上新聞","力量小的人什麼都做不了"],ans:1,
+ hint:"課名裡的「小小力量」和「照亮世界」就是線索。",
+ exp:"這一課的主旨是：不要小看自己微小的力量，眾人的善行匯聚起來，就能照亮世界、幫助許多人。"},
+{id:"f6",ch:1,type:"choice",typeName:"句型判讀",
+ say:"語文天地學過複句。前後意思相反、語氣一轉，這是什麼句型呢？",
+ q:"「雖然練習寫作很辛苦，但是看到自己的進步就很開心。」這是什麼句型？",
+ opts:["假設句","選擇句","轉折句","並列句"],ans:2,
+ hint:"「雖然……但是……」是典型的轉折關係連詞。",
+ exp:"「雖然……但是……」前後意思形成轉折，屬於轉折句。假設句用「如果……就……」，選擇句用「不是……就是……」。"},
+{id:"f7",ch:1,type:"choice",typeName:"成語運用",
+ say:"大家一起出力完成一件大事，有一個成語正好形容這種團結的力量！",
+ q:"「全班＿＿，一起完成了畢業壁畫。」空格應填入哪個成語？",
+ opts:["眾志成城","孤掌難鳴","各行其是","事不關己"],ans:0,
+ hint:"想一想：是大家團結合作，還是各做各的？",
+ exp:"「眾志成城」指眾人團結一致，力量就像城牆一樣堅固，最適合形容全班合作。孤掌難鳴是獨自一人難以成事，各行其是是各做各的。"},
+{id:"f8",ch:1,type:"classify",typeName:"文體判讀・分類",
+ say:"詩歌和說明文的寫法很不一樣。把這些特徵分到正確的文體箱子裡！",
+ q:"先點一張卡片，再點它屬於的箱子：",
+ bins:["詩歌的特徵","說明文的特徵"],
+ items:[{t:"句子分行排列，有節奏感",b:0},{t:"用客觀事實解釋知識",b:1},{t:"充滿想像和意象",b:0},{t:"條理分明地介紹事物",b:1}],
+ hint:"詩歌重感受與想像；說明文重知識與條理。",
+ exp:"詩歌分行、有節奏、充滿意象；說明文用客觀事實、條理分明地介紹知識。分辨文體，能幫助我們用對的方法閱讀。"},
+{id:"f9",ch:2,type:"choice",typeName:"課文主旨",
+ say:"《男生說，女生說》討論男生女生的想法和喜好。這一課最想提醒我們什麼？",
+ q:"《男生說，女生說》的主旨最接近下列哪一項？",
+ opts:["男生和女生天生就不能做朋友","尊重彼此的差異，不要用刻板印象限制別人","女生只能玩娃娃，男生只能玩車子","吵架時大聲的一方就贏了"],ans:1,
+ hint:"想一想：喜好和能力，是由性別決定的嗎？",
+ exp:"這一課提醒我們尊重性別差異、破除刻板印象：每個人的喜好和能力都不該被性別限制，要互相理解與尊重。"},
+{id:"f10",ch:2,type:"choice",typeName:"課文主旨・故事寓意",
+ say:"《耶誕禮物》裡的主角為了送對方禮物，悄悄犧牲了自己珍貴的東西。這個故事感動人的地方在哪裡？",
+ q:"《耶誕禮物》最想傳達的情感是什麼？",
+ opts:["禮物越貴越能表達心意","為心愛的人著想、無私付出的愛最珍貴","耶誕節一定要交換禮物","把東西賣掉換錢最聰明"],ans:1,
+ hint:"重點不在禮物的價格，而在送禮者的心意。",
+ exp:"故事的主旨是無私的愛：為了對方著想而付出，即使禮物用不上，心意依然最珍貴。閱讀故事時，要體會人物行為背後的情感。"},
+{id:"f11",ch:2,type:"choice",typeName:"易混淆字詞比較",
+ say:"「戴」和「帶」讀音相同，用法不同，是段考常客！哪一句用得正確？",
+ q:"下列哪一句的用字完全正確？",
+ opts:["出門前記得帶上帽子。","他帶著眼鏡看書。","媽媽戴我去學校。","天冷了，要戴上圍巾。"],ans:3,
+ hint:"把東西穿在身上用「戴」；攜帶、帶領用「帶」。",
+ exp:"帽子、眼鏡、圍巾是穿戴在身上的，用「戴」；攜帶物品、帶領別人用「帶」。所以「戴上圍巾」正確，「帶上帽子」「帶著眼鏡」「戴我去學校」都用錯了。"},
+{id:"f12",ch:2,type:"choice",typeName:"標點符號運用",
+ say:"寫對話時要用引號把說的話框起來。哪一句的標點用得正確？",
+ q:"下列哪一句的標點符號使用正確？",
+ opts:["老師說：「明天要帶彩色筆。」","老師說「：明天要帶彩色筆」。","老師說：明天要帶彩色筆。","「老師說：明天要帶彩色筆。」"],ans:0,
+ hint:"說話的人和「說」在引號外面，說的話在引號裡面。",
+ exp:"正確寫法是：老師說：「明天要帶彩色筆。」冒號在引號前，說話內容放在引號內，句號放在引號裡面。"},
+{id:"f13",ch:3,type:"choice",typeName:"修辭與詩歌欣賞",
+ say:"《漫遊詩情》帶我們讀詩。詩人把月亮寫成小船，讓畫面活了起來！",
+ q:"「月亮像一艘小船，航行在星星的海洋裡。」這句詩主要使用了哪種修辭？",
+ opts:["排比","譬喻","轉折","設問"],ans:1,
+ hint:"把月亮比作小船、天空比作海洋，這是打比方。",
+ exp:"把月亮比作小船、夜空比作海洋，是譬喻修辭，讓抽象的景象變得具體生動。讀詩時找出譬喻，就能想像詩人描繪的畫面。"},
+{id:"f14",ch:3,type:"choice",typeName:"閱讀理解・原創短文",
+ say:"讀一讀這首小詩，體會詩人的心情，再回答問題。",
+ q:"這首詩主要表達了什麼情感？",
+ visual:'<div class="passage">風把雲朵推向遠方，<br>我把心願寫在紙飛機上。<br>飛吧，飛過屋頂和山崗，<br>把夢想帶到明亮的地方。</div>',
+ opts:["害怕出門的恐懼","對夢想的期待與勇敢追尋","討厭刮風的心情","想念紙飛機的悲傷"],ans:1,
+ hint:"注意「心願」「夢想」「明亮的地方」這些關鍵詞。",
+ exp:"詩人把心願寫在紙飛機上，希望它飛向明亮的地方，表達對夢想的期待與勇敢追尋。抓關鍵詞，能幫助我們體會詩歌的情感。"},
+{id:"f15",ch:3,type:"choice",typeName:"寫作技巧",
+ say:"讀寫練功房教我們描寫景物。想讓讀者彷彿親眼看見，應該怎麼做？",
+ q:"描寫景物時，下列哪一種方法最能讓文章生動？",
+ opts:["只寫「很漂亮」三個字","運用視覺、聽覺、嗅覺等感官細節描寫","把句子寫得越長越好","抄下字典裡的解釋"],ans:1,
+ hint:"想一想：你看見什麼顏色？聽見什麼聲音？聞到什麼味道？",
+ exp:"運用五感（視覺、聽覺、嗅覺、味覺、觸覺）描寫細節，能讓讀者身歷其境，文章自然生動。只寫「很漂亮」太籠統，讀者無法想像畫面。"},
+{id:"f16",ch:3,type:"order",typeName:"寫作步驟排序",
+ say:"寫作文有步驟，照著做就不怕沒靈感。把寫作步驟排好順序吧！",
+ q:"請依寫作的先後步驟，依序點選：",
+ items:["修改：檢查錯字和句子通順","審題：看清題目要求","寫作：依大綱寫成文章","選材組織：挑選材料、安排段落大綱"],order:[1,3,2,0],
+ hint:"先弄懂題目，再想材料和大綱，然後動筆，最後修改。",
+ exp:"寫作步驟是：審題→選材組織（擬大綱）→寫作→修改。先想清楚再動筆，文章才會主題明確、段落分明。"}
+]};
+
+var REVIEWS={
+midterm:["第壹單元 品格小學堂：第1課《幸福筆記本》記錄感恩、保持正向；第2課《做人做事做長久》認真踏實、持之以恆；第3課《孔雀錯了》欣賞別人優點、反省自己，不驕傲自大。","修辭：譬喻是打比方（像……一樣），擬人是把事物當成人寫（小草打招呼）。","句型：假設句用「如果……就……」；易混淆字「再」表示又一次，「在」表示位置或正在。","第貳單元 自然筆記：第4課《特別的海》是說明文，客觀解釋海洋現象；第5課《漫遊花東》描寫花東山海之美；第6課《護送螃蟹過馬路》談尊重生命、生態保育。","詞語與成語：翱翔形容鳥飛翔；不辭辛勞形容不怕辛苦付出。疑問句用問號，感嘆句用驚嘆號。","寫作結構：開頭點題→經過描寫→結果交代→結尾抒感；閱讀先看課名預測主題，抓關鍵字句理清事件順序。"],
+final:["第參單元 用心看世界：第7課《高第的魔法建築》向大自然學習的建築創意；第8課《嘗嘗我的家鄉味》認識多元文化飲食；第9課《小小力量將世界照亮》微小善行匯聚成大力量。","字音字形：「藉」讀ㄐㄧㄝˋ（藉由、憑藉），不要和「籍」ㄐㄧˊ（書籍）混淆；穿戴用「戴」，攜帶帶領用「帶」。","修辭：排比是結構相似的句子並列（他喜歡……他喜歡……）；譬喻是打比方（月亮像小船）。","句型與標點：轉折句用「雖然……但是……」；對話寫法——老師說：「……。」","第肆單元 作家風華：第10課《男生說，女生說》尊重性別差異、破除刻板印象；第11課《耶誕禮物》無私付出的愛最珍貴；第12課《漫遊詩情》欣賞詩歌意象與情感。","文體與寫作：詩歌分行有節奏、充滿意象，說明文客觀有條理；描寫景物用五感細節；寫作步驟是審題→選材組織→寫作→修改。"]};
+
+var KEY="chinese5-nanyi-v1";
+function freshState(){return{idx:0,hearts:8,wrong:[],badges:[],phase:"quiz",reviewQueue:[],reviewIdx:0,done:false,started:false};}
+var store={name:"",midterm:freshState(),final:freshState()};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.midterm&&p.final)store=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+var mode=null,cur=null,answered=false,sel={};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+$("nameInput").value=store.name||"";
+$("nameInput").addEventListener("input",function(){store.name=this.value.trim();save();});
+function progText(m){var s=store[m];
+ if(s.done)return "🏆 已完成！證書已領取，可再次挑戰";
+ if(!s.started)return "尚未開始";
+ if(s.phase==="review")return "📖 語文錯題修復室進行中（"+(s.reviewIdx+1)+" / "+s.reviewQueue.length+"）";
+ return "▶ 進行中：第 "+(s.idx+1)+" / 16 題・❤️ "+s.hearts+"・徽章 "+s.badges.length+" / 4";}
+function refreshHome(){
+ $("progMid").textContent=progText("midterm");
+ $("progFin").textContent=progText("final");
+ $("startMid").textContent=store.midterm.started&&!store.midterm.done?"繼續期中考特訓":"開始期中考特訓";
+ $("startFin").textContent=store.final.started&&!store.final.done?"繼續期末考特訓":"開始期末考特訓";
+ $("resetMid").classList.toggle("hidden",!store.midterm.started);
+ $("resetFin").classList.toggle("hidden",!store.final.started);}
+function resetMode(m){store[m]=freshState();save();refreshHome();}
+$("resetMid").addEventListener("click",function(){resetMode("midterm");});
+$("resetFin").addEventListener("click",function(){resetMode("final");});
+$("startMid").addEventListener("click",function(){startMode("midterm");});
+$("startFin").addEventListener("click",function(){startMode("final");});
+$("backHome").addEventListener("click",function(){
+ $("game").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");refreshHome();window.scrollTo(0,0);});
+function startMode(m){mode=m;$("toast").classList.remove("show");
+ if(!store.name){store.name=$("nameInput").value.trim()||"小小文學家";$("nameInput").value=store.name;}
+ var s=store[m];
+ if(s.done){showResult();return;}
+ s.started=true;save();
+ $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+ renderQuestion();window.scrollTo(0,0);}
+function currentQ(){var s=store[mode];
+ if(s.phase==="review"){var id=s.reviewQueue[s.reviewIdx];
+   return QUESTIONS[mode].filter(function(q){return q.id===id;})[0];}
+ return QUESTIONS[mode][s.idx];}
+function renderStatus(q){var s=store[mode],ch=CHAPTERS[mode][q.ch];
+ $("stWhere").textContent=(s.phase==="review"?"📖 語文錯題修復室":ch.title)+"｜"+ch.unit;
+ var h="";for(var i=0;i<8;i++)h+=i<s.hearts?"❤️":"🖤";
+ $("stHearts").textContent=h;
+ $("stCracks").textContent="💔 錯題裂痕 "+s.wrong.length;
+ var t="";CHAPTERS[mode].forEach(function(c,i){t+=s.badges.indexOf(i)>=0?c.badge:"▢";});
+ $("stTools").textContent="🎒 "+t;
+ var total=s.phase==="review"?s.reviewQueue.length:16;
+ var doneN=s.phase==="review"?s.reviewIdx:s.idx;
+ $("progBar").style.width=Math.round(doneN/total*100)+"%";}
+function renderQuestion(){var s=store[mode],q=currentQ();cur=q;answered=false;sel={};
+ var ch=CHAPTERS[mode][q.ch];renderStatus(q);
+ $("stage").className="stage"+(mode==="final"?" final":"");
+ $("scene").textContent=s.phase==="review"?"📖✏️✨":ch.scene;
+ $("npcFace").textContent=ch.face;$("npcName").textContent=ch.npc;
+ $("who").textContent=ch.npc+(s.phase==="review"?"（錯題修復室）":"");
+ $("say").textContent=s.phase==="review"?"這題之前答錯過，仔細想想線索，再挑戰一次！":q.say;
+ $("qtype").textContent="題型："+q.typeName+(s.phase==="review"?"・錯題重練":"・第 "+(s.idx+1)+" / 16 題");
+ $("qtext").textContent=q.q;
+ $("visual").innerHTML=q.visual?'<div class="visual">'+q.visual+"</div>":"";
+ $("hint").className="hint";$("hint").innerHTML="";
+ $("explain").className="explain";$("explain").innerHTML="";
+ $("actions").innerHTML="";buildInteract(q);}
+function btn(label,cls,fn){var b=document.createElement("button");b.className=cls;b.type="button";b.textContent=label;b.addEventListener("click",fn);return b;}
+var checkReady=null,checkJudge=null;
+function addCheck(judge,ready){checkJudge=judge;checkReady=ready;
+ var b=btn("✅ 完成，檢查答案","bigbtn",function(){if(answered)return;
+   if(!checkReady()){showHint("還沒完成喔！把每一張卡片都安排好，再按檢查。");return;}
+   if(checkJudge())onCorrect();else onWrong();});
+ b.id="checkBtn";$("actions").appendChild(b);}
+function buildInteract(q){var box=$("interact");box.innerHTML="";
+ if(q.type==="choice"){var wrap=document.createElement("div");wrap.className="opts";
+   q.opts.forEach(function(o,i){
+     var b=btn("ABCD"[i]+"．"+o,"opt",function(){if(answered)return;
+       if(i===q.ans){b.classList.add("right");onCorrect();}
+       else{b.classList.add("wrong");b.disabled=true;onWrong();}});
+     wrap.appendChild(b);});
+   box.appendChild(wrap);}
+ else if(q.type==="classify"){sel.assign={};sel.pick=null;
+   var chips=document.createElement("div");chips.className="chips";
+   q.items.forEach(function(it,i){
+     var c=btn(it.t,"chip",function(){if(answered)return;sel.pick=i;
+       chips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");});
+       c.classList.add("sel");});
+     c.id="chip"+i;chips.appendChild(c);});
+   box.appendChild(chips);
+   var bins=document.createElement("div");bins.className="bins";
+   q.bins.forEach(function(bn,bi){
+     var bin=document.createElement("button");bin.className="bin";bin.type="button";
+     bin.innerHTML="<h4>"+esc(bn)+"</h4><div class='in' id='bin"+bi+"'></div>";
+     bin.addEventListener("click",function(){if(answered||sel.pick===null||sel.pick===undefined)return;
+       sel.assign[sel.pick]=bi;
+       var chip=$("chip"+sel.pick);chip.classList.remove("sel");chip.classList.add("done");
+       redrawBins(q);sel.pick=null;});
+     bins.appendChild(bin);});
+   box.appendChild(bins);
+   addCheck(function(){return q.items.every(function(it,i){return sel.assign[i]===it.b;});},
+            function(){return Object.keys(sel.assign).length===q.items.length;});}
+ else if(q.type==="match"){sel.pair={};sel.left=null;
+   var grid=document.createElement("div");grid.className="matchgrid";
+   var lc=document.createElement("div");lc.className="matchcol";
+   var rc=document.createElement("div");rc.className="matchcol";
+   q.pairs.forEach(function(pr,i){
+     var b=btn(pr[0],"mitem",function(){if(answered)return;sel.left=i;
+       lc.querySelectorAll(".mitem").forEach(function(x){x.classList.remove("sel");});
+       b.classList.add("sel");});
+     b.id="ml"+i;lc.appendChild(b);});
+   q.rightOrder.forEach(function(pi){
+     var b=btn(q.pairs[pi][1],"mitem",function(){if(answered||sel.left===null||sel.left===undefined)return;
+       Object.keys(sel.pair).forEach(function(k){if(sel.pair[k]===pi)delete sel.pair[k];});
+       sel.pair[sel.left]=pi;redrawMatch(q);sel.left=null;
+       lc.querySelectorAll(".mitem").forEach(function(x){x.classList.remove("sel");});});
+     b.id="mr"+pi;rc.appendChild(b);});
+   grid.appendChild(lc);grid.appendChild(rc);box.appendChild(grid);
+   addCheck(function(){return q.pairs.every(function(pr,i){return sel.pair[i]===i;});},
+            function(){return Object.keys(sel.pair).length===q.pairs.length;});}
+ else if(q.type==="order"){sel.seq=[];
+   var list=document.createElement("div");list.className="orderlist";
+   q.items.forEach(function(t,i){
+     var b=btn(t,"oitem",function(){if(answered||sel.seq.indexOf(i)>=0)return;
+       sel.seq.push(i);redrawOrder(q);});
+     b.id="oi"+i;list.appendChild(b);});
+   box.appendChild(list);
+   $("actions").appendChild(btn("↩️ 清除重排","ghostbtn",function(){
+     if(answered)return;sel.seq=[];redrawOrder(q);}));
+   addCheck(function(){return q.order.every(function(v,i){return sel.seq[i]===v;});},
+            function(){return sel.seq.length===q.items.length;});}}
+function redrawBins(q){q.bins.forEach(function(bn,bi){$("bin"+bi).innerHTML="";});
+ q.items.forEach(function(it,i){if(sel.assign[i]!==undefined){
+   var s=document.createElement("span");s.textContent=it.t;$("bin"+sel.assign[i]).appendChild(s);}});}
+function redrawMatch(q){q.pairs.forEach(function(pr,i){
+ var l=$("ml"+i),r=$("mr"+i);
+ l.classList.toggle("paired",sel.pair[i]!==undefined);
+ l.innerHTML=(sel.pair[i]!==undefined?"<span class='pairno'>"+(i+1)+"</span>":"")+esc(pr[0]);
+ var owner=null;Object.keys(sel.pair).forEach(function(k){if(sel.pair[k]===i)owner=+k;});
+ r.classList.toggle("paired",owner!==null);
+ r.innerHTML=(owner!==null?"<span class='pairno'>"+(owner+1)+"</span>":"")+esc(pr[1]);});}
+function redrawOrder(q){q.items.forEach(function(t,i){
+ var b=$("oi"+i),pos=sel.seq.indexOf(i);
+ b.classList.toggle("picked",pos>=0);
+ b.innerHTML=(pos>=0?"<span class='num'>"+(pos+1)+"</span>":"")+esc(t);});}
+function showHint(t){var h=$("hint");h.innerHTML="💡 <b>線索提示：</b>"+esc(t);h.classList.add("show");}
+function onWrong(){var s=store[mode];
+ if(s.phase==="quiz"){if(s.wrong.indexOf(cur.id)<0)s.wrong.push(cur.id);
+   s.hearts=Math.max(0,s.hearts-1);save();renderStatus(cur);}
+ var d=$("dialog");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
+ showHint(cur.hint+"（再試一次，你可以的！）");
+ if(s.phase==="quiz"&&s.hearts<=0)setTimeout(function(){$("overlay").classList.add("show");},650);}
+$("refillBtn").addEventListener("click",function(){var s=store[mode];
+ s.hearts=8;s.idx=cur.ch*4;save();
+ $("overlay").classList.remove("show");renderQuestion();window.scrollTo(0,0);});
+function onCorrect(){answered=true;
+ var s=store[mode],ch=CHAPTERS[mode][cur.ch];
+ $("stage").classList.add("glow");$("hint").classList.remove("show");
+ var gotBadge=false;
+ if(s.phase==="quiz"&&s.idx%4===3&&s.badges.indexOf(cur.ch)<0){s.badges.push(cur.ch);gotBadge=true;}
+ save();renderStatus(cur);
+ var ex=$("explain");
+ ex.innerHTML="🎉 <b>答對了！文字魔法成功！</b><br>"+esc(cur.exp)+
+   (gotBadge?'<div class="badgeget">🏅 獲得「'+esc(ch.badgeName)+"」"+ch.badge+"</div>":"");
+ ex.classList.add("show");
+ var acts=$("actions");acts.innerHTML="";
+ var label=(s.phase==="quiz"&&s.idx===15)?(s.wrong.length?"📖 前往語文錯題修復室":"🏆 領取證書")
+   :(s.phase==="review"&&s.reviewIdx===s.reviewQueue.length-1)?"🏆 錯題全部修復，領取證書":"前往下一站 ➜";
+ acts.appendChild(btn(label,"bigbtn",function(){
+   if(s.phase==="quiz"){
+     if(s.idx<15){s.idx++;save();renderQuestion();}
+     else if(s.wrong.length){s.phase="review";s.reviewQueue=s.wrong.slice();s.reviewIdx=0;save();renderQuestion();}
+     else{s.done=true;save();showResult();}}
+   else{
+     if(s.reviewIdx<s.reviewQueue.length-1){s.reviewIdx++;save();renderQuestion();}
+     else{s.done=true;save();showResult();}}
+   window.scrollTo(0,0);}));
+ ex.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function showResult(){var s=store[mode];
+ $("home").classList.add("hidden");$("game").classList.add("hidden");
+ var r=$("result");r.classList.remove("hidden");
+ var wrongN=s.wrong.length;
+ var grade=wrongN===0?"S":(wrongN<=3?"A":"B");
+ var title=wrongN===0?"🌟 段考滿分預備軍！全部答對，太厲害了！"
+   :(mode==="midterm"?"期中考特訓完成，小小文學家證書到手！":"期末考特訓完成，小小文學家證書到手！");
+ var badges=CHAPTERS[mode].map(function(c){return c.badge;}).join(" ");
+ var lis=REVIEWS[mode].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+ r.innerHTML='<div class="cert"><div class="ic">🏆</div><h2>小小文學家證書</h2>'+
+  '<div class="grade">'+grade+' 級</div>'+
+  "<p>恭喜 <b>"+esc(store.name||"小小文學家")+"</b> 完成「"+(mode==="midterm"?"期中考":"期末考")+"複習特訓」！<br>"+esc(title)+"</p>"+
+  "<p>剩餘愛心 ❤️ "+s.hearts+" / 8　・　錯題裂痕 💔 "+wrongN+" 題"+(wrongN?"（已全部修復）":"")+"<br>語文徽章："+badges+"</p></div>"+
+  '<div class="review"><h3>📚 考前重點回顧（'+(mode==="midterm"?"第1–6課":"第7–12課")+"）</h3><ul>"+lis+"</ul></div>"+
+  '<div class="actions"><button class="bigbtn" id="againBtn">🔄 再玩一次這個模式</button>'+
+  '<button class="ghostbtn" id="homeBtn" style="flex:1">🏠 回首頁選另一個模式</button></div>';
+ $("againBtn").addEventListener("click",function(){resetMode(mode);startMode(mode);});
+ $("homeBtn").addEventListener("click",function(){
+   r.classList.add("hidden");$("home").classList.remove("hidden");refreshHome();window.scrollTo(0,0);});
+ window.scrollTo(0,0);}
+refreshHome();
+</script>
+</body>
+</html>
