@@ -53,9 +53,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .subject-item.current{background:var(--coral);border-color:var(--coral);color:#fff}
 .subject-item.current .s-ico{background:#fff;color:var(--coral)}
 .subject-item.current .s-sub{color:#ffe9e4}
-.subject-item.soon{color:var(--muted);border-style:dashed;cursor:pointer}
-.subject-item.soon .s-ico{background:var(--paper);color:var(--muted);border:2px solid var(--line)}
-.subject-item.soon:hover,.subject-item.soon:focus-visible{border-color:var(--mustard);color:var(--ink)}
 .subject-item.available{background:var(--teal-soft);border-color:var(--teal);color:var(--ink);cursor:pointer;
   box-shadow:0 4px 0 var(--teal)}
 .subject-item.available .s-ico{background:var(--teal);color:#fff}
@@ -69,14 +66,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--mustard);o
 .subject-item.available.math:hover{border-color:var(--math)}
 .subject-item.available.math:active{box-shadow:0 1px 0 var(--math)}
 .subject-item:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
-.subject-note{margin:-8px 0 20px;padding:14px 18px;border-radius:16px;text-align:center;
-  background:var(--mustard-soft);border:3px solid var(--mustard);color:var(--ink);
-  font-size:17px;font-weight:900;line-height:1.5;box-shadow:var(--shadow)}
-.subject-note[hidden]{display:none}
-@media (prefers-reduced-motion:no-preference){
-  .subject-note.pop{animation:subject-pop .25s ease-out}
-  @keyframes subject-pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
-}
 @media (max-width:900px){
   /* tablet: 3 on the first row, 2 stretched across the second */
   .subject-nav{grid-template-columns:repeat(6,1fr)}
@@ -410,9 +399,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
 </head>
 <body>
 <div class="wrap">
-  <!-- 科目切換：數學 math/ 與社會 social/ 已啟用。自然／國語資料夾上傳後，
-       把該科目的 button 改成 <a class="subject-item available" href="science/">
-       （國語 chinese/），並把「即將推出」改成「點我去玩 →」。 -->
+  <!-- 科目切換：五科皆已啟用（英文為目前科目）。 -->
   <nav class="subject-nav" aria-label="科目切換">
     <span class="subject-item current" aria-current="page">
       <span class="s-ico" aria-hidden="true">Aa</span>
@@ -422,24 +409,23 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-
       <span class="s-ico" aria-hidden="true">123</span>
       <span class="s-text">數學<span class="s-sub">點我去玩 →</span></span>
     </a>
-    <button type="button" class="subject-item soon" data-subject="自然" data-href="science/">
+    <a class="subject-item available" href="science/" aria-label="自然，點我去玩">
       <span class="s-ico" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4"/><path d="M11 3v6.2L5.6 18a2 2 0 0 0 1.8 3h9.2a2 2 0 0 0 1.8-3L13 9.2V3"/><path d="M8 15h8"/></svg>
       </span>
-      <span class="s-text">自然<span class="s-sub">即將推出</span></span>
-    </button>
+      <span class="s-text">自然<span class="s-sub">點我去玩 →</span></span>
+    </a>
     <a class="subject-item available" href="social/" aria-label="社會，點我去玩">
       <span class="s-ico" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10.5V18M9.5 10.5V18M14.5 10.5V18M19 10.5V18"/><path d="M3.5 20.5h17"/></svg>
       </span>
       <span class="s-text">社會<span class="s-sub">點我去玩 →</span></span>
     </a>
-    <button type="button" class="subject-item soon" data-subject="國語" data-href="chinese/">
+    <a class="subject-item available" href="chinese/" aria-label="國語，點我去玩">
       <span class="s-ico" aria-hidden="true">字</span>
-      <span class="s-text">國語<span class="s-sub">即將推出</span></span>
-    </button>
+      <span class="s-text">國語<span class="s-sub">點我去玩 →</span></span>
+    </a>
   </nav>
-  <p class="subject-note" id="subjectNote" role="status" aria-live="polite" hidden></p>
 
   <header class="topbar">
     <div>
@@ -2368,24 +2354,6 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); });
 });
 
-/* Subject switcher: subjects whose folder is not uploaded yet stay on this
-   page and show a big note right under the menu (plus the toast), so a tap
-   never looks like it did nothing. Math and Social are real links. */
-var subjectNoteTimer = null;
-document.querySelectorAll(".subject-item.soon").forEach(function(item){
-  item.addEventListener("click", function(){
-    var msg = item.getAttribute("data-subject") + "還在準備中，即將推出！先玩英文、數學或社會吧，敬請期待！";
-    var note = document.getElementById("subjectNote");
-    note.textContent = msg;
-    note.hidden = false;
-    note.classList.remove("pop");
-    void note.offsetWidth;
-    note.classList.add("pop");
-    if(subjectNoteTimer) clearTimeout(subjectNoteTimer);
-    subjectNoteTimer = setTimeout(function(){ note.hidden = true; }, 6000);
-    showToast(msg);
-  });
-});
 
 renderPicker();
 selectLesson(0);

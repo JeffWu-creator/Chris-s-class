@@ -400,14 +400,14 @@
 <body>
 <div class="wrap">
 
-  <!-- 科目切換選單（放在 social/ 資料夾時，英文連回上一層、數學連到上一層的 math/） -->
+  <!-- 科目切換選單（放在 social/ 資料夾時，英文連回上一層，其他科目連到上一層對應資料夾） -->
   <nav class="subjects" aria-label="科目切換">
     <span class="label">科目</span>
     <a class="subj" href="../">英文</a>
     <a class="subj play" href="../math/">數學 <small>點我去玩 →</small></a>
-    <button type="button" class="subj soon" data-soon="自然">自然 <small>即將推出</small></button>
+    <a class="subj" href="../science/">自然</a>
     <span class="subj current" aria-current="page">社會 <small>目前科目</small></span>
-    <button type="button" class="subj soon" data-soon="國語">國語 <small>即將推出</small></button>
+    <a class="subj" href="../chinese/">國語</a>
   </nav>
 
   <div class="titlebar">
@@ -2259,13 +2259,6 @@ function bindRestart(btnId, id, label){
 bindRestart("midRestartBtn", "midterm", "期中考");
 bindRestart("finRestartBtn", "final", "期末考");
 $("homeBtn").addEventListener("click", showHome);
-
-/* ---------- 科目選單：尚未推出的科目友善提示 ---------- */
-document.querySelectorAll("[data-soon]").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    toast("🚧 「" + btn.getAttribute("data-soon") + "」即將推出，先在社會科修復古蹟吧！");
-  });
-});
 
 /* ---------- 初始化 ---------- */
 (function init(){
