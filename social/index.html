@@ -302,6 +302,23 @@
     padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   .overlay.show{ display:flex; }
+  /* 開場面板不擋科目選單：背景不攔截點擊，面板本身可捲動，並有明顯關閉鈕 */
+  #homeOverlay{
+    background:rgba(45,32,18,.38); pointer-events:none; overflow:hidden;
+    padding-top:88px;
+  }
+  #homeOverlay .panel{
+    pointer-events:auto; position:relative; margin:0 auto;
+    max-height:calc(100dvh - 108px); overflow-y:auto;
+    padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .home-close{
+    position:sticky; top:0; z-index:2; float:right; min-height:48px;
+    padding:10px 18px; border-radius:999px; border:3px solid #d9c9a3;
+    background:#fff; color:#7a3b1e; font-size:16px; font-weight:900; cursor:pointer;
+    box-shadow:0 4px 12px rgba(80,55,20,.18);
+  }
+  .home-close:hover{ border-color:var(--gold); background:#fff8e8; }
   .panel{
     background:var(--paper); border:3px solid #d9c9a3; border-radius:22px; box-shadow:var(--shadow);
     max-width:760px; width:100%; padding:26px 26px 24px; text-align:center; margin:auto;
@@ -395,6 +412,9 @@
     .match-grid{ grid-template-columns:0.85fr 1.3fr; gap:8px; }
     .match-btn{ font-size:15px; padding:9px 10px; }
     .panel{ padding:20px 16px; }
+    #homeOverlay{ padding-top:150px; }
+    #homeOverlay .panel{ max-height:calc(100dvh - 166px); }
+    .home-close{ float:none; display:block; margin:0 0 10px auto; }
   }
   @media (prefers-reduced-motion:reduce){
     .sparkles path,.hearts .pop,.tool.just-got,.npc.bounce,.npc.shake,.order-btn.shake{ animation:none !important; }
@@ -418,7 +438,7 @@
 
   <div class="titlebar">
     <h1>🏯 臺灣古蹟修復師</h1>
-    <p>五年級社會・康軒版五上　期中考與期末考各 16 題分開特訓，期末考還有重要年份大事紀，跟著 NPC 修復臺灣的歷史現場！</p>
+    <p>五年級社會・康軒版五上　期中、期末各有 48 題題庫，每輪隨機抽 16 題特訓；重新讀取或換一組，都會遇到不同題目組合！</p>
   </div>
 
   <div class="mode-row">
@@ -478,14 +498,15 @@
     <div class="tap-hint">小提示：對話逐字出現時，點一下對話框就能直接看完整句。所有操作用點按完成，不用拖曳。</div>
   </section>
 
-  <footer>依 108 課綱康軒版國小社會五上單元重點設計・對話與題目皆為原創編寫<br>期中考與期末考的進度會分開保存在這台裝置上，下次打開可以接著玩。</footer>
+  <footer>依 108 課綱康軒版國小社會五上單元重點設計・對話與題目皆為原創編寫<br>每輪從 48 題題庫抽 16 題，並避開上一輪題目；進度分開保存，也可以隨時換一組新題目重新挑戰。</footer>
 </div>
 
 <!-- 社會首頁：選擇複習範圍 -->
 <div class="overlay show" id="homeOverlay">
   <div class="panel">
+    <button type="button" class="home-close" id="homeCloseBtn">✕ 先關閉，看科目選單</button>
     <h2>🗺️ 社會科複習任務</h2>
-    <p>文化資產局傳來消息：臺灣的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>出發修復。先選這次要複習的考試範圍，兩個模式各有 16 題，愛心、錯題裂痕、工具箱和證書都分開記錄喔！</p>
+    <p>文化資產局傳來消息：臺灣的歷史現場出現了裂痕與迷霧，需要一位新手<strong>古蹟修復師</strong>出發修復。期中、期末各有 <strong>48 題題庫</strong>，每輪依章節與題型平衡抽 <strong>16 題</strong>；重新讀取頁面或按「換一組新題目」，就會抽到避開上一輪的不同組合，選項順序也會改變喔！</p>
     <label for="nameInput" style="font-weight:800;font-size:18px;">先告訴大家你的修復師名字（兩個模式共用）：</label>
     <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="例如：小修、阿哲、晴晴" autocomplete="off">
     <div class="mode-cards">
@@ -497,7 +518,7 @@
           <li>社會規範雙欄分類、文化資產保存法</li>
           <li>五大地形配對、河川特徵</li>
           <li>氣候圖判讀、季風、梅雨、颱風與防災</li>
-          <li>共 16 題・8 顆愛心，最後進「古蹟裂痕修補密室」重做錯題</li>
+          <li>48 題題庫每輪抽 16 題・8 顆愛心，最後進「古蹟裂痕修補密室」重做錯題</li>
         </ul>
         <div class="progress-note" id="midProgress">尚未開始</div>
         <div class="spacer"></div>
@@ -512,8 +533,8 @@
           <li>原住民族文化配對、分布與生態規範</li>
           <li>荷西時期文獻找碴、雙城比較</li>
           <li>鄭氏時期建設分類、文教與貿易</li>
-          <li>📅 重要年份大事紀：6 事件排序＋年份配對＋38 年推算</li>
-          <li>共 16 題・8 顆愛心，最後進「歷史時間軸修復密室」重做錯題</li>
+          <li>📅 重要年份大事紀：不同事件子集排序／配對＋年份推算，每輪必含</li>
+          <li>48 題題庫每輪抽 16 題・8 顆愛心，最後進「歷史時間軸修復密室」重做錯題</li>
         </ul>
         <div class="progress-note" id="finProgress">尚未開始</div>
         <div class="spacer"></div>
@@ -522,7 +543,7 @@
       </div>
     </div>
     <div class="home-timeline"><b>📅 期末考大事紀預覽：</b>1624 荷蘭人建熱蘭遮城 → 1626 西班牙人建聖薩爾瓦多城 → 1642 荷蘭人驅逐西班牙人 → 1652 郭懷一事件 → 1661 鄭成功來臺 → 1662 荷蘭人投降離臺 → 1665 興建臺灣孔廟 → 1683 鄭氏政權結束（銜接大事紀）。期末考會用排序與配對把這些年份練熟！</div>
-    <p style="font-size:15px;color:#8a6d3b;font-weight:700;">❤️ 新版題目增加為每模式 16 題、8 顆愛心，答錯扣 1 顆並留下一道錯題裂痕，NPC 會給課本線索提示；16 題結束後，要把錯題在密室裡重新答對才能領證書。因題目大幅增加，舊版進度無法對應新版，進度會重新開始（修復師名字會保留）。</p>
+    <p style="font-size:15px;color:#8a6d3b;font-weight:700;">❤️ 每輪 16 題、8 顆愛心，答錯扣 1 顆並留下一道錯題裂痕，NPC 會給課本線索提示；16 題結束後，要把錯題在密室裡重新答對才能領證書。想換題目時按「🔀 換一組新題目」，系統會避開上一輪的題目重新抽題。</p>
   </div>
 </div>
 
@@ -554,7 +575,7 @@
     <div class="review" id="reviewList"></div>
     <div class="btn-col" style="margin-top:16px;">
       <button type="button" class="big-btn" id="certHomeBtn">回社會首頁，換另一個範圍</button>
-      <button type="button" class="big-btn ghost" id="againBtn">重新挑戰本模式</button>
+      <button type="button" class="big-btn ghost" id="againBtn">🔀 換一組新題目重新挑戰</button>
     </div>
   </div>
 </div>
@@ -1384,6 +1405,577 @@ var MODES = { midterm:MIDTERM, final:FINAL };
 
 <script>
 "use strict";
+/* ---------- 擴充題庫：每模式由 16 題擴充為 48 題（每章 12 題） ----------
+   每輪由抽題引擎依章節平衡抽 4 題、共 16 題，並避開上一輪題目。 */
+
+/* 期中第一章：地理位置與周邊海域（新增 8 題） */
+MIDTERM.chapters[0].questions.push(
+  { id:"m17", type:"map", tool:-1, target:"太平洋",
+    prompt:"地圖點擊定位：臺灣東邊是世界最大的海洋。請在地圖上點出「太平洋」的位置。",
+    hint:"課本線索：臺灣島的東邊（右邊）就是太平洋，臺灣海峽在西邊，不要點反了。",
+    knowledge:"臺灣東臨太平洋，西隔臺灣海峽與歐亞大陸相望。東部海岸直接面對大洋，西部則是較淺的海峽，兩邊的海岸景觀很不一樣。" },
+  { id:"m18", type:"map", tool:-1, target:"臺灣海峽",
+    prompt:"地圖點擊定位：臺灣與歐亞大陸之間隔著一條海峽。請點出「臺灣海峽」的位置。",
+    hint:"課本線索：海峽是兩塊陸地之間狹窄的海域，臺灣海峽就在臺灣島和大陸之間。",
+    knowledge:"臺灣海峽位在臺灣與歐亞大陸之間，是重要的航運水道。早期移民多搭船渡過臺灣海峽來臺開墾，這條海峽在臺灣歷史上非常重要。" },
+  { id:"m19", type:"map", tool:-1, target:"東海",
+    prompt:"地圖點擊定位：臺灣北邊、往日本方向的海域叫什麼？請點出「東海」的位置。",
+    hint:"課本線索：臺灣四面環海——東太平洋、西臺灣海峽、北東海、南巴士海峽。先想方位再點。",
+    knowledge:"臺灣北邊是東海，南邊是巴士海峽。記住「東太平洋、西海峽、北東海、南巴士」，地圖題就不容易搞混。" },
+  { id:"m20", type:"choice", tool:-1,
+    prompt:"臺灣的鄰居有哪些？下面哪一個敘述正確？",
+    choices:["臺灣北方隔著東海與日本的琉球群島相望，南方隔著巴士海峽與菲律賓相望",
+             "臺灣北方是菲律賓，南方是日本，方向剛好相反",
+             "臺灣四周完全沒有其他島嶼或國家"],
+    answer:0,
+    hint:"課本線索：想想東亞島弧的排列——日本在北邊，菲律賓在南邊，臺灣剛好在中間。",
+    knowledge:"臺灣位在東亞島弧中段，北方隔東海與日本琉球群島相望，南方隔巴士海峽與菲律賓相望。介於東北亞與東南亞之間的位置，讓臺灣自古就是海上交通要道。" },
+  { id:"m21", type:"choice", tool:-1,
+    prompt:"看地球儀時，老師說北回歸線大約在北緯 23.5 度。關於臺灣與北回歸線，哪一個敘述正確？",
+    choices:["北回歸線通過臺灣中南部，所以臺灣南部屬於熱帶、北部屬於副熱帶",
+             "北回歸線就是赤道，剛好通過臺灣最北端",
+             "臺灣完全在南半球，北回歸線離臺灣很遠"],
+    answer:0,
+    hint:"課本線索：赤道是緯度 0 度，北回歸線在赤道北方約 23.5 度，從臺灣中間偏南穿過。",
+    knowledge:"北回歸線（約北緯 23.5 度）通過臺灣中南部，經過嘉義、南投、花蓮一帶。線以南屬於熱帶，冬天較溫暖；線以北屬於副熱帶，四季變化較明顯。" },
+  { id:"m22", type:"choice", tool:-1,
+    prompt:"臺灣為什麼常有地震、也有許多溫泉？這和臺灣的位置有什麼關係？",
+    choices:["臺灣位在歐亞板塊與菲律賓海板塊交界，板塊擠壓造成地震與地熱活動",
+             "臺灣位在沙漠中央，地面太熱所以一直震動",
+             "地震和溫泉都是颱風造成的，和位置無關"],
+    answer:0,
+    hint:"課本線索：地球表面由板塊組成，臺灣正好在兩塊板塊相遇的地方，擠壓會抬升山脈，也帶來地震。",
+    knowledge:"臺灣位在歐亞板塊與菲律賓海板塊的交界，板塊互相擠壓，抬升出高山，也造成頻繁地震與豐富的地熱、溫泉。住在臺灣要學會地震防災，也要珍惜溫泉等自然資源。" },
+  { id:"m23", type:"classify", tool:-1,
+    prompt:"方位分類：點一張卡片，再點正確的箱子。這些地方在臺灣的哪個方向？",
+    bins:[{ title:"🧭 臺灣北方・東北亞", sub:"往日本、韓國方向" },
+          { title:"🧭 臺灣南方・東南亞", sub:"往菲律賓、越南方向" }],
+    items:[{ text:"日本", bin:0 }, { text:"菲律賓", bin:1 },
+           { text:"韓國", bin:0 }, { text:"越南", bin:1 }],
+    hint:"課本線索：臺灣介於東北亞與東南亞之間——日本、韓國在北邊，菲律賓、越南在南邊。",
+    knowledge:"臺灣北邊是日本、韓國等東北亞國家，南邊是菲律賓、越南等東南亞國家。位在兩大區域之間的地理位置，使臺灣成為東亞海上航線的重要節點。" },
+  { id:"m24", type:"choice", tool:-1,
+    prompt:"為什麼臺灣的文化這麼多元，有原住民族、漢人、新住民等不同文化？",
+    choices:["因為臺灣位在海上交通要道，不同族群先後來到臺灣交流、定居",
+             "因為臺灣完全與外界隔絕，沒有人來過",
+             "因為臺灣的文化是最近一年才突然出現的"],
+    answer:0,
+    hint:"課本線索：想想臺灣的位置——船隻往來東亞各地常經過臺灣附近，不同文化因此在此相遇。",
+    knowledge:"臺灣位在歐亞大陸與太平洋交界、東亞海上航線要道，原住民族早已在此生活，後來漢人、荷蘭人、西班牙人、日本人及新住民先後來到臺灣，交流融合，形成多元豐富的文化。" }
+);
+
+/* 期中第二章：社會規範守護戰（新增 8 題） */
+MIDTERM.chapters[1].questions.push(
+  { id:"m25", type:"classify", tool:-1,
+    prompt:"雙欄分類：點一張行為卡片，再點正確的箱子。分辨「法律」和「風俗習慣／道德」！",
+    bins:[{ title:"⚖️ 具有強制力的法律", sub:"違反會受到處罰" },
+          { title:"🤝 風俗習慣／道德", sub:"約定俗成或應該做的事，不具強制力" }],
+    items:[{ text:"未經許可挖掘古物拿去販賣", bin:0 },
+           { text:"參加祭典時遵守禮儀、保持莊重", bin:1 },
+           { text:"借了同學的東西準時歸還", bin:1 },
+           { text:"在古蹟建築上噴漆塗鴉", bin:0 }],
+    hint:"課本線索：想一想做了會不會被政府處罰——挖掘販賣古物、破壞古蹟都違法；守禮儀、準時還東西靠自律。",
+    knowledge:"法律具有強制力，違反會受處罰，例如未經許可挖掘販賣古物、在古蹟上塗鴉；祭典禮儀屬於風俗習慣，準時歸還借物屬於道德，靠大家自律與勸導。" },
+  { id:"m26", type:"classify", tool:-1,
+    prompt:"權利與義務分類：點一張卡片，再點正確的箱子。",
+    bins:[{ title:"🎟️ 權利", sub:"我們可以享有的" },
+          { title:"📌 義務", sub:"我們應該負起的責任" }],
+    items:[{ text:"到博物館參觀展覽、學習知識", bin:0 },
+           { text:"愛護古蹟，不觸摸、不刻字", bin:1 },
+           { text:"使用公共圖書館的書籍與空間", bin:0 },
+           { text:"參觀古蹟時遵守參觀規定", bin:1 }],
+    hint:"課本線索：「可以享有」的是權利，「應該做到」的是義務。參觀、閱讀是享受資源；愛護、守規定是責任。",
+    knowledge:"我們有參觀展覽、使用公共設施的權利，也有愛護古蹟、遵守規定的義務。權利與義務是一體兩面，大家負起責任，公共資源才能長久保存、讓更多人享用。" },
+  { id:"m27", type:"choice", tool:-1,
+    prompt:"進到廟宇時，信徒會依禮儀參拜、保持安靜。這主要屬於哪一種社會規範？",
+    choices:["宗教規範", "法律", "交通規則"],
+    answer:0,
+    hint:"課本線索：和信仰、神明有關的禮儀規範，屬於宗教規範；它不具法律強制力，但信徒會自律遵守。",
+    knowledge:"社會規範包括風俗習慣、道德、宗教與法律。廟宇參拜禮儀屬於宗教規範，靠信徒自律；法律則由國家制定、具有強制力，兩者不要搞混。" },
+  { id:"m28", type:"choice", tool:-1,
+    prompt:"為什麼社會需要法律？法律最重要的功能是什麼？",
+    choices:["維護社會秩序、保障人民權利，違反的人會受到處罰",
+             "讓每個人想做什麼就做什麼，不用管別人",
+             "只是寫好看的，沒有人需要遵守"],
+    answer:0,
+    hint:"課本線索：想想如果沒有交通號誌、沒有法律保護財產和安全，社會會變成什麼樣子？",
+    knowledge:"法律由國家制定，具有強制力，功能是維護社會秩序、保障人民的生命財產與權利。大家守法，社會才能安定；違反法律的人會受到處罰。" },
+  { id:"m29", type:"choice", tool:-1,
+    prompt:"臺灣的古蹟依主管機關分為哪三類？",
+    choices:["國定古蹟、直轄市定古蹟、縣（市）定古蹟",
+             "私人古蹟、外國古蹟、太空古蹟",
+             "古代古蹟、現代古蹟、未來古蹟"],
+    answer:0,
+    hint:"課本線索：想想管理古蹟的政府層級——中央、直轄市、縣市，正好對應三種類別。",
+    knowledge:"依《文化資產保存法》，古蹟分為國定、直轄市定與縣（市）定三類，由不同層級的主管機關負責保存維護。無論哪一類，都是珍貴的文化資產，破壞都會受罰。" },
+  { id:"m30", type:"choice", tool:-1,
+    prompt:"一棟老建築被指定為古蹟，但屋主想改建。比較恰當的做法是什麼？",
+    choices:["和主管機關溝通，依規定保存維護，兼顧文化保存與生活需求",
+             "半夜偷偷拆掉，假裝什麼事都沒發生",
+             "在牆上刻字抗議，讓古蹟失去價值"],
+    answer:0,
+    hint:"課本線索：古蹟保存需要政府與民眾合作，遇到問題要溝通協調，而不是偷偷破壞。",
+    knowledge:"文化資產保存需要兼顧公共利益與私人權益。老建築指定為古蹟後，屋主應與主管機關溝通，依規定保存維護，政府也可提供協助，讓古蹟保存與居民生活取得平衡。" },
+  { id:"m31", type:"choice", tool:-1,
+    prompt:"小明在網路上發表意見，卻散布假消息傷害別人。這件事最能說明什麼？",
+    choices:["我們有發表意見的權利，但也有不造謠、不傷害他人的義務與責任",
+             "只要在網路上，說什麼都不用負責",
+             "發表意見的權利比什麼都重要，可以隨便罵人"],
+    answer:0,
+    hint:"課本線索：權利不是無限的——行使權利時，不能侵害別人的權利，這就是權利與義務的平衡。",
+    knowledge:"言論自由是我們的權利，但散布假消息、傷害他人名譽要負法律責任。行使權利時也要負起義務，不侵害他人，社會才能和諧。" },
+  { id:"m32", type:"choice", tool:-1,
+    prompt:"班上新住民同學分享家鄉的節慶食物和習俗。我們應該怎麼做？",
+    choices:["尊重並認識不同文化，學習欣賞文化的多樣性",
+             "嘲笑和我們不一樣的習俗",
+             "要求他只能過和我們完全一樣的節日"],
+    answer:0,
+    hint:"課本線索：臺灣文化多元，每種風俗習慣都值得尊重；認識不同文化能讓我們更了解彼此。",
+    knowledge:"臺灣有原住民族、漢人、新住民等多元文化，各有不同的風俗習慣與節慶。尊重差異、互相學習，是公民重要的素養，也讓臺灣文化更豐富。" }
+);
+
+/* 期中第三章：五大地形與古蹟選址（新增 8 題） */
+MIDTERM.chapters[2].questions.push(
+  { id:"m33", type:"match", tool:-1,
+    prompt:"地形實例配對：先點左邊的地點，再點右邊正確的地形說明。4 組全部配對成功！",
+    pairs:[{ left:"玉山", right:"臺灣最高峰所在的山地" },
+           { left:"林口台地", right:"地勢較高、表面較平坦的台地" },
+           { left:"臺中盆地", right:"四周高、中間低平的盆地" },
+           { left:"宜蘭平原", right:"地勢低平、適合農耕的平原" }],
+    rightOrder:[2,0,3,1],
+    hint:"課本線索：名字裡就有線索——「台地」「盆地」「平原」直接告訴你地形；玉山是臺灣最高峰，當然在山地。",
+    knowledge:"玉山位在山地，是臺灣最高峰；林口台地是台地，臺中盆地是盆地，宜蘭平原是平原。從地名判讀地形，是社會科地圖題常用的方法。" },
+  { id:"m34", type:"match", tool:-1,
+    prompt:"河川詞彙配對：先點左邊的詞彙，再點右邊正確的說明。4 組全部配對成功！",
+    pairs:[{ left:"上游", right:"靠近山區、坡陡流急，侵蝕作用強" },
+           { left:"下游", right:"地勢較平緩，泥沙堆積形成平原" },
+           { left:"河口", right:"河川流入海洋的地方" },
+           { left:"水圳", right:"人工開鑿、引水灌溉農田的水道" }],
+    rightOrder:[3,2,0,1],
+    hint:"課本線索：河水從山上（上游）流到平原（下游），最後從河口入海；水圳是古人引水灌溉的智慧。",
+    knowledge:"河川上游坡陡流急、侵蝕力強；下游地勢平緩，泥沙堆積形成肥沃平原；河口是入海處。早期農民開鑿水圳引水灌溉，讓平原成為重要農業區。" },
+  { id:"m35", type:"choice", tool:-1,
+    prompt:"臺灣人口和城市大多分布在西部，主要原因是什麼？",
+    choices:["西部多平原，地勢低平，適合農耕、交通與聚落發展",
+             "西部全是高山，爬山比較方便",
+             "東部完全沒有土地可以住人"],
+    answer:0,
+    hint:"課本線索：想想臺灣地形的分布——山地多在中部和東部，平原多在西部，哪裡比較適合住人和種田？",
+    knowledge:"臺灣山地多分布在中部與東部，西部則有廣大的平原與盆地，地勢低平、適合農耕與交通，因此人口與城市多集中在西部。" },
+  { id:"m36", type:"choice", tool:-1,
+    prompt:"關於臺灣的山脈，哪一個敘述正確？",
+    choices:["中央山脈南北縱貫臺灣，被稱為臺灣的屋脊，玉山是臺灣最高峰",
+             "臺灣完全沒有山脈，全島都是平原",
+             "玉山位在海邊，高度和沙灘差不多"],
+    answer:0,
+    hint:"課本線索：中央山脈像臺灣的脊梁，從北到南縱貫全島；玉山海拔約 3952 公尺，是臺灣最高峰。",
+    knowledge:"中央山脈南北縱貫臺灣中部偏東，被稱為「臺灣的屋脊」；玉山海拔約 3952 公尺，是臺灣最高峰。山地約占臺灣面積的三分之二。" },
+  { id:"m37", type:"choice", tool:-1,
+    prompt:"臺灣的河川為什麼大多向東或向西流入海洋，長度也不長？",
+    choices:["因為山地在島中央，河水向兩側分流；島身狹窄，所以河川短、坡陡流急",
+             "因為臺灣的河川都被人為改道成直線",
+             "因為臺灣四周都是沙漠，河水流不遠"],
+    answer:0,
+    hint:"課本線索：想像一座島中間有高山，雨水會往兩邊流；臺灣東西寬度不寬，河川很快就入海了。",
+    knowledge:"臺灣山地縱貫中央，河川由山地向東、西兩側分流注入海洋；加上島身狹窄、地勢高，河川大多短小、坡陡流急，流量受降雨影響很大。" },
+  { id:"m38", type:"choice", tool:-1,
+    prompt:"河川下游的沖積平原土壤肥沃、適合農耕，但有什麼要注意的風險？",
+    choices:["地勢低平，豪雨時容易淹水，要做好排水與防洪",
+             "完全沒有風險，可以隨便蓋在河道上",
+             "平原會自己變成高山，不用擔心"],
+    answer:0,
+    hint:"課本線索：平原是河水帶來的泥沙堆積成的，地勢低；下大雨河水暴漲時，低窪處最容易積水。",
+    knowledge:"沖積平原由河川泥沙堆積而成，土壤肥沃、適合農耕與聚落；但地勢低平，豪雨或颱風時容易淹水，因此要做好排水、防洪與土地利用規劃。" },
+  { id:"m39", type:"choice", tool:-1,
+    prompt:"丘陵地區常種植茶樹、果樹。在丘陵開墾時，最需要注意什麼？",
+    choices:["做好水土保持，避免雨水沖刷造成土壤流失",
+             "把所有樹木砍光，讓雨水直接沖走土壤",
+             "在陡坡上蓋房子，不用管排水"],
+    answer:0,
+    hint:"課本線索：丘陵有坡度，植物的根能抓住土壤；如果植被被破壞，大雨一來土壤就被沖走了。",
+    knowledge:"丘陵高度較低、起伏較緩，常分布在山地與平原之間，適合茶園、果園。但坡地開墾要注意水土保持，保留植被、做好排水，避免土壤流失與土石災害。" },
+  { id:"m40", type:"choice", tool:-1,
+    prompt:"臺灣五大地形中，哪一種地形占的面積最大？",
+    choices:["山地，約占臺灣面積的三分之二",
+             "平原，約占臺灣面積的九成",
+             "盆地，約占臺灣面積的一半以上"],
+    answer:0,
+    hint:"課本線索：想想臺灣的地圖——中間和東邊大片都是山，平原只在西部沿海一帶。",
+    knowledge:"臺灣山地約占全島面積的三分之二，是面積最大的地形；平原與盆地雖然面積較小，卻是人口、聚落與農耕最集中的地方。" }
+);
+
+/* 期中第四章：氣候與防災大考驗（新增 8 題） */
+MIDTERM.chapters[3].questions.push(
+  { id:"m41", type:"chart", tool:-1, chartType:"south",
+    prompt:"氣候圖判讀：下圖是某地的氣溫雨量示意圖（藍色長條是雨量、紅線是氣溫）。這裡夏天雨量很多、冬天雨量很少，屬於夏雨冬乾。這是哪裡的氣候特徵？生活中要注意什麼？",
+    choices:["臺灣中南部：夏雨冬乾，冬天要節約用水、做好蓄水",
+             "臺灣北部：冬天多雨，整年都很潮濕",
+             "高山地區：全年結冰，雨量都是雪"],
+    answer:0,
+    hint:"課本線索：注意看冬天（12、1、2 月）的藍色長條——雨量很低；夏天長條很高。臺灣哪個地區冬天乾燥？",
+    knowledge:"臺灣中南部夏雨冬乾：夏天受西南季風與颱風影響雨量集中，冬天則乾燥少雨。判讀氣候圖要看雨量的季節分布；中南部冬天要節約用水，水庫也要在雨季蓄水備用。" },
+  { id:"m42", type:"classify", tool:-1,
+    prompt:"防災行為分類：點一張卡片，再點正確的箱子。哪些是正確防災、哪些是危險行為？",
+    bins:[{ title:"✅ 正確防災", sub:"保護自己、減少傷害" },
+          { title:"⚠️ 危險行為", sub:"可能造成傷害" }],
+    items:[{ text:"地震時保護頭頸、躲在堅固桌下", bin:0 },
+           { text:"颱風天跑到溪邊釣魚", bin:1 },
+           { text:"平時認識住家附近的疏散路線", bin:0 },
+           { text:"豪雨時強行開車通過積水地下道", bin:1 }],
+    hint:"課本線索：地震要保護頭頸、颱風豪雨要遠離溪邊與積水處；平時認識疏散路線是防災準備。",
+    knowledge:"正確防災包括地震時保護頭頸、躲在堅固桌下，平時認識疏散路線、準備防災用品；颱風天到溪邊、強行通過積水地下道都很危險。平時準備、災時冷靜，才能保護自己。" },
+  { id:"m43", type:"classify", tool:-1,
+    prompt:"季風分類：點一張卡片，再點正確的箱子。分辨冬季與夏季的季風！",
+    bins:[{ title:"❄️ 冬季・東北季風", sub:"從北方吹來的冷空氣" },
+          { title:"☀️ 夏季・西南季風", sub:"從南方海洋吹來的暖濕空氣" }],
+    items:[{ text:"讓臺灣北部、東部經常下雨", bin:0 },
+           { text:"帶來暖濕空氣，中南部雨量增加", bin:1 },
+           { text:"天氣變冷，北部迎風面多雨", bin:0 },
+           { text:"配合颱風，常帶來豪雨", bin:1 }],
+    hint:"課本線索：冬天吹東北季風，北部、東部是迎風面多雨；夏天吹西南季風，帶來暖濕空氣與降雨。",
+    knowledge:"臺灣冬天受東北季風影響，北部、東部多雨；夏天吹西南季風，帶來暖濕空氣，中南部雨量集中。季風的季節變化，是臺灣氣候最重要的特徵之一。" },
+  { id:"m44", type:"choice", tool:-1,
+    prompt:"臺灣南部冬天通常比北部溫暖，主要原因是什麼？",
+    choices:["南部緯度較低、靠近熱帶，又有中央山脈阻擋東北季風的冷空氣",
+             "南部每天都有颱風，所以比較熱",
+             "北部離太陽比較遠，所以比較冷"],
+    answer:0,
+    hint:"課本線索：想想北回歸線通過中南部，南部屬於熱帶；冬天的冷空氣從東北吹來，被山脈擋住一部分。",
+    knowledge:"臺灣南部緯度較低、屬於熱帶，冬天較溫暖；東北季風的冷空氣南下時又受中央山脈阻擋，因此南部冬天通常比北部溫暖乾燥。" },
+  { id:"m45", type:"choice", tool:-1,
+    prompt:"關於颱風，哪一個敘述正確？",
+    choices:["夏、秋兩季是臺灣的颱風季，颱風帶來強風豪雨，可能造成淹水與土石流",
+             "颱風只在冬天出現，帶來的是降雪",
+             "颱風來時最適合到海邊看浪、到山上露營"],
+    answer:0,
+    hint:"課本線索：颱風在溫暖的海洋上形成，所以夏、秋兩季最常見；強風豪雨是它最主要的威脅。",
+    knowledge:"夏、秋兩季是臺灣的颱風季，颱風帶來強風、豪雨與巨浪，可能造成淹水、土石流與海水倒灌。颱風前要固定物品、清理排水，並關注氣象警報。" },
+  { id:"m46", type:"choice", tool:-1,
+    prompt:"關於地震防災，哪一個觀念正確？",
+    choices:["地震目前無法準確預測時間，平時要準備防災用品、固定家具，地震時保護頭頸",
+             "科學家已經能準確預測地震的日期和時間，不用準備",
+             "地震時要立刻搭電梯逃生最安全"],
+    answer:0,
+    hint:"課本線索：臺灣位在板塊交界，地震頻繁但無法準確預測；平時準備、地震時冷靜保護自己最重要。",
+    knowledge:"臺灣位在板塊交界，地震頻繁，目前無法準確預測發生時間。平時應固定家具、準備防災用品；地震時保護頭頸、躲在堅固桌下，不要搭電梯。" },
+  { id:"m47", type:"choice", tool:-1,
+    prompt:"中南部冬天乾燥少雨，有時會缺水。我們可以怎麼做？",
+    choices:["平時節約用水，雨季時水庫蓄水，農業做好灌溉管理",
+             "把水庫的水全部放掉，冬天就不用擔心了",
+             "缺水時多洗幾次車，把水用完再說"],
+    answer:0,
+    hint:"課本線索：中南部夏雨冬乾，雨季的水要存起來冬天用；節約用水是每個人的責任。",
+    knowledge:"臺灣中南部夏雨冬乾，冬天容易缺水。水庫在雨季蓄水、農業做好灌溉管理、大家平時節約用水，才能度過乾季。" },
+  { id:"m48", type:"choice", tool:-1,
+    prompt:"氣候如何影響臺灣人的生活？下面哪一個例子正確？",
+    choices:["南部溫暖，適合種植熱帶水果；北部多雨，建築要注意防潮排水",
+             "臺灣氣候到處一樣，生活方式完全沒有差別",
+             "因為常下雨，臺灣人都不用種田、不用水"],
+    answer:0,
+    hint:"課本線索：想想南北氣候差異——南部溫暖適合熱帶作物，北部潮濕多雨，房子要防潮。",
+    knowledge:"氣候影響農業與生活：南部溫暖適合熱帶水果，北部多雨要注意防潮排水，中南部夏雨冬乾要蓄水灌溉。順應氣候、做好防災，是臺灣生活的重要智慧。" }
+);
+
+/* 期末第一章：臺東史前遺址（新增 8 題） */
+FINAL.chapters[0].questions.push(
+  { id:"f17", type:"order", tool:-1,
+    prompt:"生活方式排序：請依照時間先後，依序點出史前人類的生活發展（先點最早的）。",
+    items:[{ order:2, text:"會煉鐵、製作鐵器，還用瑪瑙珠和海外貿易" },
+           { order:0, text:"打製石器、已知用火，靠採集狩獵生活" },
+           { order:1, text:"磨製石器、燒製陶器，開始農耕定居" }],
+    hint:"課本線索：工具一步步進步——先敲打石頭，再磨光石器、學會農耕，最後才學會煉鐵。",
+    knowledge:"史前生活依序發展：舊石器時代打製石器、採集狩獵 → 新石器時代磨製石器、農耕定居 → 金屬器時代煉鐵並與海外貿易。生活方式的改變，是分辨三個時期的關鍵。",
+    confuse:"⚠️ 易混淆：農耕定居是新石器時代開始的，舊石器時代還沒有農耕！" },
+  { id:"f18", type:"match", tool:-1,
+    prompt:"文物配對：先點左邊的出土文物，再點右邊正確的時代。3 組全部配對成功！",
+    pairs:[{ left:"打製石器", right:"舊石器時代・長濱文化" },
+           { left:"磨製石器與陶器", right:"新石器時代・卑南文化" },
+           { left:"鐵器與瑪瑙珠", right:"金屬器時代・十三行文化" }],
+    rightOrder:[1,2,0],
+    hint:"課本線索：打製最原始、磨製進步一些、鐵器最晚出現。想想工具的進步順序再配對。",
+    knowledge:"打製石器屬於舊石器時代的長濱文化；磨製石器與陶器屬於新石器時代的卑南文化；鐵器與瑪瑙珠屬於金屬器時代的十三行文化。從文物可以判斷年代先後。",
+    confuse:"⚠️ 易混淆：陶器是新石器時代的代表，鐵器要到金屬器時代才出現！" },
+  { id:"f19", type:"match", tool:-1,
+    prompt:"遺址配對：先點左邊的遺址，再點右邊正確的說明。3 組全部配對成功！",
+    pairs:[{ left:"長濱八仙洞遺址", right:"臺東・舊石器時代打製石器" },
+           { left:"卑南遺址", right:"臺東・新石器時代石板棺與陶器" },
+           { left:"十三行遺址", right:"新北八里・金屬器時代煉鐵遺跡" }],
+    rightOrder:[2,0,1],
+    hint:"課本線索：八仙洞和卑南都在臺東，十三行在新北市八里；再用文物判斷時代。",
+    knowledge:"長濱八仙洞遺址在臺東，屬於舊石器時代；卑南遺址也在臺東，屬於新石器時代，有石板棺與陶器；十三行遺址在新北市八里，屬於金屬器時代，有煉鐵遺跡。" },
+  { id:"f20", type:"choice", tool:-1,
+    prompt:"史前時代沒有文字記載，我們如何知道當時人類的生活？",
+    choices:["靠考古學家挖掘遺址、研究出土的文物與遺跡來推測",
+             "靠史前人類寫的日記和報紙",
+             "靠電視新聞的現場報導"],
+    answer:0,
+    hint:"課本線索：「史前」就是沒有文字記載的時代，只能從埋在土裡的遺物找線索。",
+    knowledge:"史前時代沒有文字記載，我們靠考古挖掘遺址、研究石器、陶器、住屋遺跡等文物，推測當時人類的生活方式。這就是考古學重要的原因。" },
+  { id:"f21", type:"choice", tool:-1,
+    prompt:"關於長濱文化，哪一個敘述正確？",
+    choices:["屬於舊石器時代，出土打製石器，當時的人已知用火、靠採集狩獵生活",
+             "屬於金屬器時代，會煉鐵和海外貿易",
+             "已經有文字記載，還蓋了孔廟和學校"],
+    answer:0,
+    hint:"課本線索：長濱文化是臺灣最古老的史前文化，在臺東長濱，工具是敲打而成的石器。",
+    knowledge:"長濱文化在臺東長濱，屬於舊石器時代，出土打製石器，當時的人已知用火，靠採集、狩獵、捕魚生活，還沒有農耕與文字。" },
+  { id:"f22", type:"choice", tool:-1,
+    prompt:"關於卑南文化，哪一個敘述正確？",
+    choices:["屬於新石器時代，在臺東卑南，有石板棺、磨製石器、陶器與玉器，開始農耕定居",
+             "屬於舊石器時代，只會打製石器",
+             "是荷蘭人建立的城堡，位在臺南"],
+    answer:0,
+    hint:"課本線索：卑南文化是新石器時代的代表，石板棺和玉器很有名，地點在臺東。",
+    knowledge:"卑南文化在臺東卑南，屬於新石器時代，出土石板棺、磨製石器、陶器與玉器，當時的人已農耕定居、形成聚落。",
+    confuse:"⚠️ 易混淆：卑南是新石器時代，十三行才是金屬器時代，不要對調！" },
+  { id:"f23", type:"choice", tool:-1,
+    prompt:"關於十三行文化，哪一個敘述正確？",
+    choices:["屬於金屬器時代，在新北市八里，會煉鐵，還用瑪瑙珠與海外貿易",
+             "屬於舊石器時代，在臺東長濱",
+             "是鄭氏時期興建的孔廟，位在臺南"],
+    answer:0,
+    hint:"課本線索：十三行在北部八里、靠近淡水河口，煉鐵遺跡和瑪瑙珠是它的招牌。",
+    knowledge:"十三行文化在新北市八里，屬於金屬器時代，有煉鐵遺跡，出土鐵器與瑪瑙珠，顯示當時已與海外貿易往來。",
+    confuse:"⚠️ 易混淆：十三行在北部八里，卑南、長濱在臺東，地點不要搞混！" },
+  { id:"f24", type:"choice", tool:-1,
+    prompt:"新石器時代開始農耕定居，對人類生活有什麼影響？",
+    choices:["食物來源較穩定，形成聚落，人口增加，也發展出陶器等工藝",
+             "人類從此不用吃東西了",
+             "農耕讓人類立刻學會煉鐵和寫字"],
+    answer:0,
+    hint:"課本線索：能自己種糧食，就不用到處遷移找食物，可以定居下來形成村落。",
+    knowledge:"新石器時代開始農耕，食物來源較穩定，人類定居形成聚落，人口增加，並發展陶器、磨製石器等工藝，是生活方式的一大改變。" }
+);
+
+/* 期末第二章：原住民族文化村（新增 8 題） */
+FINAL.chapters[1].questions.push(
+  { id:"f25", type:"match", tool:-1,
+    prompt:"族群分布配對：先點左邊的族群，再點右邊正確的主要分布地區。4 組全部配對成功！",
+    pairs:[{ left:"達悟族", right:"臺東外海的蘭嶼" },
+           { left:"泰雅族", right:"臺灣北部山地" },
+           { left:"排灣族", right:"臺灣南部山地" },
+           { left:"阿美族", right:"臺灣東部地區" }],
+    rightOrder:[3,2,0,1],
+    hint:"課本線索：達悟族在蘭嶼、阿美族在東部；泰雅族偏北部山地，排灣族偏南部山地。",
+    knowledge:"達悟族分布在蘭嶼，泰雅族多在北部山地，排灣族多在南部山地，阿美族多在東部地區。各族群依環境發展出不同的語言、祭儀與生活文化。" },
+  { id:"f26", type:"classify", tool:-1,
+    prompt:"族群分布分類：點一張卡片，再點正確的箱子。分辨「平埔族群」和「高山族群」的分布特色！",
+    bins:[{ title:"🌾 平埔族群", sub:"早期多生活在西部平原、丘陵" },
+          { title:"⛰️ 高山族群", sub:"多分布在山地、東部與離島" }],
+    items:[{ text:"早期在西部平原農耕，與漢人接觸較早", bin:0 },
+           { text:"多分布在中央山脈等山地地區", bin:1 },
+           { text:"生活在西部丘陵、平原一帶", bin:0 },
+           { text:"分布在東部與蘭嶼等離島地區", bin:1 }],
+    hint:"課本線索：從名字想——「平埔」和地勢較低的平原丘陵有關，「高山」和山地有關。",
+    knowledge:"平埔族群早期多生活在西部平原與丘陵，與漢人接觸較早；高山族群多分布在山地、東部與蘭嶼等地。分布和名稱是對應的，不要記反了。",
+    confuse:"⚠️ 易混淆：「平埔」在平原丘陵、「高山」在山地，名稱和分布對應！" },
+  { id:"f27", type:"classify", tool:-1,
+    prompt:"生態智慧分類：點一張卡片，再點正確的箱子。哪些做法符合尊重自然的傳統規範？",
+    bins:[{ title:"🌿 尊重自然的智慧", sub:"節制取用、讓資源永續" },
+          { title:"⚠️ 破壞生態", sub:"過度取用、傷害環境" }],
+    items:[{ text:"輪耕休耕，讓土地休息恢復地力", bin:0 },
+           { text:"大量捕撈幼魚，不讓魚群繁殖", bin:1 },
+           { text:"依季節狩獵，遵守山林禁忌", bin:0 },
+           { text:"砍光森林，全部改種單一作物", bin:1 }],
+    hint:"課本線索：休耕、依季節狩獵是讓資源休養；捕撈幼魚、砍光森林會讓資源枯竭。",
+    knowledge:"原住民族的傳統規範尊重自然：輪耕休耕、依季節狩獵、遵守禁忌，讓土地與動物休養繁殖。這種永續利用的生態智慧，值得我們學習。" },
+  { id:"f28", type:"choice", tool:-1,
+    prompt:"參觀原住民族祭儀時，比較恰當的態度是什麼？",
+    choices:["事先了解祭儀的意義與禁忌，尊重族人，不隨意拍照或闖入",
+             "把祭儀當表演，大聲喧嘩、隨便拍照",
+             "覺得和自己的文化不同，就嘲笑他們"],
+    answer:0,
+    hint:"課本線索：祭儀是族群神聖的文化，不是表演；尊重與了解是最基本的禮貌。",
+    knowledge:"原住民族的祭儀具有神聖意義，參觀時應事先了解、遵守禁忌，拍照前徵得同意。尊重不同文化，是認識多元臺灣的第一步。" },
+  { id:"f29", type:"choice", tool:-1,
+    prompt:"為什麼要保存原住民族的語言？",
+    choices:["語言承載族群的歷史、歌謠與智慧，保存語言就是保存文化",
+             "語言消失完全沒有影響，不用保存",
+             "全臺灣只能說一種語言，其他語言都要廢除"],
+    answer:0,
+    hint:"課本線索：每個族群的語言都記錄著他們的故事與生活智慧，語言消失，文化也跟著流失。",
+    knowledge:"原住民族各有自己的語言，承載歷史、歌謠、祭儀與生態智慧。保存與復振族語，就是保存珍貴的文化資產，讓多元文化傳承下去。" },
+  { id:"f30", type:"choice", tool:-1,
+    prompt:"達悟族飛魚季的規範，最能展現什麼智慧？",
+    choices:["依季節捕魚、節制漁獲，讓飛魚資源生生不息，順應自然永續利用",
+             "想捕多少就捕多少，把飛魚捕光最聰明",
+             "飛魚季只是為了比賽，完全不用遵守規範"],
+    answer:0,
+    hint:"課本線索：飛魚季有捕魚的季節與禁忌規定，目的是讓魚群有時間繁殖。",
+    knowledge:"蘭嶼達悟族依飛魚季規範捕魚，遵守季節與禁忌、節制漁獲，讓飛魚資源永續。這種尊重自然、順應環境的生態智慧，是重要的文化資產。" },
+  { id:"f31", type:"choice", tool:-1,
+    prompt:"平埔族群與高山族群分布不同，主要和什麼有關？",
+    choices:["生活的地形環境不同：平埔族群在西部平原丘陵，高山族群在山地、東部與離島",
+             "完全沒有原因，課本隨便分的",
+             "平埔族群住在高山上，高山族群住在平原，名字和分布相反"],
+    answer:0,
+    hint:"課本線索：想想地形——西部平原適合農耕，山地東部則是高山族群的主要分布區。",
+    knowledge:"平埔族群早期多生活在西部平原與丘陵，高山族群多分布在山地、東部與蘭嶼等地。分布與地形環境有關，名稱和分布是對應的。" },
+  { id:"f32", type:"choice", tool:-1,
+    prompt:"除了古蹟建築，哪些也屬於珍貴的文化資產，需要保存傳承？",
+    choices:["原住民族的祭儀、歌謠、語言與傳統工藝",
+             "只有水泥大樓才算文化資產",
+             "文化資產只能看不能學，傳承沒有必要"],
+    answer:0,
+    hint:"課本線索：文化資產不只有建築，祭儀、歌謠、語言這些看不見的文化同樣珍貴。",
+    knowledge:"文化資產包括古蹟建築，也包括祭儀、歌謠、語言、傳統工藝等無形文化。保存並傳承這些文化，才能讓臺灣的多元文化延續下去。" }
+);
+
+/* 期末第三章：荷西時期雙城記（新增 8 題） */
+FINAL.chapters[2].questions.push(
+  { id:"f33", type:"order", tool:-1, showTimeline:true,
+    prompt:"📅 大事紀排序：請依照年份先後，依序點出 4 個事件（先點最早的）。",
+    items:[{ order:2, text:"1652 年・郭懷一事件" },
+           { order:0, text:"1626 年・西班牙人到雞籠建聖薩爾瓦多城" },
+           { order:3, text:"1661 年・鄭成功來臺攻下普羅民遮城" },
+           { order:1, text:"1642 年・荷蘭人驅逐西班牙人" }],
+    hint:"課本線索：西班牙人 1626 年到北部，1642 年被荷蘭人驅逐；之後郭懷一事件，最後鄭成功來臺。",
+    knowledge:"1626 西班牙人建聖薩爾瓦多城 → 1642 荷蘭人驅逐西班牙人 → 1652 郭懷一事件 → 1661 鄭成功來臺。把年份和事件連起來記，排序題就不怕搞混。" },
+  { id:"f34", type:"order", tool:-1, showTimeline:true,
+    prompt:"📅 大事紀排序：請依照年份先後，依序點出 5 個事件（先點最早的）。",
+    items:[{ order:3, text:"1662 年・荷蘭人投降離臺" },
+           { order:0, text:"1624 年・荷蘭人建熱蘭遮城" },
+           { order:4, text:"1665 年・鄭經與陳永華建臺灣孔廟" },
+           { order:1, text:"1652 年・郭懷一事件" },
+           { order:2, text:"1661 年・鄭成功來臺" }],
+    hint:"課本線索：荷蘭人 1624 年先來，郭懷一事件在荷蘭統治後期；鄭成功 1661 年來臺，荷蘭人隔年離開，之後才建孔廟。",
+    knowledge:"1624 荷蘭人建熱蘭遮城 → 1652 郭懷一事件 → 1661 鄭成功來臺 → 1662 荷蘭人投降離臺 → 1665 建臺灣孔廟。建孔廟是鄭氏政權站穩後的事，不要排到前面。",
+    confuse:"⚠️ 易混淆：1661 鄭成功來臺、1662 荷蘭人離臺、1665 建孔廟，三個年份不要對調！" },
+  { id:"f35", type:"match", tool:-1, showTimeline:true,
+    prompt:"📅 年份配對：先點左邊的年份，再點右邊正確的事件。4 組全部配對成功！",
+    pairs:[{ left:"1626 年", right:"西班牙人到雞籠建聖薩爾瓦多城" },
+           { left:"1661 年", right:"鄭成功來臺攻下普羅民遮城" },
+           { left:"1665 年", right:"鄭經與陳永華興建臺灣孔廟" },
+           { left:"1683 年", right:"施琅攻臺，鄭氏政權結束" }],
+    rightOrder:[2,3,0,1],
+    hint:"課本線索：1626 是西班牙人到北部；1661、1665、1683 依序是鄭成功來臺、建孔廟、鄭氏政權結束。",
+    knowledge:"1626 西班牙人建聖薩爾瓦多城、1661 鄭成功來臺、1665 建臺灣孔廟、1683 施琅攻臺鄭氏政權結束。這組年份橫跨荷西與鄭氏時期，是大事紀的必考組合。" },
+  { id:"f36", type:"spot", tool:-1,
+    prompt:"歷史文獻找碴：下面這塊解說牌有 3 處錯誤（紅色虛線框起來的詞）。點一個錯誤的詞，再選出正確的替換答案，3 處全部改對才算修復完成！",
+    segments:[{ text:"1626 年，" },
+      { error:"荷蘭人", options:["西班牙人","日本人","鄭成功"], answer:0 },
+      { text:"在雞籠建造了" },
+      { error:"熱蘭遮城", options:["普羅民遮城","聖薩爾瓦多城","赤崁樓"], answer:1 },
+      { text:"，後來在 1642 年被" },
+      { error:"西班牙人", options:["鄭成功","清朝軍隊","荷蘭人"], answer:2 },
+      { text:"驅逐離開臺灣。" }],
+    hint:"課本線索：1626 年到北部雞籠的是西班牙人，建的是聖薩爾瓦多城；1642 年驅逐他們的是荷蘭人。",
+    knowledge:"1626 年西班牙人到雞籠（今基隆）建造聖薩爾瓦多城，佔領臺灣北部；1642 年荷蘭人北上驅逐西班牙人，控制臺灣。熱蘭遮城是荷蘭人在南部建的，不要搞混。",
+    confuse:"⚠️ 易混淆：聖薩爾瓦多城是西班牙人在北部建的，熱蘭遮城是荷蘭人在南部建的！" },
+  { id:"f37", type:"choice", tool:-1,
+    prompt:"荷蘭時期臺灣出口的招牌商品是什麼？主要賣到哪裡？",
+    choices:["鹿皮與蔗糖，鹿皮大量出口到日本",
+             "茶葉與樟腦，全部賣到歐洲",
+             "石油與煤炭，賣到美國"],
+    answer:0,
+    hint:"課本線索：當時臺灣鹿群很多，漢人種甘蔗製糖；鹿皮是日本很需要的商品。",
+    knowledge:"荷蘭時期臺灣出口鹿皮與蔗糖，鹿皮大量賣到日本，糖也外銷各地。茶葉、樟腦是清代後期的重要出口商品，不要和荷蘭時期搞混。",
+    confuse:"⚠️ 易混淆：鹿皮、蔗糖是荷蘭時期；茶葉、樟腦是清代後期！" },
+  { id:"f38", type:"choice", tool:-1,
+    prompt:"1652 年郭懷一事件發生的主要原因是什麼？",
+    choices:["荷蘭人課徵重稅、管制嚴格，漢人不滿而起身反抗",
+             "漢人想幫荷蘭人蓋更多城堡",
+             "鄭成功命令郭懷一攻打熱蘭遮城"],
+    answer:0,
+    hint:"課本線索：荷蘭統治後期稅負沉重，漢人生活困苦，才會爆發反抗事件。",
+    knowledge:"荷蘭統治後期課徵重稅、管制嚴格，1652 年漢人郭懷一率眾反抗，史稱郭懷一事件，後來被荷蘭人鎮壓。這反映了荷蘭統治下漢人的不滿。" },
+  { id:"f39", type:"choice", tool:-1,
+    prompt:"西班牙人佔領臺灣北部，主要做了哪些事？後來如何離開？",
+    choices:["在雞籠、淡水建城堡，進行貿易與傳教；1642 年被荷蘭人驅逐",
+             "在臺南建熱蘭遮城，統治臺灣 38 年",
+             "興建孔廟、設立學校，推動文教"],
+    answer:0,
+    hint:"課本線索：西班牙人在北部雞籠、淡水活動，建聖薩爾瓦多城等堡壘，最後被荷蘭人趕走。",
+    knowledge:"西班牙人佔領臺灣北部，在雞籠、淡水建造聖薩爾瓦多城等堡壘，進行貿易與傳教；1642 年被荷蘭人驅逐離臺。建孔廟辦學校是鄭氏時期的事。",
+    confuse:"⚠️ 易混淆：統治約 38 年的是荷蘭人（1624–1662），不是西班牙人！" },
+  { id:"f40", type:"choice", tool:-1,
+    prompt:"荷蘭人如何開發臺灣的農業？",
+    choices:["招募漢人來臺開墾，引進黃牛幫助耕田，種植稻米與甘蔗",
+             "禁止所有人種田，臺灣只能打獵",
+             "把臺灣的土地全部改成沙漠"],
+    answer:0,
+    hint:"課本線索：荷蘭人需要糧食和出口商品，所以招募漢人開墾，還引進黃牛幫忙耕田。",
+    knowledge:"荷蘭人招募漢人來臺開墾，引進黃牛幫助耕田，種植稻米與甘蔗，糖成為重要出口商品。漢人移民增加，也改變了臺灣的人口與土地開發。" }
+);
+
+/* 期末第四章：鄭氏時期的建設（新增 8 題） */
+FINAL.chapters[3].questions.push(
+  { id:"f41", type:"classify", tool:-1,
+    prompt:"雙欄分類：點一張歷史卡片，再點它屬於的時期箱子。4 張全部放對，時間軸就會發光！",
+    bins:[{ title:"🚢 荷西時期", sub:"荷蘭人與西班牙人佔領臺灣的時期" },
+          { title:"🏯 鄭氏時期", sub:"鄭成功與鄭經統治臺灣的時期" }],
+    items:[{ text:"陳永華規劃文教，興建孔廟", bin:1 },
+           { text:"用羅馬拼音拼寫西拉雅族語言（新港文）", bin:0 },
+           { text:"實施軍屯開墾，寓兵於農", bin:1 },
+           { text:"以熱蘭遮城為貿易與行政中心", bin:0 }],
+    hint:"課本線索：孔廟文教、寓兵於農是鄭氏時期；新港文、熱蘭遮城貿易是荷蘭時期。",
+    knowledge:"荷西時期荷蘭人以熱蘭遮城為貿易行政中心，傳教士用羅馬拼音拼寫西拉雅族語言（新港文）；鄭氏時期陳永華推動文教建孔廟，並實施寓兵於農開墾土地。",
+    confuse:"⚠️ 易混淆：新港文是荷蘭時期，孔廟是鄭氏時期，不要對調！" },
+  { id:"f42", type:"classify", tool:-1,
+    prompt:"人物貢獻分類：點一張卡片，再點正確的人物箱子。",
+    bins:[{ title:"⚔️ 鄭成功", sub:"率軍來臺、建立政權" },
+          { title:"📚 鄭經與陳永華", sub:"推動文教與建設" }],
+    items:[{ text:"1661 年攻下普羅民遮城", bin:0 },
+           { text:"1665 年興建臺灣孔廟", bin:1 },
+           { text:"以臺灣為反清復明的基地", bin:0 },
+           { text:"設立學校，推動文教發展", bin:1 }],
+    hint:"課本線索：攻城、反清復明是鄭成功；建孔廟、辦學校是他兒子鄭經與陳永華的建設。",
+    knowledge:"鄭成功 1661 年來臺攻下普羅民遮城，以臺灣為反清復明基地；鄭經繼位後與陳永華建孔廟、設學校推動文教。兩代人的功績不要混在一起。",
+    confuse:"⚠️ 易混淆：建孔廟的是鄭經時期的陳永華，不是鄭成功本人！" },
+  { id:"f43", type:"choice", tool:-1,
+    prompt:"鄭成功為什麼要攻下臺灣、趕走荷蘭人？",
+    choices:["他效忠明朝，想以臺灣為反清復明的基地",
+             "他想幫荷蘭人守城，順便度假",
+             "他想把臺灣賣給西班牙人"],
+    answer:0,
+    hint:"課本線索：當時明朝被清朝取代，鄭成功想找一個基地繼續對抗清朝、恢復明朝。",
+    knowledge:"鄭成功效忠明朝，1661 年率軍來臺，先攻下普羅民遮城，再迫使熱蘭遮城的荷蘭人投降離開，以臺灣作為反清復明的基地，建立鄭氏政權。" },
+  { id:"f44", type:"choice", tool:-1,
+    prompt:"臺灣孔廟有什麼重要意義？",
+    choices:["1665 年由鄭經與陳永華興建，旁設學校，是臺灣文教發展的重要象徵",
+             "是荷蘭人建的教堂，和教育無關",
+             "是西班牙人在雞籠建的城堡"],
+    answer:0,
+    hint:"課本線索：孔廟在臺南，鄭氏時期興建，旁邊還設立學校，被稱為「全臺首學」。",
+    knowledge:"1665 年鄭經派陳永華在臺南興建臺灣孔廟並設立學校，推動文教發展，孔廟因此有「全臺首學」之稱，是鄭氏時期文教建設的代表。" },
+  { id:"f45", type:"choice", tool:-1, showTimeline:true,
+    prompt:"📅 年份推算：西班牙人 1626 年到雞籠建聖薩爾瓦多城，1642 年被荷蘭人驅逐。西班牙人在臺灣北部大約停留幾年？",
+    choices:["大約 16 年（1642－1626＝16）",
+             "大約 38 年（1662－1624＝38）",
+             "大約 6 年（1642－1636＝6）"],
+    answer:0,
+    hint:"課本線索：用離開的年份減去來到的年份：1642 減 1626，等於多少？慢慢算。",
+    knowledge:"1642－1626＝16，西班牙人在臺灣北部大約停留 16 年。38 年是荷蘭人統治臺灣的時間（1624–1662），兩個數字不要搞混。",
+    confuse:"⚠️ 易混淆：西班牙人約 16 年，荷蘭人約 38 年！" },
+  { id:"f46", type:"choice", tool:-1, showTimeline:true,
+    prompt:"📅 年份推算：鄭氏政權 1662 年建立，1683 年施琅攻臺後結束。鄭氏政權在臺灣大約維持幾年？",
+    choices:["大約 21 年（1683－1662＝21）",
+             "大約 38 年（1662－1624＝38）",
+             "大約 100 年（1683－1583＝100）"],
+    answer:0,
+    hint:"課本線索：用結束的年份減去建立的年份：1683 減 1662，等於多少？",
+    knowledge:"1683－1662＝21，鄭氏政權在臺灣大約維持 21 年。1683 年施琅攻臺、鄭氏政權結束，是銜接下一個單元的大事紀。" },
+  { id:"f47", type:"choice", tool:-1, showTimeline:true,
+    prompt:"📅 大事紀判斷：關於 1665 年興建臺灣孔廟，下面哪一個敘述正確？",
+    choices:["孔廟建於鄭氏政權建立（1662）之後、鄭氏政權結束（1683）之前",
+             "孔廟建於荷蘭人來臺（1624）之前",
+             "孔廟是 1683 年施琅攻臺後才建的"],
+    answer:0,
+    hint:"課本線索：把年份排一排——1624、1662、1665、1683，1665 在哪兩個年份之間？",
+    knowledge:"1665 年建臺灣孔廟，位在 1662 年鄭氏政權建立之後、1683 年鄭氏政權結束之前，是鄭經與陳永華推動文教的建設。" },
+  { id:"f48", type:"choice", tool:-1,
+    prompt:"鄭氏時期如何解決糧食問題、發展經濟？",
+    choices:["實施寓兵於農開墾土地，並發展與日本、東南亞的海外貿易",
+             "禁止種田，糧食全部靠天上掉下來",
+             "把所有土地都改成城堡，不種任何作物"],
+    answer:0,
+    hint:"課本線索：「寓兵於農」就是士兵平時也耕田，既能防守又能生產糧食；貿易則帶來收入與物資。",
+    knowledge:"鄭氏時期實施寓兵於農，軍隊平時開墾土地生產糧食，解決糧食問題；同時發展與日本、東南亞等地的海外貿易，出口糖、鹿皮等商品。" }
+);
+</script>
+
+<script>
+"use strict";
 /* ---------- 遊戲引擎：兩模式共用，進度分開保存 ---------- */
 var modeId = null;      /* 目前模式 id */
 var mode = null;        /* 目前模式資料 */
@@ -1396,7 +1988,8 @@ function fillName(t){ return t.split("{name}").join(playerName || "修復師"); 
 
 function defaultState(){
   return { hearts:8, ch:0, q:0, tools:[], wrongIds:[], mistakes:0, refills:0,
-           started:false, finished:false, phase:"chapter", reviewIndex:0, grade:"", answered:false };
+           started:false, finished:false, phase:"chapter", reviewIndex:0, grade:"", answered:false,
+           questionIds:null, roundCode:"" };
 }
 function loadModeState(id){
   try {
@@ -1423,12 +2016,169 @@ function saveName(){
   try { localStorage.setItem(NAME_KEY, playerName); } catch(e){}
 }
 function questionById(id){
-  for (var c=0;c<mode.chapters.length;c++)
-    for (var i=0;i<mode.chapters[c].questions.length;i++)
-      if (mode.chapters[c].questions[i].id === id) return mode.chapters[c].questions[i];
+  /* 先找本輪抽到的題目（選項已洗牌），找不到再找題庫 */
+  for (var sc=0; sc<mode.chapters.length; sc++)
+    for (var si=0; si<mode.chapters[sc].questions.length; si++)
+      if (mode.chapters[sc].questions[si].id === id) return mode.chapters[sc].questions[si];
+  var pools = mode.poolChapters || mode.chapters.map(function(c){ return c.questions; });
+  for (var c=0;c<pools.length;c++)
+    for (var i=0;i<pools[c].length;i++)
+      if (pools[c][i].id === id) return pools[c][i];
   return null;
 }
-function totalQuestions(m){ var n=0; (m||mode).chapters.forEach(function(c){ n+=c.questions.length; }); return n; }
+/* 每輪固定 16 題（4 章 × 4 題），題庫本身每模式 48 題 */
+function totalQuestions(m){ return (m||mode).chapters.length * 4; }
+
+/* ---------- 抽題引擎：48 題題庫 → 每輪平衡抽 16 題 ---------- */
+[MIDTERM, FINAL].forEach(function(m){
+  m.poolChapters = m.chapters.map(function(c){ return c.questions.slice(); });
+});
+var pendingSelections = {};  /* 本次讀取頁面時預抽的下一組題目 */
+function shuffleCopy(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random() * (i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function flatIds(ids){
+  var out = [];
+  (ids || []).forEach(function(ch){ (ch || []).forEach(function(id){ out.push(id); }); });
+  return out;
+}
+function roundCodeFor(ids){
+  var str = flatIds(ids).join(","), h = 0;
+  for (var i=0;i<str.length;i++) h = ((h * 31) + str.charCodeAt(i)) >>> 0;
+  return ("0000" + h.toString(36).toUpperCase()).slice(-4);
+}
+function chapterPickValid(pick, pool){
+  var interactive = pick.filter(function(q){ return q.type !== "choice"; }).length;
+  var choice = pick.filter(function(q){ return q.type === "choice"; }).length;
+  if (interactive < 1 || interactive > 2 || choice < 2) return false;
+  /* 期末年份題保證：該章題庫有年份排序／配對時，每輪必抽到至少 1 題 */
+  var hasTimelineOM = pool.some(function(q){ return q.showTimeline && (q.type === "order" || q.type === "match"); });
+  if (hasTimelineOM && !pick.some(function(q){ return q.showTimeline && (q.type === "order" || q.type === "match"); })) return false;
+  /* 該章題庫有年份題（推算等）時，每輪必抽到至少 1 題 */
+  var hasTimeline = pool.some(function(q){ return q.showTimeline; });
+  if (hasTimeline && !pick.some(function(q){ return q.showTimeline; })) return false;
+  return true;
+}
+/* 依章節各抽 4 題；與上一輪零重複，並盡量避開上上輪，避免隔一輪就重複 */
+function generateSelection(m, avoidFlat, avoid2Flat){
+  var avoid = {}, avoid2 = {};
+  (avoidFlat || []).forEach(function(id){ avoid[id] = true; });
+  (avoid2Flat || []).forEach(function(id){ avoid2[id] = true; });
+  var caps = [[0,1],[0,2],[0,4],[1,4],[4,4]];
+  for (var ci=0; ci<caps.length; ci++){
+    var result = [], ok = true;
+    for (var ch=0; ch<m.chapters.length && ok; ch++){
+      var pool = m.poolChapters[ch], picked = null;
+      for (var attempt=0; attempt<4000 && !picked; attempt++){
+        var cand = shuffleCopy(pool).slice(0, 4);
+        var overlap = cand.filter(function(q){ return avoid[q.id]; }).length;
+        var overlap2 = cand.filter(function(q){ return avoid2[q.id]; }).length;
+        if (overlap <= caps[ci][0] && overlap2 <= caps[ci][1] && chapterPickValid(cand, pool)) picked = cand;
+      }
+      if (!picked) ok = false;
+      else result.push(picked.map(function(q){ return q.id; }));
+    }
+    if (ok) return result;
+  }
+  return m.poolChapters.map(function(pool){ return shuffleCopy(pool).slice(0,4).map(function(q){ return q.id; }); });
+}
+function cloneQuestion(q, chIndex, idxInChapter){
+  var c = JSON.parse(JSON.stringify(q));
+  /* 每章第一題發放該章修復道具，其餘不發，確保工具箱照常蒐集 */
+  c.tool = idxInChapter === 0 ? chIndex : -1;
+  if (c.choices){
+    var order = shuffleCopy(c.choices.map(function(_, i){ return i; }));
+    c.choices = order.map(function(i){ return q.choices[i]; });
+    c.answer = order.indexOf(q.answer);
+  }
+  if (c.type === "classify" && c.items) c.items = shuffleCopy(c.items);
+  if (c.type === "match" && c.pairs){
+    var ro = shuffleCopy(c.pairs.map(function(_, i){ return i; }));
+    if (ro.every(function(v, i){ return v === i; }) && ro.length > 2) ro = shuffleCopy(ro);
+    c.rightOrder = ro;
+  }
+  if (c.type === "order" && c.items) c.items = shuffleCopy(c.items);
+  if (c.type === "spot" && c.segments){
+    c.segments.forEach(function(seg, si){
+      if (seg.options){
+        var oo = shuffleCopy(seg.options.map(function(_, i){ return i; }));
+        seg.options = oo.map(function(i){ return q.segments[si].options[i]; });
+        seg.answer = oo.indexOf(q.segments[si].answer);
+      }
+    });
+  }
+  return c;
+}
+function validSelection(m, ids){
+  if (!ids || ids.length !== m.chapters.length) return false;
+  for (var ch=0; ch<ids.length; ch++){
+    if (!ids[ch] || ids[ch].length !== 4) return false;
+    for (var i=0;i<4;i++){
+      var found = m.poolChapters[ch].some(function(q){ return q.id === ids[ch][i]; });
+      if (!found) return false;
+    }
+  }
+  return true;
+}
+function prepareSelection(m, ids){
+  if (!validSelection(m, ids)) ids = generateSelection(m, []);
+  m.chapters.forEach(function(chapter, ch){
+    chapter.questions = ids[ch].map(function(id, idx){
+      var q = m.poolChapters[ch].filter(function(x){ return x.id === id; })[0];
+      return cloneQuestion(q, ch, idx);
+    });
+  });
+  return ids;
+}
+function legacySelection(m){
+  return m.poolChapters.map(function(pool){ return pool.slice(0,4).map(function(q){ return q.id; }); });
+}
+function lastIdsKey(m){ return m.saveKey + "-last-ids"; }
+/* 保存最近兩輪題組，抽新題時同時避開，避免隔一輪就重複 */
+function loadHistory(m){
+  try {
+    var h = JSON.parse(localStorage.getItem(lastIdsKey(m)) || "[]");
+    if (!Array.isArray(h)) return [];
+    if (h.length && typeof h[0] === "string") return [h];  /* 舊格式：一組 flat ids */
+    return h.filter(function(x){ return Array.isArray(x); });
+  } catch(e){ return []; }
+}
+function loadLastIds(m){
+  var h = loadHistory(m);
+  return h.length ? h[0] : [];
+}
+function saveLastIds(m, ids){
+  try {
+    var h = loadHistory(m);
+    h.unshift(flatIds(ids));
+    localStorage.setItem(lastIdsKey(m), JSON.stringify(h.slice(0, 2)));
+  } catch(e){}
+}
+function historyAvoid(m, currentFlat){
+  var h = loadHistory(m);
+  var prev = currentFlat && currentFlat.length ? currentFlat : (h[0] || []);
+  var sameAsLatest = h[0] && prev.slice().sort().join(",") === h[0].slice().sort().join(",");
+  var prev2 = sameAsLatest ? (h[1] || []) : (h[0] || []);
+  return [prev, prev2];
+}
+function avoidIdsFor(m){
+  var s = loadModeState(m.id);
+  if (s.questionIds) return flatIds(s.questionIds);
+  if (s.started) return flatIds(legacySelection(m));
+  return loadLastIds(m);
+}
+/* 每次重新讀取頁面，先預抽一組避開上一輪的新題目，點開始／換一組就用這組 */
+function refreshPendingSelections(){
+  [MIDTERM, FINAL].forEach(function(m){
+    var av = historyAvoid(m, avoidIdsFor(m));
+    pendingSelections[m.id] = generateSelection(m, av[0], av[1]);
+  });
+}
 function currentChapter(){ return mode.chapters[Math.min(state.ch, mode.chapters.length-1)]; }
 function currentQuestion(){
   if (state.phase === "review") return questionById(state.wrongIds[state.reviewIndex]);
@@ -1765,7 +2515,7 @@ function showCertificate(){
   $("certName").textContent = playerName + " 修復師";
   $("certText").textContent = "恭喜完成《" + mode.title + "》的修復任務！"
     + (perfect ? totalQuestions() + " 題全部一次答對，沒有留下任何錯題裂痕！" : "錯題裂痕已在密室裡全部修補完成！")
-    + "剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / " + mode.tools.length + " 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
+    + "本輪題組 " + (state.roundCode || "") + "，剩餘體力 " + state.hearts + " 顆愛心，答錯 " + state.mistakes + " 次，蒐集道具 " + state.tools.length + " / " + mode.tools.length + " 件。特頒此證，表揚你守護臺灣歷史現場的用心！";
   $("reviewHeading").textContent = "📚 本次複習重點回顧";
   var html = "";
   mode.reviewUnits.forEach(function(u){
@@ -1782,12 +2532,8 @@ $("certHomeBtn").addEventListener("click", function(){
 });
 $("againBtn").addEventListener("click", function(){
   $("certOverlay").classList.remove("show");
-  clearModeState(modeId);
-  state = defaultState();
-  state.started = true;
-  saveState();
-  toast("🗺️ 重新開始《" + mode.title + "》！");
-  startChapter(0, false);
+  $("nameInput").value = playerName;
+  startNewRound(modeId);
 });
 </script>
 
@@ -1840,11 +2586,14 @@ function renderChoice(q, box){
 }
 
 function renderChart(q, box){
-  /* 氣溫雨量示意圖：北部整年多雨，冬天雨量也高 */
-  var rain = [280,260,240,200,220,300,180,320,340,320,320,300];
-  var temp = [16,16,19,23,26,28,29,29,27,24,21,17];
+  /* 氣溫雨量示意圖：北部整年多雨／中南部夏雨冬乾，兩種圖形輪替出題 */
+  var south = q.chartType === "south";
+  var rain = south ? [30,40,60,90,180,320,360,340,260,120,50,30]
+                   : [280,260,240,200,220,300,180,320,340,320,320,300];
+  var temp = south ? [19,20,22,25,27,28,29,29,27,25,22,20]
+                   : [16,16,19,23,26,28,29,29,27,24,21,17];
   var W = 720, H = 300, base = 252, left = 46, bw = 40, gap = 14;
-  var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="氣溫雨量示意圖：整年雨量都高，冬天也多雨">';
+  var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="氣溫雨量示意圖：'+(south ? "夏天雨量多、冬天雨量少" : "整年雨量都高，冬天也多雨")+'">';
   svg += '<line x1="'+left+'" y1="'+base+'" x2="'+(W-16)+'" y2="'+base+'" stroke="#8a6d3b" stroke-width="3"/>';
   var pts = "";
   for (var i=0;i<12;i++){
@@ -1866,13 +2615,16 @@ function renderChart(q, box){
   svg += '</svg>';
   var chart = el("div", "chart-box");
   chart.innerHTML = svg;
-  chart.appendChild(el("div", "chart-cap", "某地氣溫雨量示意圖：注意看 12 月、1 月、2 月的藍色長條，冬天雨量還是很高！"));
+  chart.appendChild(el("div", "chart-cap", south
+    ? "某地氣溫雨量示意圖：注意看 12 月、1 月、2 月的藍色長條，冬天雨量很低，夏天才變高！"
+    : "某地氣溫雨量示意圖：注意看 12 月、1 月、2 月的藍色長條，冬天雨量還是很高！"));
   box.appendChild(chart);
   renderChoice(q, box);
 }
 
 function renderMap(q, box){
-  box.appendChild(el("p", "inter-note", "👆 點一點地圖：臺灣島在哪裡？（左邊是歐亞大陸）"));
+  var target = q.target || "臺灣島";
+  box.appendChild(el("p", "inter-note", "👆 點一點地圖：「" + target + "」在哪裡？（左邊是歐亞大陸）"));
   var map = el("div", "map-box");
   map.innerHTML =
     '<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
@@ -1892,12 +2644,13 @@ function renderMap(q, box){
     + '<circle cx="420" cy="232" r="9" fill="#e23b4e"/>'
     + '</svg>';
   var zones = [
-    { label:"東海", x:52, y:14, correct:false },
-    { label:"太平洋", x:82, y:46, correct:false },
-    { label:"臺灣海峽", x:33, y:52, correct:false },
-    { label:"巴士海峽", x:52, y:86, correct:false },
-    { label:"臺灣島", x:53, y:47, correct:true, island:true }
+    { label:"東海", x:52, y:14 },
+    { label:"太平洋", x:82, y:46 },
+    { label:"臺灣海峽", x:33, y:52 },
+    { label:"巴士海峽", x:52, y:86 },
+    { label:"臺灣島", x:53, y:47, island:true }
   ];
+  zones.forEach(function(z){ z.correct = z.label === target; });
   zones.forEach(function(z){
     var btn = el("button", "map-zone" + (z.island ? " island" : ""), z.label);
     btn.type = "button";
@@ -2121,23 +2874,36 @@ function renderSpot(q, box){
 /* ---------- 社會首頁：選擇期中考／期末考 ---------- */
 function progressText(id){
   var s = loadModeState(id);
-  if (!s.started) return "尚未開始・8 顆愛心等你出發";
-  if (s.finished) return "✅ 已完成・證書等級 " + (s.grade || "") + "・錯題裂痕 " + s.wrongIds.length + " 道（已修補）";
-  if (s.phase === "review") return "🔧 進行中・" + MODES[id].reviewRoom + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道";
-  return "▶️ 進行中・" + MODES[id].chapters[Math.min(s.ch,MODES[id].chapters.length-1)].tag + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道・道具 " + s.tools.length + " / " + MODES[id].tools.length;
+  var code = s.roundCode ? "・題組 " + s.roundCode : "";
+  if (!s.started) return "尚未開始・48 題題庫抽 16 題・8 顆愛心等你出發";
+  if (s.finished) return "✅ 已完成" + code + "・證書等級 " + (s.grade || "") + "・錯題裂痕 " + s.wrongIds.length + " 道（已修補）";
+  if (s.phase === "review") return "🔧 進行中" + code + "・" + MODES[id].reviewRoom + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道";
+  return "▶️ 進行中" + code + "・" + MODES[id].chapters[Math.min(s.ch,MODES[id].chapters.length-1)].tag + "・愛心 " + s.hearts + " 顆・裂痕 " + s.wrongIds.length + " 道・道具 " + s.tools.length + " / " + MODES[id].tools.length;
 }
 function refreshHomeCards(){
   [["midterm","midProgress","midStartBtn","midRestartBtn","期中考"],
    ["final","finProgress","finStartBtn","finRestartBtn","期末考"]].forEach(function(cfg){
     var s = loadModeState(cfg[0]);
     $(cfg[1]).textContent = progressText(cfg[0]);
-    $(cfg[2]).textContent = !s.started ? "開始" + cfg[4] + "特訓"
-      : s.finished ? "查看" + cfg[4] + "證書"
-      : "繼續" + cfg[4] + "特訓";
-    var rb = $(cfg[3]);
-    rb.style.display = s.started ? "" : "none";
+    var startBtn = $(cfg[2]), rb = $(cfg[3]);
+    if (!s.started){
+      startBtn.textContent = "開始" + cfg[4] + "特訓（隨機抽 16 題）";
+      startBtn.dataset.action = "new";
+      rb.style.display = "none";
+    } else if (s.finished){
+      startBtn.textContent = "🔀 換一組新題目再挑戰" + cfg[4];
+      startBtn.dataset.action = "new";
+      rb.style.display = "";
+      rb.textContent = "查看" + cfg[4] + "證書";
+      rb.dataset.action = "cert";
+    } else {
+      startBtn.textContent = "繼續" + cfg[4] + "特訓";
+      startBtn.dataset.action = "continue";
+      rb.style.display = "";
+      rb.textContent = "🔀 換一組新題目重新開始";
+      rb.dataset.action = "new";
+    }
     rb.classList.remove("confirm");
-    rb.textContent = "重新開始" + cfg[4] + "模式";
     rb._confirming = false;
   });
 }
@@ -2147,7 +2913,8 @@ function showHome(){
   $("nameInput").value = playerName;
   refreshHomeCards();
   $("homeOverlay").classList.add("show");
-  $("homeOverlay").scrollTop = 0;
+  var panel = $("homeOverlay").querySelector(".panel");
+  if (panel) panel.scrollTop = 0;
   previewScene();
 }
 function previewScene(){
@@ -2164,40 +2931,78 @@ function previewScene(){
   mode = keepMode; state = keepState;
   setNPC({ name:"文化資產局", color:"#7a5aa6", skin:"#f2c49b", hat:"bun", tie:true }, "normal");
   hidePanels();
-  typeText("緊急通知！臺灣的歷史現場出現裂痕與迷霧。請先輸入修復師名字，再選擇「期中考複習」或「期末考複習」，出發修復吧！", null);
+  typeText("緊急通知！臺灣的歷史現場出現裂痕與迷霧。期中、期末各有 48 題題庫，每輪隨機抽 16 題；請先輸入修復師名字，再選擇複習範圍出發吧！", null);
 }
-function enterMode(id){
-  var name = $("nameInput").value.trim();
+function requireName(){
+  var name = $("nameInput").value.trim() || playerName;
   if (!name){
     toast("✏️ 先輸入你的修復師名字喔！");
+    $("homeOverlay").classList.add("show");
     $("nameInput").focus();
-    return;
+    return false;
   }
   playerName = name;
+  $("nameInput").value = name;
   saveName();
+  return true;
+}
+function setModePill(){
+  $("modePill").textContent = mode.pill + (state && state.roundCode ? "・題組 " + state.roundCode : "");
+}
+/* 開新一輪：用本次讀取預抽的題組（避開上一輪），並預抽好再下一組 */
+function startNewRound(id){
+  if (!requireName()) return;
+  modeId = id;
+  mode = MODES[id];
+  var ids = pendingSelections[id];
+  if (!validSelection(mode, ids)){
+    var av0 = historyAvoid(mode, avoidIdsFor(mode));
+    ids = generateSelection(mode, av0[0], av0[1]);
+  }
+  ids = prepareSelection(mode, ids);
+  state = defaultState();
+  state.started = true;
+  state.questionIds = ids;
+  state.roundCode = roundCodeFor(ids);
+  saveState();
+  saveLastIds(mode, ids);
+  var av1 = historyAvoid(mode, flatIds(ids));
+  pendingSelections[id] = generateSelection(mode, av1[0], av1[1]);
+  $("homeOverlay").classList.remove("show");
+  $("certOverlay").classList.remove("show");
+  setModePill();
+  toast("🔀 新題組 " + state.roundCode + "！" + playerName + "修復師，出發！" + mode.title);
+  startChapter(0, false);
+}
+function restoreSelection(id){
   modeId = id;
   mode = MODES[id];
   state = loadModeState(id);
+  var ids = state.questionIds;
+  if (!validSelection(mode, ids)) ids = state.started ? legacySelection(mode) : generateSelection(mode, avoidIdsFor(mode));
+  ids = prepareSelection(mode, ids);
+  state.questionIds = ids;
+  if (!state.roundCode) state.roundCode = roundCodeFor(ids);
+  saveState();
   $("homeOverlay").classList.remove("show");
-  $("modePill").textContent = mode.pill;
-  if (state.finished){
-    var last = mode.chapters[mode.chapters.length - 1];
-    setupStage(last);
-    renderRestore(100);
-    renderStatus(-1, -1);
-    hidePanels();
-    typeText(playerName + "修復師，這個模式已經修復完成了！這是你的證書。", null);
-    showCertificate();
-    return;
-  }
-  if (!state.started){
-    state = defaultState();
-    state.started = true;
-    saveState();
-    toast("🗺️ " + playerName + "修復師，出發！" + mode.title);
-    startChapter(0, false);
-    return;
-  }
+  setModePill();
+}
+function viewCertificateMode(id){
+  if (!requireName()) return;
+  restoreSelection(id);
+  var last = mode.chapters[mode.chapters.length - 1];
+  setupStage(last);
+  renderRestore(100);
+  renderStatus(-1, -1);
+  hidePanels();
+  typeText(playerName + "修復師，這個模式已經修復完成了！這是你的證書。想再挑戰的話，可以換一組新題目喔！", null);
+  showCertificate();
+}
+function continueMode(id){
+  if (!requireName()) return;
+  restoreSelection(id);
+  if (state.finished){ viewCertificateMode(id); return; }
+  if (!state.started){ startNewRound(id); return; }
   /* 接續進度：若離開前已答對目前題目，直接推進到下一題，不重複作答 */
   if (state.answered){
     state.answered = false;
@@ -2242,34 +3047,44 @@ function enterMode(id){
     });
   }
 }
-$("midStartBtn").addEventListener("click", function(){ enterMode("midterm"); });
-$("finStartBtn").addEventListener("click", function(){ enterMode("final"); });
+function enterMode(id, action){
+  if (action === "cert") viewCertificateMode(id);
+  else if (action === "continue") continueMode(id);
+  else startNewRound(id);
+}
+$("midStartBtn").addEventListener("click", function(){ enterMode("midterm", this.dataset.action); });
+$("finStartBtn").addEventListener("click", function(){ enterMode("final", this.dataset.action); });
 $("nameInput").addEventListener("keydown", function(e){
   if (e.key === "Enter") toast("👆 名字填好了！再點下面選擇期中考或期末考。");
 });
 function bindRestart(btnId, id, label){
   $(btnId).addEventListener("click", function(){
     var btn = $(btnId);
+    if (btn.dataset.action === "cert"){ viewCertificateMode(id); return; }
     if (!btn._confirming){
       btn._confirming = true;
       btn.classList.add("confirm");
-      btn.textContent = "確定要清掉" + label + "進度重新開始嗎？再點一次確定";
+      btn.textContent = "確定要放棄目前進度、換一組新題目嗎？再點一次確定";
       return;
     }
-    clearModeState(id);
-    if (modeId === id){ state = defaultState(); }
-    refreshHomeCards();
-    toast("🔄 " + label + "模式已重新開始，另一個模式的進度不受影響。");
+    btn._confirming = false;
+    btn.classList.remove("confirm");
+    startNewRound(id);
   });
 }
 bindRestart("midRestartBtn", "midterm", "期中考");
 bindRestart("finRestartBtn", "final", "期末考");
 $("homeBtn").addEventListener("click", showHome);
+$("homeCloseBtn").addEventListener("click", function(){
+  $("homeOverlay").classList.remove("show");
+  toast("👆 上方可以切換科目；想選社會複習範圍，點「回社會首頁換範圍」。");
+});
 
-/* ---------- 初始化 ---------- */
+/* ---------- 初始化：每次重新讀取都預抽避開上一輪的新題組 ---------- */
 (function init(){
   playerName = loadName();
   $("nameInput").value = playerName;
+  refreshPendingSelections();
   refreshHomeCards();
   previewScene();
 })();

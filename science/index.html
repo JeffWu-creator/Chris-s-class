@@ -62,8 +62,8 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
 .qtype{display:inline-block;background:#fff3d6;color:#8a6100;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 12px;margin:12px 0 2px}
 .qtext{font-size:19px;font-weight:800;line-height:1.65;margin:6px 0 12px}
 .visual{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;overflow-x:auto}
-.visual table{border-collapse:collapse;margin:0 auto;font-size:16px}
-.visual th,.visual td{border:1.5px solid #bcd8c9;padding:8px 14px;text-align:center;background:#fff;white-space:nowrap}
+.visual table{border-collapse:collapse;margin:0 auto;font-size:16px;width:100%}
+.visual th,.visual td{border:1.5px solid #bcd8c9;padding:8px 10px;text-align:center;background:#fff;overflow-wrap:anywhere}
 .visual th{background:#dff2e6}
 .bars{display:flex;align-items:flex-end;gap:26px;justify-content:center;height:150px;padding-top:8px}
 .bar{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:14.5px}
@@ -158,7 +158,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
       <section class="modecard">
         <div class="ic">☀️🌱</div>
         <h2>期中考複習</h2>
-        <div class="units">第 1 單元「太陽與光」<br>第 2 單元「植物世界」<br>共 16 題・8 顆愛心・4 枚實驗徽章</div>
+        <div class="units">第 1 單元「太陽與光」<br>第 2 單元「植物世界」<br>共 16 題・8 顆愛心・4 枚實驗徽章<br>48 題題庫隨機抽題，每次重新開始題目都不同</div>
         <div class="prog" id="progMid">尚未開始</div>
         <button class="bigbtn" id="startMid">開始期中考特訓</button>
         <button class="ghostbtn hidden" id="resetMid">重新開始期中考模式</button>
@@ -166,13 +166,13 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
       <section class="modecard">
         <div class="ic">🧪🏃</div>
         <h2>期末考複習</h2>
-        <div class="units">第 3 單元「水溶液」<br>第 4 單元「力與運動」<br>共 16 題・8 顆愛心・4 枚實驗徽章</div>
+        <div class="units">第 3 單元「水溶液」<br>第 4 單元「力與運動」<br>共 16 題・8 顆愛心・4 枚實驗徽章<br>48 題題庫隨機抽題，每次重新開始題目都不同</div>
         <div class="prog" id="progFin">尚未開始</div>
         <button class="bigbtn alt" id="startFin">開始期末考特訓</button>
         <button class="ghostbtn hidden" id="resetFin">重新開始期末考模式</button>
       </section>
     </div>
-    <p class="note">答錯會扣 1 顆愛心，但夥伴會給你線索，不會直接公布答案。<br>答錯過的題目最後要進「實驗錯題修復室」重新答對，才能領證書喔！</p>
+    <p class="note">每次重新開始都會從 48 題題庫重新抽 16 題，並避開上一輪的題目，選項順序也會改變。<br>答錯會扣 1 顆愛心，但夥伴會給你線索，不會直接公布答案。<br>答錯過的題目最後要進「實驗錯題修復室」重新答對，才能領證書喔！</p>
   </main>
 
   <main id="game" class="hidden">
@@ -439,14 +439,87 @@ final:[
  exp:"力可以改變物體的形狀（壓海綿、拉彈簧），也可以改變運動狀態（讓物體開始動、停下來，或改變方向和快慢）。"}
 ]};
 
+/* 每模式48題題庫：原16題＋下列新增32題，每章共12題，每輪每章抽4題 */
+QUESTIONS.midterm.push(
+{id:"m17",ch:0,type:"choice",typeName:"實驗觀察判讀",say:"早上太陽從東邊升起，旗竿的影子會倒向哪一邊呢？",q:"清晨太陽在東方時，旗竿的影子大致朝向哪個方向？",opts:["東方","西方","正南方且最短","沒有影子"],ans:1,hint:"影子總是出現在背對太陽的那一邊。",exp:"光照到不透光物體時，背光面形成影子。清晨太陽在東方，影子朝西方；傍晚太陽在西方，影子朝東方。"},
+{id:"m18",ch:0,type:"classify",typeName:"分類歸納",say:"季節改變，白天長短也跟著改變。把這些現象分到正確的季節裡！",q:"先點一張卡片，再點它屬於的箱子：",bins:["白天較長的時期","白天較短的時期"],items:[{t:"夏至前後",b:0},{t:"冬至前後",b:1},{t:"夏天傍晚七點天還亮",b:0},{t:"冬天放學不久天就黑",b:1}],hint:"想想暑假和寒假太陽下山的時間。",exp:"夏至前後白天最長，冬至前後白天最短，所以夏天傍晚較晚天黑，冬天則較早天黑。"},
+{id:"m19",ch:0,type:"match",typeName:"配對題",say:"把重要的太陽觀測日子和它們的特徵配成一對吧！",q:"先點左邊的名稱，再點右邊正確的特徵：",pairs:[["夏至","白天最長、中午影子最短"],["冬至","白天最短、中午影子最長"],["春分、秋分","白天和夜晚長度接近"],["每天正午左右","太陽高度角最大"]],rightOrder:[2,0,3,1],hint:"夏至太陽升得最高，冬至升得最低。",exp:"夏至中午太陽高度角最大、白天最長；冬至相反。春分和秋分晝夜長度接近。"},
+{id:"m20",ch:0,type:"order",typeName:"順序排列",say:"從早上到中午，竿子的影子慢慢變短。請依照影子由長到短排好！",q:"請依影子由長到短，依序點選觀測時間：",items:["上午10點","清晨7點","正午12點","上午9點"],order:[1,3,0,2],hint:"愈接近中午，太陽愈高，影子愈短。",exp:"上午太陽高度角逐漸變大，影子逐漸變短，正午左右影子最短。"},
+{id:"m21",ch:0,type:"choice",typeName:"控制變因",say:"我想比較上午和下午同一時間的影子長度，實驗要怎麼做才公平？",q:"下列哪一種做法最正確？",opts:["上午用長竿、下午用短竿","同一根竿子、同一地點，分別在上午和下午對稱時間測量","上午在操場、下午在樹蔭下測量","隨便看一眼就記錄"],ans:1,hint:"除了時間，其他條件都要保持相同。",exp:"比較影子時，要用同一根竿子、在同一地點測量，只改變時間，結果才公平。"},
+{id:"m22",ch:0,type:"choice",typeName:"情境決策",say:"觀測太陽時眼睛好刺眼！我們應該怎麼安全地研究太陽的位置？",q:"下列哪一種方法最安全？",opts:["直接盯著太陽看","用望遠鏡直視太陽","觀察竿子的影子方向和長度","閉一隻眼看太陽"],ans:2,hint:"影子會告訴我們太陽的位置，不必直視太陽。",exp:"直視太陽會傷害眼睛。觀察影子的方向和長度，就能推測太陽的位置和高度角，安全又準確。"},
+{id:"m23",ch:0,type:"choice",typeName:"圖表判讀",say:"這是同一根竿子一天的影長紀錄，找找看哪個時間影子最短！",q:"根據表格，影子最短的是什麼時候？",visual:'<table><tr><th>時間</th><th>上午8點</th><th>上午10點</th><th>中午12點</th><th>下午4點</th></tr><tr><td>影子長度</td><td>180公分</td><td>95公分</td><td>40公分</td><td>170公分</td></tr></table>',opts:["上午8點","上午10點","中午12點","下午4點"],ans:2,hint:"找數字最小的那一格。",exp:"中午太陽高度角最大，影子最短，只有40公分；清晨和傍晚太陽低，影子較長。"},
+{id:"m24",ch:0,type:"classify",typeName:"分類歸納",say:"上午和下午太陽的位置不一樣，影子的方向也不同。你分得出來嗎？",q:"先點一張卡片，再點它屬於的箱子：",bins:["上午的現象","下午的現象"],items:[{t:"太陽在東南方",b:0},{t:"太陽在西南方",b:1},{t:"影子朝向西北方",b:0},{t:"影子朝向東北方",b:1}],hint:"影子方向和太陽位置相反。",exp:"上午太陽在東南方，影子朝西北；下午太陽在西南方，影子朝東北。"},
+{id:"m25",ch:1,type:"choice",typeName:"實驗觀察判讀",say:"照鏡子時舉起右手，鏡子裡的人好像舉起左手，這是怎麼回事？",q:"平面鏡中的影像有什麼特性？",opts:["上下顛倒","左右相反","會變得模糊","影像比本人大很多"],ans:1,hint:"想想鏡子裡的自己和真實的自己有什麼不同。",exp:"平面鏡利用光的反射成像，影像大小和物體相同，但左右方向相反。"},
+{id:"m26",ch:1,type:"classify",typeName:"分類歸納",say:"光的反射和折射常常搞混，來挑戰分類大考驗！",q:"先點一張卡片，再點它屬於的箱子：",bins:["光的反射","光的折射"],items:[{t:"汽車後照鏡照出後方車輛",b:0},{t:"游泳池底看起來比較淺",b:1},{t:"月亮在湖面形成倒影",b:0},{t:"光通過眼鏡鏡片改變方向",b:1}],hint:"碰到表面彈回來是反射；進入另一種介質偏折是折射。",exp:"後照鏡和水面倒影是反射；池底變淺和鏡片改變光的方向是折射。"},
+{id:"m27",ch:1,type:"match",typeName:"配對題",say:"把這些光學用品和它們利用的原理配成一對！",q:"先點左邊的用品，再點右邊正確的原理：",pairs:[["三稜鏡","把陽光分散成色光"],["平面鏡","光的反射成像"],["放大鏡（凸透鏡）","光的折射使物體放大"],["太陽能板","光能轉換成電能"]],rightOrder:[1,3,0,2],hint:"三稜鏡能把白光分開成彩虹色。",exp:"三稜鏡分散色光，平面鏡靠反射，凸透鏡靠折射放大，太陽能板把光能變成電能。"},
+{id:"m28",ch:1,type:"order",typeName:"步驟排序",say:"彩虹是怎麼形成的呢？把陽光進入小水滴的過程排好順序！",q:"請依先後順序，依序點選：",items:["色光分散，形成彩虹","陽光照進空氣中的小水滴","光在水滴內反射","光離開水滴時再次折射"],order:[1,2,3,0],hint:"先進入水滴，經過反射和折射後才出來。",exp:"陽光進入小水滴時折射，在水滴內反射，離開時再折射，不同色光分散開來形成彩虹。"},
+{id:"m29",ch:1,type:"choice",typeName:"實驗觀察判讀",say:"手電筒照在紙板上，紙板後面出現黑黑的影子。為什麼會有影子？",q:"影子形成的主要原因是什麼？",opts:["光被不透光物體擋住","空氣把光吸走了","物體自己發出黑色光","光跑得太慢"],ans:0,hint:"想想光是沿直線前進的。",exp:"光沿直線前進，遇到不透光物體被擋住，物體後方照不到光的區域就形成影子。"},
+{id:"m30",ch:1,type:"classify",typeName:"分類歸納",say:"有些材料讓光通過，有些卻把光擋住。幫我分分類！",q:"先點一張卡片，再點它屬於的箱子：",bins:["容易透光","不容易透光"],items:[{t:"透明玻璃",b:0},{t:"木板",b:1},{t:"透明塑膠片",b:0},{t:"鐵板",b:1}],hint:"想想哪些材料能讓你看見後面的東西。",exp:"玻璃和透明塑膠片能讓光通過；木板和鐵板不透光，會形成明顯的影子。"},
+{id:"m31",ch:1,type:"choice",typeName:"控制變因",say:"我們在三張紙板上打洞，用手電筒照，什麼時候光能穿過三個洞？",q:"這個實驗可以證明什麼？",opts:["光會轉彎繞過紙板","光沿直線前進，三個洞排成一直線時光才能通過","光只在晚上前進","紙板會自己發光"],ans:1,hint:"洞沒有對齊時，光就被紙板擋住了。",exp:"三個洞排成一直線時光才能穿過，證明光是沿直線前進的。"},
+{id:"m32",ch:1,type:"choice",typeName:"圖表判讀",say:"用手電筒照不同材料，記錄影子的深淺。你能判讀結果嗎？",q:"根據表格，哪一種材料最不透光？",visual:'<table><tr><th>材料</th><th>玻璃紙</th><th>描圖紙</th><th>厚紙板</th></tr><tr><td>影子</td><td>幾乎沒有</td><td>淡淡的</td><td>又黑又清楚</td></tr></table>',opts:["玻璃紙","描圖紙","厚紙板","三種都一樣"],ans:2,hint:"影子愈黑，表示擋住的光愈多。",exp:"厚紙板幾乎不透光，影子又黑又清楚；玻璃紙透光最多，幾乎沒有影子。"},
+{id:"m33",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"葉子上有細細的葉脈，你知道葉脈有什麼工作嗎？",q:"葉脈的主要功能是什麼？",opts:["吸收土壤中的水分","輸送水分和養分，並支撐葉片","讓葉子變得比較漂亮","吸引昆蟲來採蜜"],ans:1,hint:"葉脈就像葉子裡的道路。",exp:"葉脈負責把莖送來的水分送到葉片各處，也把光合作用製造的養分運走，同時支撐葉片。"},
+{id:"m34",ch:2,type:"classify",typeName:"分類歸納",say:"根和葉的工作完全不同，來把這些功能分到正確的器官！",q:"先點一張卡片，再點它屬於的箱子：",bins:["根的功能","葉的功能"],items:[{t:"吸收土壤中的水分",b:0},{t:"行光合作用製造養分",b:1},{t:"固定植物不被風吹倒",b:0},{t:"蒸散水分幫助降溫",b:1}],hint:"根在土裡喝水，葉在陽光下做菜。",exp:"根負責吸收水分和固定植物；葉負責光合作用和蒸散水分。"},
+{id:"m35",ch:2,type:"match",typeName:"配對題",say:"有些植物的器官變了形狀來儲存養分或水分，你認得出來嗎？",q:"先點左邊的植物，再點右邊正確的說明：",pairs:[["馬鈴薯","塊莖，上面有芽眼"],["甘藷","塊根，沒有芽"],["洋蔥","鱗莖，一層一層包起來"],["仙人掌","肉質莖儲存水分"]],rightOrder:[1,2,3,0],hint:"有芽的是莖，沒有芽的是根。",exp:"馬鈴薯是塊莖、甘藷是塊根、洋蔥是鱗莖，仙人掌用肥厚的肉質莖儲存水分適應乾燥環境。"},
+{id:"m36",ch:2,type:"order",typeName:"順序排列",say:"一顆綠豆種子是怎麼長成小苗的呢？把發芽過程排好順序！",q:"請依先後順序，依序點選：",items:["胚芽向上長出地面","種子吸收水分膨脹","長出真葉開始光合作用","胚根先向下長出"],order:[1,3,0,2],hint:"種子先喝水，根先出來找水。",exp:"種子吸水後，胚根先長出吸收水分，接著胚芽向上生長，長出真葉後就能行光合作用。"},
+{id:"m37",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"把芹菜放進紅色水裡，過一陣子莖裡的細管變紅了！這證明什麼？",q:"這個實驗主要證明了什麼？",opts:["芹菜喜歡紅色","莖可以輸送水分到葉子","水會自己變色","葉子會製造紅色素"],ans:1,hint:"紅色水是沿著莖往上跑的。",exp:"紅色水沿著莖內的維管束向上輸送到葉子，證明莖有輸送水分的功能。"},
+{id:"m38",ch:2,type:"classify",typeName:"分類歸納",say:"植物會用特別的構造適應環境。哪些是適應乾燥，哪些是適應水生呢？",q:"先點一張卡片，再點它屬於的箱子：",bins:["適應乾燥環境","適應水生環境"],items:[{t:"仙人掌肥厚的莖儲水",b:0},{t:"布袋蓮膨大的葉柄幫助浮水",b:1},{t:"蘆薈厚葉儲存水分",b:0},{t:"睡蓮葉片平平浮在水面",b:1}],hint:"儲水是為了對抗乾旱；浮在水面是水生植物的本領。",exp:"仙人掌和蘆薈用肥厚器官儲水適應乾燥；布袋蓮和睡蓮靠浮力構造生活在水面上。"},
+{id:"m39",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"用透明塑膠袋套住葉子，過一陣子袋內出現小水珠。水珠從哪裡來？",q:"袋內小水珠最主要來自什麼現象？",opts:["葉子蒸散出的水分凝結","塑膠袋自己漏水","空氣變成了水","根把水噴出來"],ans:0,hint:"葉子會把水分散發到空氣中。",exp:"植物根部吸收的水分，一部分會從葉片蒸散到空氣中，遇到塑膠袋凝結成小水珠。"},
+{id:"m40",ch:2,type:"choice",typeName:"控制變因",say:"我想研究肥料對植物生長的影響，怎麼做才公平？",q:"下列哪一個實驗設計最正確？",opts:["施肥的放陽光下，不施肥的放暗處","兩盆相同植物，光線、水量、土壤相同，只有施肥與否不同","施肥的用大盆，不施肥的用小盆","只種一盆施肥的就好"],ans:1,hint:"只改變肥料，其他條件全部相同。",exp:"研究肥料的影響時，只改變施肥與否，植物大小、光線、水量和土壤都要相同。"},
+{id:"m41",ch:3,type:"choice",typeName:"實驗觀察判讀",say:"解剖花朵時，雄蕊頂端有黃黃的粉末。你知道那是什麼嗎？",q:"雄蕊花藥產生的黃色粉末是什麼？",opts:["花蜜","花粉","種子","果汁"],ans:1,hint:"蜜蜂身上常沾滿這種粉末。",exp:"雄蕊的花藥負責產生花粉，花粉落到雌蕊柱頭上完成授粉，之後才能受精結果。"},
+{id:"m42",ch:3,type:"classify",typeName:"分類歸納",say:"有些花靠風傳粉，有些靠昆蟲。它們的特徵很不一樣喔！",q:"先點一張卡片，再點它屬於的箱子：",bins:["風媒花的特徵","蟲媒花的特徵"],items:[{t:"花粉量多又輕",b:0},{t:"花朵鮮豔有花蜜",b:1},{t:"柱頭像羽毛容易接花粉",b:0},{t:"散發香味吸引昆蟲",b:1}],hint:"靠風的不需要打扮漂亮；靠昆蟲的要用顏色和香味招攬客人。",exp:"風媒花花粉多而輕、柱頭羽毛狀；蟲媒花顏色鮮豔、有香味和花蜜吸引昆蟲傳粉。"},
+{id:"m43",ch:3,type:"match",typeName:"配對題",say:"種子旅行的方式五花八門，再來配對一組新的乘客！",q:"先點左邊的種子，再點右邊正確的傳播方式：",pairs:[["大花咸豐草種子","倒鉤勾住動物毛皮"],["楓香的翅果","靠風力旋轉飄送"],["海漂豆","靠海水漂送到遠方"],["非洲鳳仙花種子","果實裂開彈射出去"]],rightOrder:[1,3,0,2],hint:"有翅膀的靠風，有倒鉤的靠動物。",exp:"種子靠動物、風、水或彈射傳播到新地方，避免和母株擠在一起競爭陽光和養分。"},
+{id:"m44",ch:3,type:"choice",typeName:"情境決策",say:"農夫想種出和母株一模一樣的甘藷，他應該用什麼方法？",q:"下列哪一種方法最適合？",opts:["用甘藷種子播種","用甘藷藤扦插繁殖","等風把種子吹來","把甘藷切碎撒在土裡"],ans:1,hint:"用莖繁殖長出的新植物和母株特徵相同。",exp:"扦插屬於營養繁殖，長出的新植物和母株幾乎一模一樣，農夫常用來保留優良品種。"},
+{id:"m45",ch:3,type:"classify",typeName:"分類歸納",say:"植物繁殖有兩大門派：用種子和用身體的一部分。你分得出來嗎？",q:"先點一張卡片，再點它屬於的箱子：",bins:["用種子繁殖","用根、莖、葉繁殖"],items:[{t:"番茄種子播種",b:0},{t:"草莓走莖長出小苗",b:1},{t:"甘藷藤扦插",b:1},{t:"木瓜種子發芽",b:0}],hint:"走莖和扦插都沒有用到種子。",exp:"番茄、木瓜用種子繁殖；草莓用走莖、甘藷用藤扦插，屬於營養繁殖。"},
+{id:"m46",ch:3,type:"choice",typeName:"情境決策",say:"如果蜜蜂大量減少，果園裡的果樹會發生什麼事？",q:"下列哪一個影響最可能發生？",opts:["果實變得更多更大","授粉不足，結果數量減少","果樹立刻枯死","花朵變得更鮮豔"],ans:1,hint:"許多果樹需要昆蟲幫忙傳粉才能結果。",exp:"蜜蜂是重要的傳粉者，數量減少會使授粉不足，果樹結果量下降，所以要保護傳粉昆蟲。"},
+{id:"m47",ch:3,type:"order",typeName:"順序排列",say:"一顆種子從母株出發，要經歷哪些階段才能長成開花植物？",q:"請依先後順序，依序點選：",items:["種子吸收水分開始發芽","種子被傳播到新地方","植株長大開花結果","幼苗長出根和葉"],order:[1,0,3,2],hint:"先旅行到新家，再發芽生長。",exp:"種子先傳播到新地方，吸水發芽長成幼苗，長大後開花結果，完成植物的生活史。"},
+{id:"m48",ch:3,type:"choice",typeName:"易混淆觀念比較",say:"果實和種子常常搞混！我們吃的蘋果，裡面一顆顆的是什麼？",q:"關於果實和種子，下列哪一個說法正確？",opts:["果實由胚珠發育，種子由子房發育","果實由子房發育，種子由胚珠發育","果實和種子是同一個東西","所有果實都沒有種子"],ans:1,hint:"受精後，子房變成果實，胚珠變成種子。",exp:"受精後子房發育成果實，胚珠發育成種子。蘋果是果實，裡面的籽才是種子。"}
+);
+QUESTIONS.final.push(
+{id:"f17",ch:0,type:"choice",typeName:"實驗觀察判讀",say:"在水裡一直加食鹽攪拌，後來鹽沉在杯底不再消失了。發生什麼事？",q:"食鹽不再溶解、沉在杯底，表示什麼？",opts:["水溶液已經飽和","食鹽變質了","水太多了","攪拌得太用力"],ans:0,hint:"水能溶解的量有上限。",exp:"在固定水量和溫度下，能溶解的食鹽有上限，達到飽和後再加的食鹽就無法溶解而沉澱。"},
+{id:"f18",ch:0,type:"classify",typeName:"分類歸納",say:"想讓砂糖快點溶解，有哪些好方法？哪些方法沒幫助呢？",q:"先點一張卡片，再點它屬於的箱子：",bins:["有助加快溶解","較不利溶解"],items:[{t:"用湯匙攪拌",b:0},{t:"把糖磨成細粉",b:0},{t:"用溫水沖泡",b:0},{t:"放進冰水靜置不攪拌",b:1}],hint:"攪拌、加熱、顆粒變小通常都能加快溶解。",exp:"攪拌、提高水溫、把顆粒磨細都能加快溶解；冰水靜置則溶解得很慢。"},
+{id:"f19",ch:0,type:"match",typeName:"配對題",say:"溶解實驗裡有幾個重要名詞，幫它們找到正確的說明！",q:"先點左邊的名詞，再點右邊正確的說明：",pairs:[["溶質","被溶解的物質，如食鹽"],["溶劑","溶解其他物質的液體，如水"],["水溶液","溶質溶解在水中形成的混合物"],["飽和溶液","不能再溶解更多溶質的溶液"]],rightOrder:[2,0,3,1],hint:"食鹽是溶質，水是溶劑。",exp:"溶質溶解在溶劑中形成溶液；水溶液就是以水為溶劑的溶液，飽和後不能再溶解更多溶質。"},
+{id:"f20",ch:0,type:"order",typeName:"步驟排序",say:"做溶解實驗要有條理。把配製食鹽水的步驟排好順序！",q:"請依先後順序，依序點選：",items:["用湯匙攪拌","量取固定量的水倒入燒杯","觀察食鹽是否完全溶解並記錄","加入固定量的食鹽"],order:[1,3,0,2],hint:"先量水，再加鹽、攪拌、觀察。",exp:"實驗步驟：量水、加食鹽、攪拌、觀察記錄。固定水量和鹽量，比較結果才公平。"},
+{id:"f21",ch:0,type:"choice",typeName:"圖表判讀",say:"我在不同水溫下測量砂糖溶解完的時間，結果如下表。",q:"根據表格，可以得到什麼結論？",visual:'<table><tr><th>水溫</th><th>10°C</th><th>30°C</th><th>50°C</th></tr><tr><td>溶解時間</td><td>90秒</td><td>55秒</td><td>30秒</td></tr></table>',opts:["水溫愈高，溶解愈慢","水溫愈高，溶解愈快","水溫和溶解快慢無關","50°C時完全不能溶解"],ans:1,hint:"比較水溫和時間的變化方向。",exp:"水溫愈高，砂糖溶解所需時間愈短，表示溶解愈快。"},
+{id:"f22",ch:0,type:"choice",typeName:"情境決策",say:"沙子和食鹽混在一起了！我們要怎麼把食鹽單獨拿回來？",q:"下列哪一個方法最正確？",opts:["加水溶解、過濾掉沙子，再蒸發水分取鹽","用磁鐵吸出食鹽","直接用手一顆顆挑","加油讓食鹽浮起來"],ans:0,hint:"食鹽能溶解，沙子不能；蒸發能取回溶解的鹽。",exp:"加水後食鹽溶解、沙子不溶解，過濾除去沙子，再加熱蒸發水分，就能取回食鹽（加熱需大人陪同）。"},
+{id:"f23",ch:0,type:"classify",typeName:"分類歸納",say:"分離混合物的方法有好幾種，過濾和蒸發各適合什麼情況？",q:"先點一張卡片，再點它屬於的箱子：",bins:["用過濾分離","用蒸發分離"],items:[{t:"沙子與水",b:0},{t:"食鹽水取回食鹽",b:1},{t:"茶葉與茶水",b:0},{t:"砂糖水取回砂糖",b:1}],hint:"不能溶解的顆粒用過濾；已溶解的物質用蒸發。",exp:"沙子、茶葉不能溶解，可用過濾分離；溶解在水中的食鹽和砂糖，要用蒸發水分的方法取回。"},
+{id:"f24",ch:0,type:"choice",typeName:"控制變因",say:"我想研究顆粒大小對溶解快慢的影響，怎麼做才公平？",q:"下列哪一個設計最正確？",opts:["細糖用熱水，粗糖用冷水","相同重量的細糖和粗糖，水量、水溫、攪拌相同","細糖放很多，粗糖放很少","只測細糖就下結論"],ans:1,hint:"只改變顆粒大小，其他條件相同。",exp:"研究顆粒大小時，只改變顆粒粗細，糖量、水量、水溫和攪拌方式都要相同。"},
+{id:"f25",ch:1,type:"choice",typeName:"實驗觀察判讀",say:"紫色高麗菜汁滴進檸檬汁裡，顏色變成了粉紅色！這表示什麼？",q:"紫色高麗菜汁遇到酸性溶液時，顏色會變成什麼？",opts:["粉紅色或紅色","藍綠色","完全不變色","變成黑色"],ans:0,hint:"檸檬汁是酸性的，記住它變出的顏色。",exp:"紫色高麗菜汁是酸鹼指示劑：遇酸變粉紅或紅色，遇中性維持紫色，遇鹼變藍色或藍綠色。"},
+{id:"f26",ch:1,type:"classify",typeName:"分類歸納",say:"生活中的酸鹼物質到處都是，來挑戰分類！",q:"先點一張卡片，再點它屬於的箱子：",bins:["酸性物質","鹼性物質"],items:[{t:"檸檬汁",b:0},{t:"食用醋",b:0},{t:"肥皂水",b:1},{t:"石灰水",b:1}],hint:"酸酸的是酸性；滑滑的肥皂水是鹼性。",exp:"檸檬汁和醋是酸性；肥皂水和石灰水是鹼性。使用時都要小心，不要碰到眼睛。"},
+{id:"f27",ch:1,type:"match",typeName:"配對題",say:"指示劑遇到酸鹼會變色，把變化配成一對吧！",q:"先點左邊的情況，再點右邊正確的顏色變化：",pairs:[["藍色石蕊試紙遇到酸","變成紅色"],["紅色石蕊試紙遇到鹼","變成藍色"],["紫色高麗菜汁遇到酸","變成粉紅色"],["紫色高麗菜汁遇到鹼","變成藍綠色"]],rightOrder:[2,3,0,1],hint:"石蕊試紙：藍遇酸變紅，紅遇鹼變藍。",exp:"酸使藍色石蕊試紙變紅，鹼使紅色石蕊試紙變藍；紫色高麗菜汁遇酸粉紅、遇鹼藍綠。"},
+{id:"f28",ch:1,type:"order",typeName:"步驟排序",say:"檢測不明液體要安全第一。把正確的檢測步驟排好順序！",q:"請依先後順序，依序點選：",items:["觀察顏色變化並記錄","戴好護目鏡，準備指示劑","清理桌面並洗手","取少量液體，滴入指示劑"],order:[1,3,0,2],hint:"先做好防護，最後要清理洗手。",exp:"檢測不明液體：先戴護目鏡，取少量滴入指示劑，觀察記錄，最後清理並洗手。絕對不能品嚐。"},
+{id:"f29",ch:1,type:"choice",typeName:"實驗觀察判讀",say:"把醋倒進小蘇打粉裡，冒出好多泡泡！這是什麼現象？",q:"醋和小蘇打混合冒泡，主要是因為什麼？",opts:["產生了二氧化碳氣體","醋把小蘇打煮沸了","小蘇打變成了水","空氣被壓出來而已"],ans:0,hint:"酸和鹼相遇會發生反應，產生氣體。",exp:"酸性的醋和鹼性的小蘇打反應，產生二氧化碳氣體形成泡泡，酸鹼性也互相減弱。"},
+{id:"f30",ch:1,type:"classify",typeName:"分類歸納",say:"哪些水溶液能導電，哪些不能？這關係到用電安全喔！",q:"先點一張卡片，再點它屬於的箱子：",bins:["容易導電","不容易導電"],items:[{t:"食鹽水",b:0},{t:"砂糖水",b:1},{t:"小蘇打水",b:0},{t:"純水",b:1}],hint:"酸、鹼、鹽的水溶液通常能導電。",exp:"食鹽水和小蘇打水能導電；砂糖水和純水幾乎不導電。但日常用水含有雜質會導電，手濕時不可碰電器。"},
+{id:"f31",ch:1,type:"choice",typeName:"情境決策",say:"洗完手手還濕濕的，弟弟想去拔插頭。你應該怎麼做？",q:"下列哪一個做法最安全？",opts:["讓他拔，動作快一點就好","先把手擦乾，再由大人處理插頭","用濕毛巾包著插頭拔","站在水裡拔比較穩"],ans:1,hint:"水會導電，濕手碰電器非常危險。",exp:"日常用水能導電，手濕時碰插頭可能觸電。要先擦乾手，並請大人處理電器。"},
+{id:"f32",ch:1,type:"choice",typeName:"圖表判讀",say:"三杯液體用石蕊試紙檢測，結果如下表。哪一杯是鹼性？",q:"根據表格，鹼性的是哪一杯？",visual:'<table><tr><th>液體</th><th>甲</th><th>乙</th><th>丙</th></tr><tr><td>藍色試紙</td><td>變紅</td><td>不變色</td><td>不變色</td></tr><tr><td>紅色試紙</td><td>不變色</td><td>變藍</td><td>不變色</td></tr></table>',opts:["甲杯","乙杯","丙杯","三杯都是鹼性"],ans:1,hint:"鹼性會使紅色石蕊試紙變藍。",exp:"甲使藍色試紙變紅，是酸性；乙使紅色試紙變藍，是鹼性；丙都不變色，接近中性。"},
+{id:"f33",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"用彈簧秤吊起文具盒，指針停在200公克的位置。這表示什麼？",q:"彈簧秤的讀數200公克代表什麼？",opts:["文具盒的長度","文具盒受到的重力大小約為200公克重","文具盒的溫度","彈簧的重量"],ans:1,hint:"彈簧秤是測量力的工具。",exp:"彈簧秤利用彈簧伸長量測量力的大小，讀數表示文具盒受到地球重力的大小。"},
+{id:"f34",ch:2,type:"classify",typeName:"分類歸納",say:"力有推也有拉，來把生活中的例子分分類！",q:"先點一張卡片，再點它屬於的箱子：",bins:["推力","拉力"],items:[{t:"推開教室的門",b:0},{t:"拉著行李箱走",b:1},{t:"推購物車前進",b:0},{t:"拔河時拉繩子",b:1}],hint:"把物體推離自己是推力，拉向自己是拉力。",exp:"推門、推購物車是推力；拉行李箱、拔河拉繩是拉力。推和拉都能改變物體的運動狀態。"},
+{id:"f35",ch:2,type:"match",typeName:"配對題",say:"力的種類很多，把例子和力的名稱配成一對！",q:"先點左邊的例子，再點右邊正確的力：",pairs:[["蘋果從樹上掉下","重力"],["磁鐵吸住鐵釘","磁力"],["橡皮筋被拉長後回彈","彈力"],["腳踏車煞車停下","摩擦力"]],rightOrder:[1,3,0,2],hint:"地球的吸引力是重力，煞車靠摩擦力。",exp:"蘋果掉落是重力，磁鐵吸引是磁力，橡皮筋回彈是彈力，煞車停下靠摩擦力。"},
+{id:"f36",ch:2,type:"order",typeName:"步驟排序",say:"用彈簧測量砝碼時，步驟要正確，讀數才準確！",q:"請依先後順序，依序點選：",items:["等彈簧靜止不晃動","把砝碼掛上彈簧","記錄數據並比較規律","眼睛平視讀取長度"],order:[1,0,3,2],hint:"先掛砝碼，等靜止再讀數。",exp:"掛上砝碼後等彈簧靜止，眼睛平視讀取長度，再記錄比較，才能找出伸長的規律。"},
+{id:"f37",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"拔河時兩隊僵持不下，繩子一動也不動。這表示什麼？",q:"繩子靜止不動時，兩邊的拉力有什麼關係？",opts:["左邊的力比較大","右邊的力比較大","兩邊拉力大小相等、方向相反，互相平衡","完全沒有力作用"],ans:2,hint:"物體靜止時，受到的力互相抵消。",exp:"兩力大小相等、方向相反、作用在同一直線上時會互相平衡，物體保持靜止。"},
+{id:"f38",ch:2,type:"choice",typeName:"實驗觀察判讀",say:"把兩塊磁鐵的同極靠在一起，它們竟然互相推開了！",q:"磁鐵同極相靠近時會發生什麼事？",opts:["互相吸引","互相排斥","完全沒反應","磁力消失"],ans:1,hint:"記住口訣：同極相斥，異極相吸。",exp:"磁鐵同極相斥、異極相吸，這是隔空作用的磁力，不需要接觸就能產生。"},
+{id:"f39",ch:2,type:"choice",typeName:"圖表判讀",say:"另一條彈簧的實驗紀錄如下，你能推測規律嗎？",q:"照規律，掛90公克砝碼時彈簧長度約是多少？（在彈性限度內）",visual:'<table><tr><th>砝碼重量</th><th>0公克</th><th>30公克</th><th>60公克</th><th>90公克</th></tr><tr><td>彈簧長度</td><td>8公分</td><td>11公分</td><td>14公分</td><td>？</td></tr></table>',opts:["15公分","17公分","20公分","14公分"],ans:1,hint:"每多掛30公克，彈簧多伸長3公分。",exp:"每增加30公克伸長3公分，所以90公克時長度約為8＋9＝17公分。"},
+{id:"f40",ch:2,type:"classify",typeName:"分類歸納",say:"力可以改變形狀，也可以改變運動狀態。你分得出來嗎？",q:"先點一張卡片，再點它屬於的箱子：",bins:["形狀改變","運動狀態改變"],items:[{t:"用手捏扁黏土",b:0},{t:"踢足球改變球的方向",b:1},{t:"把橡皮筋拉長",b:0},{t:"煞車讓腳踏車停下",b:1}],hint:"捏黏土和拉橡皮筋改變的是外形。",exp:"力能改變物體形狀（捏黏土、拉橡皮筋），也能改變運動狀態（改變方向、讓物體停下）。"},
+{id:"f41",ch:3,type:"choice",typeName:"情境決策",say:"搬重櫃子好費力！有什麼方法可以減少摩擦力、輕鬆移動？",q:"下列哪一種方法可以減少摩擦力？",opts:["在櫃子底下墊砂紙","在櫃子底下裝輪子","把地板弄得更粗糙","用力往下壓櫃子"],ans:1,hint:"滾動比滑動的摩擦力小很多。",exp:"裝上輪子把滑動變成滾動，能大幅減少摩擦力；塗潤滑油也能減少摩擦。"},
+{id:"f42",ch:3,type:"classify",typeName:"分類歸納",say:"有時候要增加摩擦力，有時候要減少。來分分類吧！",q:"先點一張卡片，再點它屬於的箱子：",bins:["增加摩擦力","減少摩擦力"],items:[{t:"鞋底做凹凸紋路",b:0},{t:"行李箱裝滑輪",b:1},{t:"在門鉸鏈滴潤滑油",b:1},{t:"樓梯貼防滑條",b:0}],hint:"變粗糙是增加，變光滑或用輪子是減少。",exp:"鞋底紋路和防滑條增加摩擦力防止滑倒；滑輪和潤滑油減少摩擦力讓移動更省力。"},
+{id:"f43",ch:3,type:"match",typeName:"配對題",say:"摩擦力在生活中無所不在，把情境和摩擦力的作用配成一對！",q:"先點左邊的情境，再點右邊正確的說明：",pairs:[["走路不會滑倒","鞋底摩擦力幫助前進"],["用鉛筆寫字","筆尖摩擦留下字跡"],["溜冰鞋滑行","輪子減少摩擦力"],["煞車停車","摩擦力讓車子停下"]],rightOrder:[2,0,3,1],hint:"沒有摩擦力，我們連走路都做不到。",exp:"摩擦力幫助走路、寫字和煞車；溜冰鞋用輪子減少摩擦，讓滑行更順暢。"},
+{id:"f44",ch:3,type:"order",typeName:"步驟排序",say:"要公平比較兩台玩具車的速度，實驗步驟要正確！",q:"請依先後順序，依序點選：",items:["記錄兩台車的時間並比較","量出相同的比賽距離","讓兩台車從同一起點出發並計時","準備相同的跑道"],order:[3,1,2,0],hint:"先準備跑道和距離，再出發計時。",exp:"比較速度要固定距離：準備相同跑道、量好距離、同起點出發計時、記錄比較，時間短的較快。"},
+{id:"f45",ch:3,type:"choice",typeName:"圖表判讀",say:"三隻動物在10秒內跑的距離如下表，誰跑得最快？",q:"根據表格，速度最快的是誰？",visual:'<table><tr><th>動物</th><th>兔子</th><th>烏龜</th><th>小狗</th></tr><tr><td>10秒跑的距離</td><td>80公尺</td><td>5公尺</td><td>95公尺</td></tr></table>',opts:["兔子","烏龜","小狗","一樣快"],ans:2,hint:"相同時間內，跑得愈遠愈快。",exp:"相同時間比距離，距離愈遠速度愈快。小狗10秒跑95公尺，最快。"},
+{id:"f46",ch:3,type:"choice",typeName:"實驗觀察判讀",say:"在地板上滾出的球，滾一滾就慢慢停下來了。為什麼？",q:"球最後停下來，主要是受到什麼力的影響？",opts:["摩擦力使球減速","重力把球拉住","磁力吸住球","空氣把球推回去"],ans:0,hint:"球和地面接觸的地方有摩擦力。",exp:"球滾動時受到地面摩擦力，速度逐漸變慢最後停下。地面愈粗糙，停得愈快。"},
+{id:"f47",ch:3,type:"classify",typeName:"分類歸納",say:"比較快慢有兩種方法，你知道什麼時候用哪一種嗎？",q:"先點一張卡片，再點它屬於的箱子：",bins:["相同距離比時間","相同時間比距離"],items:[{t:"跑完60公尺，誰花的秒數少",b:0},{t:"10秒內，誰跑得比較遠",b:1},{t:"游泳25公尺，誰先到終點",b:0},{t:"1分鐘內，誰騎得比較遠",b:1}],hint:"距離固定就比時間，時間固定就比距離。",exp:"比較快慢：相同距離比時間，時間少較快；相同時間比距離，距離遠較快。"},
+{id:"f48",ch:3,type:"choice",typeName:"控制變因",say:"我想研究斜坡高度對小車滑行距離的影響，怎麼做才公平？",q:"下列哪一個設計最正確？",opts:["高斜坡用大車，低斜坡用小車","同一台小車、同一種地面，只改變斜坡高度","高斜坡在磁磚上，低斜坡在地毯上","隨便滑一次就下結論"],ans:1,hint:"只改變斜坡高度，其他條件相同。",exp:"研究斜坡高度時，只改變高度，小車和地面材質保持相同，測量滑行距離才能公平比較。"}
+);
 var REVIEWS={
 midterm:["第1單元 太陽與光：太陽東升西落，經過南方；中午高度角最大、影子最短。夏至白天最長，冬至最短。","光斜射進入不同介質會折射（筷子彎折、池底變淺）；鏡子成像和水面倒影是反射。","陽光由不同色光組成，雨後小水滴讓陽光折射、反射形成彩虹；太陽能可轉換成電能、熱能。","第2單元 植物世界：根吸水固定、莖輸送支撐、葉行光合作用與蒸散；馬鈴薯是塊莖，甘藷是塊根。","光合作用需要陽光、水和二氧化碳，製造養分並釋放氧氣；實驗一次只改變一個變因。","開花→授粉→受精→結果；種子靠風、水、動物或彈射傳播；植物也能用根、莖、葉繁殖。"],
 final:["第3單元 水溶液：溶解前後重量不變；食鹽、砂糖可溶解，沙子、油不能。蒸發結晶可取回溶解的物質。","酸性使藍色石蕊試紙變紅，鹼性使紅色石蕊試紙變藍；紫色高麗菜汁也是酸鹼指示劑，不明液體不可品嚐。","食鹽水能導電，純水、砂糖水幾乎不導電；手濕時不可碰電器。","第4單元 力與運動：重量來自地球重力；彈性限度內施力愈大，彈簧伸長愈多，超過限度會變形。","接觸力要碰到才作用（推力、摩擦力），非接觸力隔空作用（重力、磁力）。","接觸面愈粗糙摩擦力愈大；相同距離時間愈少愈快，相同時間距離愈遠愈快；力可改變形狀與運動狀態。"]};
 
 var KEY="science5-nanyi-v1";
-function freshState(){return{idx:0,hearts:8,wrong:[],badges:[],phase:"quiz",reviewQueue:[],reviewIdx:0,done:false,started:false};}
-var store={name:"",midterm:freshState(),final:freshState()};
+function freshState(){return{idx:0,hearts:8,wrong:[],badges:[],phase:"quiz",reviewQueue:[],reviewIdx:0,done:false,started:false,deck:[]};}
+function shuffleArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function makeDeck(m,prev){var deck=[];for(var ch=0;ch<4;ch++){var pool=QUESTIONS[m].filter(function(q){return q.ch===ch;});var fresh=shuffleArr(pool.filter(function(q){return prev.indexOf(q.id)<0;}));var reused=shuffleArr(pool.filter(function(q){return prev.indexOf(q.id)>=0;}));var pick=fresh.concat(reused).slice(0,4);pick.forEach(function(q){deck.push(q.id);});}return deck;}
+var store={name:"",midterm:freshState(),final:freshState(),prev:{midterm:[],final:[]}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.midterm&&p.final)store=p;}}catch(e){}
+if(!store.prev)store.prev={midterm:[],final:[]};
+["midterm","final"].forEach(function(m){if(!store[m].deck)store[m].deck=[];if(!store.prev[m])store.prev[m]=[];});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 var mode=null,cur=null,answered=false,sel={};
 function $(id){return document.getElementById(id);}
@@ -476,13 +549,15 @@ function startMode(m){mode=m;
  if(!store.name){store.name=$("nameInput").value.trim()||"小小科學家";$("nameInput").value=store.name;}
  var s=store[m];
  if(s.done){showResult();return;}
+ var validDeck=s.deck&&s.deck.length===16&&s.deck.every(function(id){return QUESTIONS[m].some(function(q){return q.id===id;});});
+ if(!s.started||!validDeck){s.deck=makeDeck(m,store.prev[m]||[]);store.prev[m]=s.deck.slice();}
  s.started=true;save();
  $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
  renderQuestion();window.scrollTo(0,0);}
 function currentQ(){var s=store[mode];
  if(s.phase==="review"){var id=s.reviewQueue[s.reviewIdx];
    return QUESTIONS[mode].filter(function(q){return q.id===id;})[0];}
- return QUESTIONS[mode][s.idx];}
+ var qid=s.deck[s.idx];return QUESTIONS[mode].filter(function(q){return q.id===qid;})[0]||QUESTIONS[mode][s.idx];}
 function renderStatus(q){var s=store[mode],ch=CHAPTERS[mode][q.ch];
  $("stWhere").textContent=(s.phase==="review"?"🔧 實驗錯題修復室":ch.title)+"｜"+ch.unit;
  var h="";for(var i=0;i<8;i++)h+=i<s.hearts?"❤️":"🖤";
@@ -515,15 +590,15 @@ function addCheck(judge,ready){checkJudge=judge;checkReady=ready;
  b.id="checkBtn";$("actions").appendChild(b);}
 function buildInteract(q){var box=$("interact");box.innerHTML="";
  if(q.type==="choice"){var wrap=document.createElement("div");wrap.className="opts";
-   q.opts.forEach(function(o,i){
-     var b=btn("ABCD"[i]+"．"+o,"opt",function(){if(answered)return;
+   shuffleArr(q.opts.map(function(o,i){return i;})).forEach(function(i,pos){var o=q.opts[i];
+     var b=btn("ABCD"[pos]+"．"+o,"opt",function(){if(answered)return;
        if(i===q.ans){b.classList.add("right");onCorrect();}
        else{b.classList.add("wrong");b.disabled=true;onWrong();}});
      wrap.appendChild(b);});
    box.appendChild(wrap);}
  else if(q.type==="classify"){sel.assign={};sel.pick=null;
    var chips=document.createElement("div");chips.className="chips";
-   q.items.forEach(function(it,i){
+   shuffleArr(q.items.map(function(it,i){return i;})).forEach(function(i){var it=q.items[i];
      var c=btn(it.t,"chip",function(){if(answered)return;sel.pick=i;
        chips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("sel");});
        c.classList.add("sel");});
@@ -550,7 +625,7 @@ function buildInteract(q){var box=$("interact");box.innerHTML="";
        lc.querySelectorAll(".mitem").forEach(function(x){x.classList.remove("sel");});
        b.classList.add("sel");});
      b.id="ml"+i;lc.appendChild(b);});
-   q.rightOrder.forEach(function(pi){
+   shuffleArr(q.pairs.map(function(pr,i){return i;})).forEach(function(pi){
      var b=btn(q.pairs[pi][1],"mitem",function(){if(answered||sel.left===null||sel.left===undefined)return;
        Object.keys(sel.pair).forEach(function(k){if(sel.pair[k]===pi)delete sel.pair[k];});
        sel.pair[sel.left]=pi;redrawMatch(q);sel.left=null;
@@ -561,7 +636,7 @@ function buildInteract(q){var box=$("interact");box.innerHTML="";
             function(){return Object.keys(sel.pair).length===q.pairs.length;});}
  else if(q.type==="order"){sel.seq=[];
    var list=document.createElement("div");list.className="orderlist";
-   q.items.forEach(function(t,i){
+   shuffleArr(q.items.map(function(t,i){return i;})).forEach(function(i){var t=q.items[i];
      var b=btn(t,"oitem",function(){if(answered||sel.seq.indexOf(i)>=0)return;
        sel.seq.push(i);redrawOrder(q);});
      b.id="oi"+i;list.appendChild(b);});

@@ -176,7 +176,7 @@ button{font-family:inherit;cursor:pointer;min-height:44px}
         <button class="ghostbtn hidden" id="resetFin">重新開始期末考模式</button>
       </section>
     </div>
-    <p class="note">答錯會扣 1 顆愛心，但夥伴會給你分步提示，不會直接公布答案；每題都有草稿區，先列式再作答。<br>答錯過的題目最後要進「數學錯題修復室」重新答對，才能領證書喔！<br><b>新版改為五年級上學期段考複習，舊數學星球的星星不會沿用，進度重新開始。</b></p>
+    <p class="note">答錯會扣 1 顆愛心，但夥伴會給你分步提示，不會直接公布答案；每題都有草稿區，先列式再作答。<br>答錯過的題目最後要進「數學錯題修復室」重新答對，才能領證書喔！<br><b>每次重新整理或重新開始，題目的數字、情境和選項順序都會換新，同一概念練到熟為止！</b><br><b>新版改為五年級上學期段考複習，舊數學星球的星星不會沿用，進度重新開始。</b></p>
   </main>
 
   <main id="game" class="hidden">
@@ -236,239 +236,447 @@ final:[
  {title:"第三章・面積測量隊",npc:"測量員小面",face:"🧑‍🔬",scene:"📐🌳🏕️",badge:"📐",badgeName:"面積測量徽章"},
  {title:"第四章・時間與立體倉庫",npc:"倉庫管理員阿體",face:"🕰️",scene:"⏰📦🧊",badge:"📦",badgeName:"時間立體徽章"}]};
 
-var LINE1='<svg viewBox="0 0 320 190" width="420" role="img" aria-label="週一到週五氣溫折線圖：週一22度、週二24度、週三21度、週四26度、週五25度">'
-+'<text x="160" y="18" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b2450">本週中午氣溫（°C）</text>'
-+'<g stroke="#c9bdf2" stroke-width="1"><line x1="45" y1="40" x2="290" y2="40"/><line x1="45" y1="65" x2="290" y2="65"/><line x1="45" y1="90" x2="290" y2="90"/><line x1="45" y1="115" x2="290" y2="115"/><line x1="45" y1="140" x2="290" y2="140"/></g>'
-+'<g font-size="12" fill="#665f8a" text-anchor="end"><text x="40" y="44">28</text><text x="40" y="69">26</text><text x="40" y="94">24</text><text x="40" y="119">22</text><text x="40" y="144">20</text></g>'
-+'<polyline points="70,115 120,90 170,127.5 220,65 270,77.5" fill="none" stroke="#7c5cff" stroke-width="3.5" stroke-linejoin="round"/>'
-+'<g fill="#f59e0b" stroke="#fff" stroke-width="2"><circle cx="70" cy="115" r="6"/><circle cx="120" cy="90" r="6"/><circle cx="170" cy="127.5" r="6"/><circle cx="220" cy="65" r="6"/><circle cx="270" cy="77.5" r="6"/></g>'
-+'<g font-size="13" font-weight="bold" fill="#2b2450" text-anchor="middle"><text x="70" y="103">22</text><text x="120" y="78">24</text><text x="170" y="115">21</text><text x="220" y="53">26</text><text x="270" y="65">25</text></g>'
-+'<g font-size="14" fill="#2b2450" text-anchor="middle"><text x="70" y="165">週一</text><text x="120" y="165">週二</text><text x="170" y="165">週三</text><text x="220" y="165">週四</text><text x="270" y="165">週五</text></g></svg>';
-var PARA='<svg viewBox="0 0 320 180" width="420" role="img" aria-label="平行四邊形，底12公分，高7公分，斜邊9公分">'
-+'<polygon points="70,135 215,135 255,55 110,55" fill="#d9d0ff" stroke="#7c5cff" stroke-width="3"/>'
-+'<line x1="110" y1="55" x2="110" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
-+'<path d="M110 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
-+'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="128" y="160">底 12 公分</text><text x="72" y="100" fill="#e05252">高 7 公分</text><text x="242" y="100">9 公分</text></g></svg>';
-var TRI='<svg viewBox="0 0 320 180" width="420" role="img" aria-label="三角形，底14公分，高6公分">'
-+'<polygon points="60,135 260,135 140,45" fill="#cdeffd" stroke="#0ea5a4" stroke-width="3"/>'
-+'<line x1="140" y1="45" x2="140" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
-+'<path d="M140 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
-+'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="128" y="160">底 14 公分</text><text x="148" y="95" fill="#e05252">高 6 公分</text></g></svg>';
-var TRAP='<svg viewBox="0 0 320 180" width="420" role="img" aria-label="梯形，上底6公分，下底10公分，高5公分">'
-+'<polygon points="110,50 195,50 235,135 70,135" fill="#ffe9c2" stroke="#f59e0b" stroke-width="3"/>'
-+'<line x1="110" y1="50" x2="110" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
-+'<path d="M110 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
-+'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="112" y="38">上底 6 公分</text><text x="112" y="160">下底 10 公分</text><text x="60" y="98" fill="#e05252">高 5</text></g></svg>';
-var BOX='<svg viewBox="0 0 320 190" width="420" role="img" aria-label="長方體，長5公分，寬4公分，高3公分">'
-+'<polygon points="75,75 120,40 275,40 230,75" fill="#d9d0ff" stroke="#7c5cff" stroke-width="3"/>'
-+'<polygon points="230,75 275,40 275,130 230,165" fill="#b7a6f5" stroke="#7c5cff" stroke-width="3"/>'
-+'<rect x="75" y="75" width="155" height="90" fill="#efeaff" stroke="#7c5cff" stroke-width="3"/>'
-+'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="128" y="185">長 5 公分</text><text x="18" y="125">高 3 公分</text><text x="238" y="32">寬 4 公分</text></g></svg>';
+// === QGEN START ===
+// 參數化出題：相同概念槽位，每次載入／重新開始換數字、情境、圖表與選項順序。
+function rnd(){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}catch(e){return Math.random();}}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sample(a,n){return shuffle(a).slice(0,n);}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function fracStr(n,d){var g=gcd(Math.abs(n),d);n/=g;d/=g;
+ if(d===1)return String(n);
+ if(n>d)return Math.floor(n/d)+"又"+(n%d)+"/"+d;
+ return n+"/"+d;}
+function makeChoice(base,correct,distractors){
+ var seen={},opts=[String(correct)];seen[String(correct)]=1;
+ shuffle(distractors.map(String)).forEach(function(x){
+   if(opts.length<4&&!seen[x]){seen[x]=1;opts.push(x);}});
+ var extra=2;
+ while(opts.length<4){var cand=String(correct)+"（"+extra+"）";extra++;
+   if(!seen[cand]){seen[cand]=1;opts.push(cand);}}
+ opts=shuffle(opts);base.type="choice";base.opts=opts;base.ans=opts.indexOf(String(correct));
+ return base;}
+function lineSVG(temps){
+ var days=["週一","週二","週三","週四","週五"];
+ function Y(t){return Math.round((140-(t-16)*6.25)*10)/10;}
+ var pts=temps.map(function(t,i){return (70+i*50)+","+Y(t);}).join(" ");
+ var s='<svg viewBox="0 0 320 190" width="420" role="img" aria-label="週一到週五氣溫折線圖：'
+   +temps.map(function(t,i){return days[i]+t+"度";}).join("、")+'">'
+  +'<text x="160" y="18" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b2450">本週中午氣溫（°C）</text>'
+  +'<g stroke="#c9bdf2" stroke-width="1">';
+ [20,24,28].forEach(function(t){s+='<line x1="45" y1="'+Y(t)+'" x2="290" y2="'+Y(t)+'"/>';});
+ s+='</g><g font-size="12" fill="#665f8a" text-anchor="end">';
+ [20,24,28].forEach(function(t){s+='<text x="40" y="'+(Y(t)+4)+'">'+t+'</text>';});
+ s+='</g><polyline points="'+pts+'" fill="none" stroke="#7c5cff" stroke-width="3.5" stroke-linejoin="round"/>'
+  +'<g fill="#f59e0b" stroke="#fff" stroke-width="2">';
+ temps.forEach(function(t,i){s+='<circle cx="'+(70+i*50)+'" cy="'+Y(t)+'" r="6"/>';});
+ s+='</g><g font-size="13" font-weight="bold" fill="#2b2450" text-anchor="middle">';
+ temps.forEach(function(t,i){s+='<text x="'+(70+i*50)+'" y="'+(Y(t)-12)+'">'+t+'</text>';});
+ s+='</g><g font-size="14" fill="#2b2450" text-anchor="middle">';
+ days.forEach(function(d,i){s+='<text x="'+(70+i*50)+'" y="165">'+d+'</text>';});
+ return s+"</g></svg>";}
+function paraSVG(base,h,slant){
+ return '<svg viewBox="0 0 320 180" width="420" role="img" aria-label="平行四邊形，底'+base+'公分，高'+h+'公分，斜邊'+slant+'公分">'
+ +'<polygon points="70,135 215,135 255,55 110,55" fill="#d9d0ff" stroke="#7c5cff" stroke-width="3"/>'
+ +'<line x1="110" y1="55" x2="110" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
+ +'<path d="M110 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
+ +'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="118" y="160">底 '+base+' 公分</text><text x="58" y="100" fill="#e05252">高 '+h+' 公分</text><text x="240" y="100">'+slant+' 公分</text></g></svg>';}
+function triSVG(base,h){
+ return '<svg viewBox="0 0 320 180" width="420" role="img" aria-label="三角形，底'+base+'公分，高'+h+'公分">'
+ +'<polygon points="60,135 260,135 140,45" fill="#cdeffd" stroke="#0ea5a4" stroke-width="3"/>'
+ +'<line x1="140" y1="45" x2="140" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
+ +'<path d="M140 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
+ +'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="118" y="160">底 '+base+' 公分</text><text x="148" y="95" fill="#e05252">高 '+h+' 公分</text></g></svg>';}
+function trapSVG(top,bottom,h){
+ return '<svg viewBox="0 0 320 180" width="420" role="img" aria-label="梯形，上底'+top+'公分，下底'+bottom+'公分，高'+h+'公分">'
+ +'<polygon points="110,50 195,50 235,135 70,135" fill="#ffe9c2" stroke="#f59e0b" stroke-width="3"/>'
+ +'<line x1="110" y1="50" x2="110" y2="135" stroke="#e05252" stroke-width="2.5" stroke-dasharray="6 4"/>'
+ +'<path d="M110 122 h13 v13" fill="none" stroke="#e05252" stroke-width="2"/>'
+ +'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="100" y="38">上底 '+top+' 公分</text><text x="100" y="160">下底 '+bottom+' 公分</text><text x="52" y="98" fill="#e05252">高 '+h+'</text></g></svg>';}
+function boxSVG(l,w,h){
+ return '<svg viewBox="0 0 320 190" width="420" role="img" aria-label="長方體，長'+l+'公分，寬'+w+'公分，高'+h+'公分">'
+ +'<polygon points="75,75 120,40 275,40 230,75" fill="#d9d0ff" stroke="#7c5cff" stroke-width="3"/>'
+ +'<polygon points="230,75 275,40 275,130 230,165" fill="#b7a6f5" stroke="#7c5cff" stroke-width="3"/>'
+ +'<rect x="75" y="75" width="155" height="90" fill="#efeaff" stroke="#7c5cff" stroke-width="3"/>'
+ +'<g font-size="15" font-weight="bold" fill="#2b2450"><text x="118" y="185">長 '+l+' 公分</text><text x="8" y="125">高 '+h+' 公分</text><text x="228" y="32">寬 '+w+' 公分</text></g></svg>';}
+function timeStr(min){var h=Math.floor(min/60),m=min%60;
+ if(h===0)return m+"分鐘";if(m===0)return h+"小時";return h+"小時"+m+"分鐘";}
 
-var QUESTIONS={
-midterm:[
-{id:"m1",ch:0,unit:"第1單元 折線圖",type:"choice",typeName:"圖表判讀",
- say:"氣象站記錄了這一週中午的氣溫，折線圖畫好了！先找找看，最高點在哪一天？",
- q:"根據折線圖，哪一天的中午氣溫最高？",visual:LINE1,
- opts:["週二","週三","週四","週五"],ans:2,
- hint:"折線圖的點愈高，氣溫愈高。先在草稿區寫下每天的溫度，再比大小。",
- exp:"週一22°C、週二24°C、週三21°C、週四26°C、週五25°C，最高的是週四的26°C。"},
-{id:"m2",ch:0,unit:"第1單元 折線圖",type:"choice",typeName:"圖表判讀＋計算",
- say:"週三突然變涼，週四又熱起來，溫度跳得好明顯！",
- q:"週四的氣溫比週三高幾度？",visual:LINE1,
- opts:["3°C","4°C","5°C","6°C"],ans:2,
- hint:"先讀出週四和週三的溫度，再列減法算式：較高的溫度－較低的溫度。",
- exp:"週四26°C，週三21°C，26－21＝5，所以週四比週三高5°C。"},
-{id:"m3",ch:0,unit:"第1單元 折線圖",type:"choice",typeName:"複雜長條圖判讀",
- say:"圖書館把男生、女生借書的人數分開記錄。哪一天借書的總人數最多呢？",
- q:"根據下表，哪一天借書總人數最多？",
- visual:'<table><tr><th>星期</th><th>週一</th><th>週二</th><th>週三</th></tr><tr><td>男生（人）</td><td>12</td><td>10</td><td>14</td></tr><tr><td>女生（人）</td><td>15</td><td>18</td><td>13</td></tr></table>',
- opts:["週一","週二","週三","三天一樣多"],ans:1,
- hint:"把每天的男生人數＋女生人數，在草稿區逐天加起來再比較。",
- exp:"週一12＋15＝27人，週二10＋18＝28人，週三14＋13＝27人，所以週二總人數最多。"},
-{id:"m4",ch:0,unit:"第2單元 因數和倍數",type:"choice",typeName:"因數判別",
- say:"把36枝筆平均分裝，每袋一樣多又剛好分完。一袋的枝數必須是36的因數喔！",
- q:"下列哪一個數「不是」36的因數？",
- opts:["9","12","18","24"],ans:3,
- hint:"逐一檢查36能不能被這個數整除（餘數是0）。",
- exp:"36÷9＝4、36÷12＝3、36÷18＝2，都能整除；36÷24＝1……12，不能整除，所以24不是36的因數。"},
-{id:"m5",ch:1,unit:"第2單元 因數和倍數",type:"choice",typeName:"最大公因數計算",
- say:"24顆橘子和36顆蘋果要分裝成禮盒，每盒的橘子一樣多、蘋果也一樣多。",
- q:"24和36的最大公因數是多少？",
- opts:["6","8","12","18"],ans:2,
- hint:"先在草稿區列出24和36的因數，再圈出共同的因數中最大的那個。",
- exp:"24的因數有1、2、3、4、6、8、12、24；36的因數有1、2、3、4、6、9、12、18、36。共同因數中最大的是12。"},
-{id:"m6",ch:1,unit:"第2單元 因數和倍數",type:"choice",typeName:"公因數應用題",
- say:"園遊會要把48顆糖果和72片餅乾分給小朋友，每人拿到的糖果一樣多、餅乾也一樣多，全部剛好分完。",
- q:"最多可以分給幾位小朋友？",
- opts:["12位","16位","24位","36位"],ans:2,
- hint:"人數必須同時整除48和72，「最多」就是找48和72的最大公因數。",
- exp:"48和72的最大公因數是24，所以最多分給24位小朋友，每人得到2顆糖果和3片餅乾。"},
-{id:"m7",ch:1,unit:"第2單元 因數和倍數",type:"classify",typeName:"倍數分類",
- say:"分裝工廠的輸送帶上來了四個數字，幫我把5的倍數挑出來！",
- q:"先點一張卡片，再點它屬於的箱子：",
- bins:["5的倍數","不是5的倍數"],
- items:[{t:"135",b:0},{t:"142",b:1},{t:"260",b:0},{t:"313",b:1}],
- hint:"5的倍數，個位數字一定是0或5；先看每個數的個位。",
- exp:"135和260的個位是5和0，是5的倍數；142和313的個位是2和3，不是5的倍數。記住：2的倍數個位是0、2、4、6、8，10的倍數個位是0。"},
-{id:"m8",ch:1,unit:"第2單元 因數和倍數",type:"choice",typeName:"最小公倍數應用題",
- say:"站牌有兩班公車，甲車每8分鐘一班，乙車每12分鐘一班，剛剛同時出發了！",
- q:"最少再過幾分鐘，兩班公車會再次同時出發？",
- opts:["12分鐘","16分鐘","24分鐘","48分鐘"],ans:2,
- hint:"在草稿區列出8的倍數和12的倍數，找第一個共同出現的數。",
- exp:"8的倍數：8、16、24、32……；12的倍數：12、24、36……。最小公倍數是24，所以24分鐘後再次同時出發。"},
-{id:"m9",ch:2,unit:"第3單元 多邊形",type:"match",typeName:"配對題",
- say:"建築工地要訂製正多邊形磁磚，先確認每種形狀有幾條邊！",
- q:"先點左邊的圖形，再點右邊正確的邊數：",
- pairs:[["正三角形","3條邊、3個角、3個頂點"],["正五邊形","5條邊、5個角、5個頂點"],["正八邊形","8條邊、8個角、8個頂點"]],
- rightOrder:[1,2,0],
- hint:"多邊形的邊數、角數和頂點數都相同，名稱裡的數字就是邊數。",
- exp:"正三角形有3條邊，正五邊形有5條邊，正八邊形有8條邊；多邊形的邊數＝角數＝頂點數，正多邊形的每條邊等長、每個角相等。"},
-{id:"m10",ch:2,unit:"第3單元 多邊形",type:"choice",typeName:"三角形邊長判讀",
- say:"我有四組木條，哪一組真的能圍成一個三角形？小心，有一組會塌下來喔！",
- q:"下列哪一組邊長可以圍成三角形？（單位：公分）",
- opts:["3、4、8","5、6、10","4、4、9","2、3、6"],ans:1,
- hint:"檢查最短的兩邊相加，有沒有大於最長邊。逐組在草稿區算算看。",
- exp:"三角形任意兩邊和大於第三邊：5＋6＝11＞10，可以圍成；3＋4＝7＜8、4＋4＝8＜9、2＋3＝5＜6，都圍不成。"},
-{id:"m11",ch:2,unit:"第3單元 多邊形",type:"choice",typeName:"三角形內角和計算",
- say:"量角器量到三角形兩個角是55度和65度，第三個角不用量也能算出來！",
- q:"一個三角形的兩個內角分別是55°和65°，第三個內角是幾度？",
- opts:["50°","60°","70°","120°"],ans:1,
- hint:"三角形三個內角和是180°，先把已知的兩個角加起來，再用180°去減。",
- exp:"55＋65＝120，180－120＝60，所以第三個內角是60°。"},
-{id:"m12",ch:2,unit:"第3單元 多邊形",type:"choice",typeName:"概念判別",
- say:"工地上有人把長方形說成正多邊形，這樣對嗎？來檢查正多邊形的條件！",
- q:"關於「正多邊形」，下列哪一個說法正確？",
- opts:["每條邊等長、每個角相等","只要邊等長就是正多邊形，角可以不相等","長方形是正多邊形","正多邊形最多只有6條邊"],ans:0,
- hint:"正多邊形有兩個條件：邊要等長，角也要相等，兩個都要符合。",
- exp:"正多邊形的每條邊等長、每個角相等。長方形的角雖然相等，但鄰邊不一定等長，所以長方形不是正多邊形；正方形才是。"},
-{id:"m13",ch:3,unit:"第4單元 擴分、約分和通分",type:"choice",typeName:"約分計算",
- say:"披薩店的招牌寫著12/18，數字太大了，幫它約分變成最簡分數吧！",
- q:"12/18約分後的最簡分數是多少？",
- opts:["6/9","4/6","2/3","3/2"],ans:2,
- hint:"分子和分母同時除以它們的公因數，一直除到不能再約為止。",
- exp:"12和18的最大公因數是6，12÷6＝2、18÷6＝3，所以12/18＝2/3，這是最簡分數。"},
-{id:"m14",ch:3,unit:"第4單元 擴分、約分和通分",type:"order",typeName:"通分比大小排序",
- say:"三杯果汁分別喝了不同分數，通分之後就能比大小了。由小到大排排看！",
- q:"請把下列分數由小到大，依序點選：",
- items:["3/4","5/6","2/3"],order:[2,0,1],
- hint:"先通分成分母12：把每個分數擴分成分母是12的分數，再比分子。",
- exp:"通分成分母12：2/3＝8/12、3/4＝9/12、5/6＝10/12，所以由小到大是2/3＜3/4＜5/6。"},
-{id:"m15",ch:3,unit:"第5單元 線對稱圖形",type:"classify",typeName:"圖形分類",
- say:"鏡子迷宮的門只讓線對稱圖形通過！沿著一條直線對摺，兩邊能完全重合的才算。",
- q:"先點一張卡片，再點它屬於的箱子：",
- bins:["線對稱圖形","不是線對稱圖形"],
- items:[{t:"等腰三角形",b:0},{t:"一般平行四邊形",b:1},{t:"正五邊形",b:0},{t:"三邊都不等長的三角形",b:1}],
- hint:"想像把圖形對摺：等腰三角形和正五邊形摺得起來嗎？一般平行四邊形呢？",
- exp:"等腰三角形和正五邊形對摺後兩邊能完全重合，是線對稱圖形；一般平行四邊形和不等邊三角形找不到對摺後重合的直線，不是線對稱圖形。"},
-{id:"m16",ch:3,unit:"第5單元 線對稱圖形",type:"match",typeName:"對稱軸配對",
- say:"每種圖形的對稱軸數量都不一樣，幫它們找到正確的數字！",
- q:"先點左邊的圖形，再點右邊正確的對稱軸數量：",
- pairs:[["正方形","4條對稱軸"],["長方形","2條對稱軸"],["等邊三角形","3條對稱軸"]],
- rightOrder:[1,2,0],
- hint:"正多邊形的對稱軸數量等於邊數；長方形想想看，斜斜摺會重合嗎？",
- exp:"正方形有4條對稱軸，等邊三角形有3條；長方形只有上下、左右2條，沿對角線對摺兩邊不會重合。正多邊形的對稱軸數量和邊數相同。"}
-],
-final:[
-{id:"f1",ch:0,unit:"第6單元 異分母分數的加減",type:"choice",typeName:"分數加法計算",
- say:"客人點了2/3個披薩，又加點1/4個。分母不一樣，要先通分才能相加喔！",
- q:"2/3＋1/4＝？",
- opts:["3/7","11/12","7/12","1又1/12"],ans:1,
- hint:"先通分成分母12：2/3擴分成8/12，1/4擴分成3/12，再把分子相加。",
- exp:"2/3＝8/12，1/4＝3/12，8/12＋3/12＝11/12。異分母分數相加減，要先通分成分母相同，再算分子。"},
-{id:"f2",ch:0,unit:"第6單元 異分母分數的加減",type:"choice",typeName:"帶分數減法計算",
- say:"冰箱裡有3又1/2個蛋糕，賣掉1又3/4個，還剩下多少？小心需要退位喔！",
- q:"3又1/2－1又3/4＝？",
- opts:["2又1/4","1又3/4","1又1/4","2又3/4"],ans:1,
- hint:"先通分：1/2＝2/4。2/4不夠減3/4，要向整數部分借1，變成2又6/4再減。",
- exp:"3又1/2＝3又2/4，退位成2又6/4；2又6/4－1又3/4＝1又3/4。"},
-{id:"f3",ch:0,unit:"第6單元 異分母分數的加減",type:"choice",typeName:"分數應用題",
- say:"手工課的緞帶一條長5/6公尺，做蝴蝶結用去1/3公尺。",
- q:"緞帶還剩下幾公尺？",
- opts:["4/3公尺","1/2公尺","2/3公尺","1/3公尺"],ans:1,
- hint:"列式是5/6－1/3，先把1/3通分成分母6的分數再相減，答案記得約分。",
- exp:"5/6－1/3＝5/6－2/6＝3/6＝1/2，所以還剩1/2公尺。"},
-{id:"f4",ch:0,unit:"第7單元 整數四則計算",type:"choice",typeName:"連除應用題",
- say:"遊樂園有360顆糖果，平均裝進6個箱子，每箱再平均分成3包。",
- q:"每包有幾顆糖果？",
- opts:["15顆","20顆","30顆","60顆"],ans:1,
- hint:"連除由左而右算：先算360÷6，再把結果除以3。也可以想成360÷（6×3）。",
- exp:"360÷6＝60，60÷3＝20，每包有20顆。連除兩數，等於除以這兩數的積：360÷（6×3）＝360÷18＝20。"},
-{id:"f5",ch:1,unit:"第7單元 整數四則計算",type:"choice",typeName:"分配律簡化計算",
- say:"25×44直接乘有點慢，用分配律拆開算會快很多！",
- q:"25×（40＋4）的計算結果是多少？",
- opts:["1000","1040","1100","1140"],ans:2,
- hint:"分配律：25×40＋25×4，分別算完再相加。",
- exp:"25×（40＋4）＝25×40＋25×4＝1000＋100＝1100。"},
-{id:"f6",ch:1,unit:"第7單元 整數四則計算",type:"choice",typeName:"列式判別",
- say:"買東西找錢，先列式再計算才不會錯。幫我選出正確的併式！",
- q:"買3本筆記本，每本45元，付200元，找回多少元？正確的算式是哪一個？",
- opts:["200－45－3","（200－45）×3","200－45×3","45×3－200"],ans:2,
- hint:"先算3本共多少錢（45×3），再用200元去減。沒有括號時先乘除、後加減。",
- exp:"3本共45×3＝135元，找回200－135＝65元，併式寫成200－45×3，先算乘法再算減法。"},
-{id:"f7",ch:1,unit:"第8單元 平行四邊形、三角形和梯形的面積",type:"choice",typeName:"平行四邊形面積",
- say:"測量隊要量一塊平行四邊形草地，圖上標了底、高和斜邊，別用錯數字！",
- q:"下圖平行四邊形的面積是多少平方公分？",visual:PARA,
- opts:["63平方公分","84平方公分","108平方公分","42平方公分"],ans:1,
- hint:"平行四邊形面積＝底×高，要用和底垂直的那條高，不要用斜邊。",
- exp:"面積＝底×高＝12×7＝84平方公分。斜邊9公分不是高，不能拿來乘。"},
-{id:"f8",ch:1,unit:"第8單元 平行四邊形、三角形和梯形的面積",type:"choice",typeName:"三角形面積",
- say:"三角形的旗子要做多大？底和高都量好了，記得三角形面積要除以2！",
- q:"下圖三角形的面積是多少平方公分？",visual:TRI,
- opts:["84平方公分","42平方公分","20平方公分","40平方公分"],ans:1,
- hint:"三角形面積＝底×高÷2，先算14×6，再除以2。",
- exp:"14×6÷2＝84÷2＝42平方公分。"},
-{id:"f9",ch:2,unit:"第8單元 平行四邊形、三角形和梯形的面積",type:"choice",typeName:"梯形面積",
- say:"梯形花圃的上底、下底和高都量好了，套公式算算看！",
- q:"下圖梯形的面積是多少平方公分？",visual:TRAP,
- opts:["80平方公分","40平方公分","30平方公分","50平方公分"],ans:1,
- hint:"梯形面積＝（上底＋下底）×高÷2，先把上底和下底相加。",
- exp:"（6＋10）×5÷2＝16×5÷2＝40平方公分。"},
-{id:"f10",ch:2,unit:"第8單元 平行四邊形、三角形和梯形的面積",type:"choice",typeName:"面積公式反推",
- say:"三角形招牌的面積和底都知道了，反過來求高，要把公式倒著用！",
- q:"一個三角形面積是48平方公分，底是12公分，它的高是幾公分？",
- opts:["4公分","6公分","8公分","12公分"],ans:2,
- hint:"高＝面積×2÷底，先算48×2，再除以12。",
- exp:"三角形面積＝底×高÷2，所以高＝48×2÷12＝96÷12＝8公分。"},
-{id:"f11",ch:2,unit:"第9單元 時間的乘除",type:"choice",typeName:"時間乘法",
- say:"烤一個蛋糕要1小時25分鐘，連續烤3個要多久？分鐘超過60要進位喔！",
- q:"做一個蛋糕需要1小時25分鐘，做3個共需要多少時間？",
- opts:["3小時75分鐘","4小時15分鐘","4小時25分鐘","3小時15分鐘"],ans:1,
- hint:"分開乘：1小時×3、25分鐘×3；分鐘滿60就換成1小時。",
- exp:"1小時×3＝3小時，25分鐘×3＝75分鐘＝1小時15分鐘，合計4小時15分鐘。"},
-{id:"f12",ch:2,unit:"第9單元 時間的乘除",type:"choice",typeName:"時間除法",
- say:"2小時30分鐘的練習時間，要平均分成5段休息和練習。",
- q:"2小時30分鐘平均分成5段，每段是幾分鐘？",
- opts:["25分鐘","30分鐘","35分鐘","50分鐘"],ans:1,
- hint:"先把2小時30分鐘全部換成分鐘，再除以5。",
- exp:"2小時30分鐘＝150分鐘，150÷5＝30，每段30分鐘。"},
-{id:"f13",ch:3,unit:"第9單元 時間的乘除",type:"match",typeName:"時間換算配對",
- say:"倉庫的時鐘有不同的單位，幫這些時間找到相等的換算！",
- q:"先點左邊的時間，再點右邊相等的時間：",
- pairs:[["90分鐘","1小時30分鐘"],["2日","48小時"],["180秒","3分鐘"]],
- rightOrder:[1,2,0],
- hint:"1小時＝60分鐘、1日＝24小時、1分鐘＝60秒，逐一換算檢查。",
- exp:"90分鐘＝60分鐘＋30分鐘＝1小時30分鐘；2日＝24×2＝48小時；180秒＝180÷60＝3分鐘。"},
-{id:"f14",ch:3,unit:"第10單元 正方體和長方體",type:"match",typeName:"構成要素配對",
- say:"立體倉庫裡的長方體箱子，面、邊、頂點各有幾個？數數看！",
- q:"先點左邊的構成要素，再點右邊正確的數量：",
- pairs:[["長方體的面","6個"],["長方體的邊","12條"],["長方體的頂點","8個"]],
- rightOrder:[1,2,0],
- hint:"想像一個鞋盒：上下左右前後是面，邊是面的交界，頂點是角落的尖點。",
- exp:"長方體和正方體都有6個面、12條邊、8個頂點。"},
-{id:"f15",ch:3,unit:"第10單元 正方體和長方體",type:"choice",typeName:"表面積計算",
- say:"要幫長方體禮盒包包裝紙，先算出全部表面的面積，才知道要準備多少紙！",
- q:"長方體長5公分、寬4公分、高3公分，它的表面積是多少平方公分？",visual:BOX,
- opts:["60平方公分","47平方公分","94平方公分","120平方公分"],ans:2,
- hint:"表面積＝（長×寬＋長×高＋寬×高）×2，因為相對的面各有兩個。",
- exp:"（5×4＋5×3＋4×3）×2＝（20＋15＋12）×2＝47×2＝94平方公分。"},
-{id:"f16",ch:3,unit:"第10單元 正方體和長方體",type:"choice",typeName:"面與面關係判讀",
- say:"箱子放在桌上，底面貼著桌面。哪些面和底面互相垂直呢？",
- q:"長方體中，與底面互相垂直的面有幾個？",
- opts:["1個","2個","4個","5個"],ans:2,
- hint:"底面上面相對的是頂面（互相平行）；四周站著的面都和底面垂直。",
- exp:"與底面平行的只有頂面1個；前、後、左、右4個側面都與底面互相垂直。"}
-]};
+function buildMidterm(){
+ var Q=[],days=["週一","週二","週三","週四","週五"],temps,i;
+ do{temps=[];for(i=0;i<5;i++)temps.push(ri(19,29));}
+ while(temps.filter(function(t){return t===Math.max.apply(null,temps);}).length!==1
+    ||temps.filter(function(t){return t===Math.min.apply(null,temps);}).length!==1
+    ||Math.max.apply(null,temps)-Math.min.apply(null,temps)<3);
+ var maxI=temps.indexOf(Math.max.apply(null,temps)),minI=temps.indexOf(Math.min.apply(null,temps));
+ var chart=lineSVG(temps);
+ Q.push(makeChoice({id:"m1",ch:0,unit:"第1單元 折線圖",typeName:"圖表判讀",
+  say:"氣象站記錄了這一週中午的氣溫，折線圖畫好了！先找找看，最高點在哪一天？",
+  q:"根據折線圖，哪一天的中午氣溫最高？",visual:chart,
+  hint:"折線圖的點愈高，氣溫愈高。先在草稿區寫下每天的溫度，再比大小。",
+  exp:days.map(function(d,j){return d+temps[j]+"°C";}).join("、")+"，最高的是"+days[maxI]+"的"+temps[maxI]+"°C。"},
+  days[maxI],days.filter(function(d,j){return j!==maxI;})));
+ var diff=temps[maxI]-temps[minI];
+ Q.push(makeChoice({id:"m2",ch:0,unit:"第1單元 折線圖",typeName:"圖表判讀＋計算",
+  say:"這一週溫度起伏好明顯，最高和最低差了多少呢？",
+  q:days[maxI]+"的氣溫比"+days[minI]+"高幾度？",visual:chart,
+  hint:"先讀出這兩天的溫度，再列減法算式：較高的溫度－較低的溫度。",
+  exp:days[maxI]+temps[maxI]+"°C，"+days[minI]+temps[minI]+"°C，"+temps[maxI]+"－"+temps[minI]+"＝"+diff+"，所以高"+diff+"°C。"},
+  diff+"°C",[(diff+1)+"°C",(diff+2)+"°C",Math.max(1,diff-1)+"°C",(diff+3)+"°C"]));
+ var boys,girls,totals;
+ do{boys=[ri(8,19),ri(8,19),ri(8,19)];girls=[ri(8,19),ri(8,19),ri(8,19)];
+    totals=boys.map(function(b,j){return b+girls[j];});}
+ while(totals.filter(function(t){return t===Math.max.apply(null,totals);}).length!==1);
+ var place=pick([["圖書館","借書"],["操場","運動"],["社團教室","參加社團"]]);
+ var bestI=totals.indexOf(Math.max.apply(null,totals));
+ Q.push(makeChoice({id:"m3",ch:0,unit:"第1單元 折線圖",typeName:"複雜長條圖判讀",
+  say:place[0]+"把男生、女生"+place[1]+"的人數分開記錄。哪一天的總人數最多呢？",
+  q:"根據下表，哪一天"+place[1]+"總人數最多？",
+  visual:'<table><tr><th>星期</th><th>週一</th><th>週二</th><th>週三</th></tr><tr><td>男生（人）</td><td>'+boys.join("</td><td>")+'</td></tr><tr><td>女生（人）</td><td>'+girls.join("</td><td>")+'</td></tr></table>',
+  hint:"把每天的男生人數＋女生人數，在草稿區逐天加起來再比較。",
+  exp:[0,1,2].map(function(j){return days[j]+boys[j]+"＋"+girls[j]+"＝"+totals[j]+"人";}).join("，")+"，所以"+days[bestI]+"總人數最多。"},
+  days[bestI],[days[0],days[1],days[2],"三天一樣多"].filter(function(x){return x!==days[bestI];})));
+ var N=pick([24,30,36,40,42,48,56,60,72]);
+ var factors=[];for(i=2;i<N;i++)if(N%i===0)factors.push(i);
+ var nonF=[];for(i=3;i<N;i++)if(N%i!==0)nonF.push(i);
+ var item=pick(["枝筆","顆糖果","張貼紙","本筆記本"]);
+ Q.push(makeChoice({id:"m4",ch:0,unit:"第2單元 因數和倍數",typeName:"因數判別",
+  say:"把"+N+item+"平均分裝，每袋一樣多又剛好分完。一袋的數量必須是"+N+"的因數喔！",
+  q:"下列哪一個數「不是」"+N+"的因數？",
+  hint:"逐一檢查"+N+"能不能被這個數整除（餘數是0）。",
+  exp:"能整除"+N+"的數才是"+N+"的因數；用除法逐一檢查，只有一個數除不盡。"},
+  String(pick(nonF)),sample(factors,3).map(String)));
+ function gcdPair(minG,maxG){var g,x,y;
+  do{g=ri(minG,maxG);x=ri(2,6);y=ri(2,7);}while(x===y||gcd(x,y)!==1);
+  return[g,g*x,g*y,x,y];}
+ var p5=gcdPair(4,12);
+ Q.push(makeChoice({id:"m5",ch:1,unit:"第2單元 因數和倍數",typeName:"最大公因數計算",
+  say:p5[1]+"顆橘子和"+p5[2]+"顆蘋果要分裝成禮盒，每盒的橘子一樣多、蘋果也一樣多。",
+  q:p5[1]+"和"+p5[2]+"的最大公因數是多少？",
+  hint:"先在草稿區列出"+p5[1]+"和"+p5[2]+"的因數，再圈出共同的因數中最大的那個。",
+  exp:p5[1]+"＝"+p5[0]+"×"+p5[3]+"，"+p5[2]+"＝"+p5[0]+"×"+p5[4]+"，而且"+p5[3]+"和"+p5[4]+"沒有大於1的公因數，所以最大公因數是"+p5[0]+"。"},
+  String(p5[0]),[String(p5[0]*2),String(Math.max(2,p5[0]-2)),String(p5[0]+2),String(p5[3]),String(p5[4])]));
+ var p6=gcdPair(8,24);
+ Q.push(makeChoice({id:"m6",ch:1,unit:"第2單元 因數和倍數",typeName:"公因數應用題",
+  say:"園遊會要把"+p6[1]+"顆糖果和"+p6[2]+"片餅乾分給小朋友，每人拿到的糖果一樣多、餅乾也一樣多，全部剛好分完。",
+  q:"最多可以分給幾位小朋友？",
+  hint:"人數必須同時整除"+p6[1]+"和"+p6[2]+"，「最多」就是找它們的最大公因數。",
+  exp:p6[1]+"和"+p6[2]+"的最大公因數是"+p6[0]+"，所以最多分給"+p6[0]+"位小朋友，每人得到"+p6[3]+"顆糖果和"+p6[4]+"片餅乾。"},
+  p6[0]+"位",[(p6[0]*2)+"位",Math.max(2,p6[0]-4)+"位",(p6[0]+4)+"位",(p6[0]+8)+"位"]));
+ var d7=pick([2,5,10]),mults=[],nons=[];
+ while(mults.length<2){var v=d7*ri(12,60);if(mults.indexOf(v)<0)mults.push(v);}
+ while(nons.length<2){var w=ri(25,320);if(w%d7!==0&&nons.indexOf(w)<0)nons.push(w);}
+ var items7=shuffle(mults.map(function(v){return{t:String(v),b:0};})
+   .concat(nons.map(function(v){return{t:String(v),b:1};})));
+ Q.push({id:"m7",ch:1,unit:"第2單元 因數和倍數",type:"classify",typeName:"倍數分類",
+  say:"分裝工廠的輸送帶上來了四個數字，幫我把"+d7+"的倍數挑出來！",
+  q:"先點一張卡片，再點它屬於的箱子：",
+  bins:[d7+"的倍數","不是"+d7+"的倍數"],items:items7,
+  hint:d7===5?"5的倍數，個位數字一定是0或5；先看每個數的個位。"
+      :d7===2?"2的倍數，個位數字是0、2、4、6或8；先看每個數的個位。"
+      :"10的倍數，個位數字一定是0；先看每個數的個位。",
+  exp:mults.join("和")+"是"+d7+"的倍數；"+nons.join("和")+"不是。記住：2的倍數個位是0、2、4、6、8，5的倍數個位是0或5，10的倍數個位是0。"});
+ var pair8=shuffle(pick([[6,8],[8,12],[6,9],[9,12],[10,15],[12,18],[5,8],[6,10],[4,6],[15,20]]));
+ var L8=lcm(pair8[0],pair8[1]);
+ Q.push(makeChoice({id:"m8",ch:1,unit:"第2單元 因數和倍數",typeName:"最小公倍數應用題",
+  say:"站牌有兩班公車，甲車每"+pair8[0]+"分鐘一班，乙車每"+pair8[1]+"分鐘一班，剛剛同時出發了！",
+  q:"最少再過幾分鐘，兩班公車會再次同時出發？",
+  hint:"在草稿區列出"+pair8[0]+"的倍數和"+pair8[1]+"的倍數，找第一個共同出現的數。",
+  exp:pair8[0]+"和"+pair8[1]+"的最小公倍數是"+L8+"，所以"+L8+"分鐘後再次同時出發。"},
+  L8+"分鐘",[(L8+pair8[0])+"分鐘",(pair8[0]*pair8[1])+"分鐘",Math.max(pair8[0],pair8[1])+"分鐘",(L8*2)+"分鐘"]));
+ var polyNames={3:"正三角形",4:"正方形",5:"正五邊形",6:"正六邊形",7:"正七邊形",8:"正八邊形"};
+ var sides=sample([3,4,5,6,7,8],3);
+ Q.push({id:"m9",ch:2,unit:"第3單元 多邊形",type:"match",typeName:"配對題",
+  say:"建築工地要訂製正多邊形磁磚，先確認每種形狀有幾條邊！",
+  q:"先點左邊的圖形，再點右邊正確的邊數：",
+  pairs:sides.map(function(s){return[polyNames[s],s+"條邊、"+s+"個角、"+s+"個頂點"];}),
+  rightOrder:shuffle([0,1,2]),
+  hint:"多邊形的邊數、角數和頂點數都相同，名稱裡的數字就是邊數。",
+  exp:sides.map(function(s){return polyNames[s]+"有"+s+"條邊";}).join("，")+"；多邊形的邊數＝角數＝頂點數，正多邊形的每條邊等長、每個角相等。"});
+ function triValid(){var a=ri(4,10),b=ri(4,10);
+   var c=ri(Math.abs(a-b)+1,a+b-1);return shuffle([a,b,c]);}
+ function triInvalid(){var a=ri(2,7),b=ri(2,7),c=a+b+ri(0,3);return shuffle([a,b,c]);}
+ var valid=triValid(),invalids=[],seenT={};
+ seenT[valid.join("、")]=1;
+ while(invalids.length<3){var t=triInvalid(),k=t.join("、");
+   if(!seenT[k]){seenT[k]=1;invalids.push(t);}}
+ var vs=valid.slice().sort(function(a,b){return a-b;});
+ Q.push(makeChoice({id:"m10",ch:2,unit:"第3單元 多邊形",typeName:"三角形邊長判讀",
+  say:"我有四組木條，哪一組真的能圍成一個三角形？小心，有幾組會塌下來喔！",
+  q:"下列哪一組邊長可以圍成三角形？（單位：公分）",
+  hint:"檢查最短的兩邊相加，有沒有大於最長邊。逐組在草稿區算算看。",
+  exp:"三角形任意兩邊和大於第三邊："+vs[0]+"＋"+vs[1]+"＝"+(vs[0]+vs[1])+"＞"+vs[2]+"，可以圍成；其他組最短兩邊的和沒有大於最長邊，圍不成。"},
+  valid.join("、"),invalids.map(function(t){return t.join("、");})));
+ var a11=ri(6,16)*5,b11=ri(6,16)*5;
+ while(a11+b11>140){a11=ri(6,16)*5;b11=ri(6,16)*5;}
+ var c11=180-a11-b11;
+ Q.push(makeChoice({id:"m11",ch:2,unit:"第3單元 多邊形",typeName:"三角形內角和計算",
+  say:"量角器量到三角形兩個角是"+a11+"度和"+b11+"度，第三個角不用量也能算出來！",
+  q:"一個三角形的兩個內角分別是"+a11+"°和"+b11+"°，第三個內角是幾度？",
+  hint:"三角形三個內角和是180°，先把已知的兩個角加起來，再用180°去減。",
+  exp:a11+"＋"+b11+"＝"+(a11+b11)+"，180－"+(a11+b11)+"＝"+c11+"，所以第三個內角是"+c11+"°。"},
+  c11+"°",[(c11+10)+"°",Math.max(10,c11-10)+"°",(a11+b11)+"°",(c11+20)+"°"]));
+ var variant12=ri(0,2),q12;
+ if(variant12===0){
+  q12=makeChoice({id:"m12",ch:2,unit:"第3單元 多邊形",typeName:"概念判別",
+   say:"工地上有人把長方形說成正多邊形，這樣對嗎？來檢查正多邊形的條件！",
+   q:"關於「正多邊形」，下列哪一個說法正確？",
+   hint:"正多邊形有兩個條件：邊要等長，角也要相等，兩個都要符合。",
+   exp:"正多邊形的每條邊等長、每個角相等。長方形的角雖然相等，但鄰邊不一定等長，所以長方形不是正多邊形；正方形才是。"},
+   "每條邊等長、每個角相等",
+   ["只要邊等長就是正多邊形，角可以不相等","長方形是正多邊形","正多邊形最多只有6條邊"]);}
+ else if(variant12===1){
+  var good12=pick(["正方形","正五邊形","等邊三角形","正六邊形"]);
+  q12=makeChoice({id:"m12",ch:2,unit:"第3單元 多邊形",typeName:"概念判別",
+   say:"磁磚工廠只收正多邊形，哪一種圖形可以通過檢查？",
+   q:"下列哪一個圖形是「正多邊形」？",
+   hint:"檢查每個圖形：邊有沒有全部等長，角有沒有全部相等？",
+   exp:good12+"的每條邊等長、每個角相等，是正多邊形；其他圖形至少有一個條件不符合。"},
+   good12,["長方形","一般平行四邊形","三邊都不等長的三角形","等腰梯形"]);}
+ else{
+  var bad12=pick(["長方形","一般平行四邊形","等腰三角形"]);
+  q12=makeChoice({id:"m12",ch:2,unit:"第3單元 多邊形",typeName:"概念判別",
+   say:"檢查員要把不是正多邊形的圖形挑出來，仔細看邊和角！",
+   q:"下列哪一個圖形「不是」正多邊形？",
+   hint:"正多邊形要同時符合：每條邊等長、每個角相等。哪一個做不到？",
+   exp:bad12+"沒有同時符合「每邊等長、每角相等」，所以不是正多邊形；正方形、正五邊形和等邊三角形都是。"},
+   bad12,["正方形","正五邊形","等邊三角形"]);}
+ Q.push(q12);
+ var p13,q13,k13;
+ do{p13=ri(1,7);q13=ri(p13+1,9);}while(gcd(p13,q13)!==1);
+ k13=ri(2,6);
+ Q.push(makeChoice({id:"m13",ch:3,unit:"第4單元 擴分、約分和通分",typeName:"約分計算",
+  say:"披薩店的招牌寫著"+(p13*k13)+"/"+(q13*k13)+"，數字太大了，幫它約分變成最簡分數吧！",
+  q:(p13*k13)+"/"+(q13*k13)+"約分後的最簡分數是多少？",
+  hint:"分子和分母同時除以它們的公因數，一直除到不能再約為止。",
+  exp:(p13*k13)+"和"+(q13*k13)+"的最大公因數是"+k13+"，"+(p13*k13)+"÷"+k13+"＝"+p13+"、"+(q13*k13)+"÷"+k13+"＝"+q13+"，所以等於"+p13+"/"+q13+"，這是最簡分數。"},
+  p13+"/"+q13,[p13+"/"+(q13+1),(p13+1)+"/"+q13,q13+"/"+p13,(p13+1)+"/"+(q13+1)]));
+ var fr14=[];
+ while(fr14.length<3){var dn=pick([2,3,4,6,8,12]),nm=ri(1,dn-1);if(gcd(nm,dn)!==1)continue;
+  if(fr14.some(function(f){return f[0]*dn===nm*f[1];}))continue;
+  fr14.push([nm,dn]);}
+ var lcm14=fr14.reduce(function(acc,f){return lcm(acc,f[1]);},1);
+ var sorted14=fr14.map(function(f,j){return j;})
+   .sort(function(x,y){return fr14[x][0]*fr14[y][1]-fr14[y][0]*fr14[x][1];});
+ var disp14=shuffle([0,1,2]);
+ Q.push({id:"m14",ch:3,unit:"第4單元 擴分、約分和通分",type:"order",typeName:"通分比大小排序",
+  say:"三杯果汁分別喝了不同分數，通分之後就能比大小了。由小到大排排看！",
+  q:"請把下列分數由小到大，依序點選：",
+  items:disp14.map(function(j){return fr14[j][0]+"/"+fr14[j][1];}),
+  order:sorted14.map(function(j){return disp14.indexOf(j);}),
+  hint:"先通分成分母"+lcm14+"：把每個分數擴分成分母是"+lcm14+"的分數，再比分子。",
+  exp:"通分成分母"+lcm14+"："+sorted14.map(function(j){
+    return fr14[j][0]+"/"+fr14[j][1]+"＝"+(fr14[j][0]*(lcm14/fr14[j][1]))+"/"+lcm14;}).join("、")
+    +"，所以由小到大是"+sorted14.map(function(j){return fr14[j][0]+"/"+fr14[j][1];}).join("＜")+"。"});
+ var sym=sample(["等腰三角形","正五邊形","正方形","長方形","等邊三角形","圓形","等腰梯形"],2);
+ var nonsym=sample(["一般平行四邊形","三邊都不等長的三角形","兩腰不等長的一般梯形","不規則四邊形"],2);
+ Q.push({id:"m15",ch:3,unit:"第5單元 線對稱圖形",type:"classify",typeName:"圖形分類",
+  say:"鏡子迷宮的門只讓線對稱圖形通過！沿著一條直線對摺，兩邊能完全重合的才算。",
+  q:"先點一張卡片，再點它屬於的箱子：",
+  bins:["線對稱圖形","不是線對稱圖形"],
+  items:shuffle(sym.map(function(t){return{t:t,b:0};}).concat(nonsym.map(function(t){return{t:t,b:1};}))),
+  hint:"想像把圖形對摺：兩邊能完全重合的，就是線對稱圖形。",
+  exp:sym.join("和")+"對摺後兩邊能完全重合，是線對稱圖形；"+nonsym.join("和")+"找不到對摺後重合的直線，不是線對稱圖形。"});
+ var axesPool=[["正方形","4條對稱軸"],["長方形","2條對稱軸"],["等邊三角形","3條對稱軸"],
+   ["正五邊形","5條對稱軸"],["正六邊形","6條對稱軸"],["等腰三角形","1條對稱軸"],["圓形","無限多條對稱軸"]];
+ var axes=sample(axesPool,3);
+ Q.push({id:"m16",ch:3,unit:"第5單元 線對稱圖形",type:"match",typeName:"對稱軸配對",
+  say:"每種圖形的對稱軸數量都不一樣，幫它們找到正確的數字！",
+  q:"先點左邊的圖形，再點右邊正確的對稱軸數量：",
+  pairs:axes,rightOrder:shuffle([0,1,2]),
+  hint:"正多邊形的對稱軸數量等於邊數；其他圖形想像對摺看看有幾種摺法。",
+  exp:axes.map(function(a){return a[0]+"有"+a[1];}).join("，")+"。正多邊形的對稱軸數量和邊數相同，長方形只有上下、左右2條。"});
+ return Q;}
+
+function buildFinal(){
+ var Q=[],i;
+ function unlike(){var b,d;do{b=ri(2,8);d=ri(2,8);}while(b===d);return[b,d];}
+ var bd=unlike(),a1,c1,L1=lcm(bd[0],bd[1]);
+ do{a1=ri(1,bd[0]-1);}while(gcd(a1,bd[0])!==1);
+ do{c1=ri(1,bd[1]-1);}while(gcd(c1,bd[1])!==1);
+ var sumN=a1*(L1/bd[0])+c1*(L1/bd[1]);
+ Q.push(makeChoice({id:"f1",ch:0,unit:"第6單元 異分母分數的加減",typeName:"分數加法計算",
+  say:"客人點了"+a1+"/"+bd[0]+"個披薩，又加點"+c1+"/"+bd[1]+"個。分母不一樣，要先通分才能相加喔！",
+  q:a1+"/"+bd[0]+"＋"+c1+"/"+bd[1]+"＝？",
+  hint:"先通分成分母"+L1+"，把兩個分數都擴分，再把分子相加。",
+  exp:a1+"/"+bd[0]+"＝"+(a1*(L1/bd[0]))+"/"+L1+"，"+c1+"/"+bd[1]+"＝"+(c1*(L1/bd[1]))+"/"+L1
+     +"，相加得"+sumN+"/"+L1+(fracStr(sumN,L1)!==sumN+"/"+L1?"＝"+fracStr(sumN,L1):"")
+     +"。異分母分數相加減，要先通分成分母相同，再算分子。"},
+  fracStr(sumN,L1),[fracStr(a1+c1,bd[0]+bd[1]),fracStr(sumN+1,L1),
+    fracStr(Math.max(1,sumN-1),L1),fracStr(sumN+L1,L1)]));
+ var w1=ri(3,6),w2=ri(1,w1-1),bd2=unlike(),L2=lcm(bd2[0],bd2[1]);
+ var a2,c2,tries=0;
+ do{a2=ri(1,bd2[0]-1);c2=ri(1,bd2[1]-1);tries++;}
+ while((gcd(a2,bd2[0])!==1||gcd(c2,bd2[1])!==1||a2*(L2/bd2[0])>=c2*(L2/bd2[1]))&&tries<60);
+ var total2=(w1*L2+a2*(L2/bd2[0]))-(w2*L2+c2*(L2/bd2[1]));
+ var borrow=a2*(L2/bd2[0])<c2*(L2/bd2[1]);
+ Q.push(makeChoice({id:"f2",ch:0,unit:"第6單元 異分母分數的加減",typeName:"帶分數減法計算",
+  say:"冰箱裡有"+w1+"又"+a2+"/"+bd2[0]+"個蛋糕，賣掉"+w2+"又"+c2+"/"+bd2[1]+"個，還剩下多少？"+(borrow?"小心需要退位喔！":""),
+  q:w1+"又"+a2+"/"+bd2[0]+"－"+w2+"又"+c2+"/"+bd2[1]+"＝？",
+  hint:"先通分成分母"+L2+(borrow?"。分數部分不夠減，要向整數部分借1再減。":"，再分別減整數和分數部分。"),
+  exp:"通分成分母"+L2+"後相減，結果是"+fracStr(total2,L2)+"。"+(borrow?"分數部分不夠減時，要向整數借1，化成分數再減。":"")},
+  fracStr(total2,L2),[fracStr(total2+Math.max(1,Math.round(L2/2)),L2),fracStr(Math.max(1,total2-1),L2),
+    fracStr(total2+1,L2),fracStr(total2+L2,L2)]));
+ var bd3=unlike(),L3=lcm(bd3[0],bd3[1]),a3,c3;
+ do{a3=ri(1,bd3[0]-1);c3=ri(1,bd3[1]-1);}
+ while(gcd(a3,bd3[0])!==1||gcd(c3,bd3[1])!==1||a3*(L3/bd3[0])<=c3*(L3/bd3[1]));
+ var diff3=a3*(L3/bd3[0])-c3*(L3/bd3[1]);
+ var ctx3=pick([["手工課的緞帶一條長","做蝴蝶結用去","公尺"],["一壺果汁有","喝掉","公升"],["一條繩子長","剪掉","公尺"]]);
+ Q.push(makeChoice({id:"f3",ch:0,unit:"第6單元 異分母分數的加減",typeName:"分數應用題",
+  say:ctx3[0]+a3+"/"+bd3[0]+ctx3[2]+"，"+ctx3[1]+c3+"/"+bd3[1]+ctx3[2]+"。",
+  q:"還剩下幾"+ctx3[2]+"？",
+  hint:"列式是"+a3+"/"+bd3[0]+"－"+c3+"/"+bd3[1]+"，先通分成分母"+L3+"再相減，答案記得約分。",
+  exp:a3+"/"+bd3[0]+"－"+c3+"/"+bd3[1]+"＝"+(a3*(L3/bd3[0]))+"/"+L3+"－"+(c3*(L3/bd3[1]))+"/"+L3
+     +"＝"+diff3+"/"+L3+(fracStr(diff3,L3)!==diff3+"/"+L3?"＝"+fracStr(diff3,L3):"")
+     +"，所以還剩"+fracStr(diff3,L3)+ctx3[2]+"。"},
+  fracStr(diff3,L3)+ctx3[2],
+  [fracStr(a3*(L3/bd3[0])+c3*(L3/bd3[1]),L3)+ctx3[2],
+   fracStr(diff3+1,L3)+ctx3[2],fracStr(Math.max(1,diff3-1),L3)+ctx3[2],
+   fracStr(diff3+L3,L3)+ctx3[2]]));
+ var boxes=ri(3,6),packs=ri(3,6),per=ri(8,25),total4=boxes*packs*per;
+ var ctx4=pick([["糖果","箱","包","顆"],["貼紙","盒","袋","張"],["彈珠","箱","袋","顆"]]);
+ Q.push(makeChoice({id:"f4",ch:0,unit:"第7單元 整數四則計算",typeName:"連除應用題",
+  say:"遊樂園有"+total4+ctx4[3]+ctx4[0]+"，平均裝進"+boxes+"個"+ctx4[1]+"，每"+ctx4[1]+"再平均分成"+packs+ctx4[2]+"。",
+  q:"每"+ctx4[2]+"有幾"+ctx4[3]+ctx4[0]+"？",
+  hint:"連除由左而右算：先算"+total4+"÷"+boxes+"，再把結果除以"+packs+"。也可以想成"+total4+"÷（"+boxes+"×"+packs+"）。",
+  exp:total4+"÷"+boxes+"＝"+(total4/boxes)+"，"+(total4/boxes)+"÷"+packs+"＝"+per+"，每"+ctx4[2]+"有"+per+ctx4[3]+"。連除兩數，等於除以這兩數的積。"},
+  per+ctx4[3],[(per+5)+ctx4[3],(per*packs)+ctx4[3],Math.max(2,per-5)+ctx4[3],(total4/boxes)+ctx4[3]]));
+ var a5=pick([15,25,36,48,125]),b5=pick([20,30,40,50,60,80]),c5=ri(2,9);
+ while(a5===125&&b5>40)b5=pick([20,30,40]);
+ var ans5=a5*(b5+c5);
+ Q.push(makeChoice({id:"f5",ch:1,unit:"第7單元 整數四則計算",typeName:"分配律簡化計算",
+  say:a5+"×"+(b5+c5)+"直接乘有點慢，用分配律拆開算會快很多！",
+  q:a5+"×（"+b5+"＋"+c5+"）的計算結果是多少？",
+  hint:"分配律："+a5+"×"+b5+"＋"+a5+"×"+c5+"，分別算完再相加。",
+  exp:a5+"×（"+b5+"＋"+c5+"）＝"+a5+"×"+b5+"＋"+a5+"×"+c5+"＝"+(a5*b5)+"＋"+(a5*c5)+"＝"+ans5+"。"},
+  String(ans5),[String(a5*b5),String(a5*b5+c5),String(ans5+a5),String(ans5-a5)]));
+ var price=pick([35,45,55,65,75,85,120,150]),qty=ri(2,6);
+ var paid=[100,200,500,1000].filter(function(x){return x>price*qty;})[0]||1000;
+ var ctx6=pick(["筆記本","原子筆","資料夾","貼紙包"]);
+ Q.push(makeChoice({id:"f6",ch:1,unit:"第7單元 整數四則計算",typeName:"列式判別",
+  say:"買東西找錢，先列式再計算才不會錯。幫我選出正確的併式！",
+  q:"買"+qty+"個"+ctx6+"，每個"+price+"元，付"+paid+"元，找回多少元？正確的算式是哪一個？",
+  hint:"先算"+qty+"個共多少錢（"+price+"×"+qty+"），再用"+paid+"元去減。沒有括號時先乘除、後加減。",
+  exp:qty+"個共"+price+"×"+qty+"＝"+(price*qty)+"元，找回"+paid+"－"+(price*qty)+"＝"+(paid-price*qty)
+     +"元，併式寫成"+paid+"－"+price+"×"+qty+"，先算乘法再算減法。"},
+  paid+"－"+price+"×"+qty,
+  [paid+"－"+price+"－"+qty,"（"+paid+"－"+price+"）×"+qty,
+   price+"×"+qty+"－"+paid,paid+"－（"+price+"＋"+qty+"）"]));
+ var base7=ri(8,18),h7=ri(5,12),slant7=h7+ri(2,5),area7=base7*h7;
+ Q.push(makeChoice({id:"f7",ch:1,unit:"第8單元 平行四邊形、三角形和梯形的面積",typeName:"平行四邊形面積",
+  say:"測量隊要量一塊平行四邊形草地，圖上標了底、高和斜邊，別用錯數字！",
+  q:"下圖平行四邊形的面積是多少平方公分？",visual:paraSVG(base7,h7,slant7),
+  hint:"平行四邊形面積＝底×高，要用和底垂直的那條高，不要用斜邊。",
+  exp:"面積＝底×高＝"+base7+"×"+h7+"＝"+area7+"平方公分。斜邊"+slant7+"公分不是高，不能拿來乘。"},
+  area7+"平方公分",[(base7*slant7)+"平方公分",((base7+h7)*2)+"平方公分",
+   (area7+h7)+"平方公分",(area7+base7)+"平方公分"]));
+ var base8=ri(5,10)*2,h8=ri(4,12),area8=base8*h8/2;
+ Q.push(makeChoice({id:"f8",ch:1,unit:"第8單元 平行四邊形、三角形和梯形的面積",typeName:"三角形面積",
+  say:"三角形的旗子要做多大？底和高都量好了，記得三角形面積要除以2！",
+  q:"下圖三角形的面積是多少平方公分？",visual:triSVG(base8,h8),
+  hint:"三角形面積＝底×高÷2，先算"+base8+"×"+h8+"，再除以2。",
+  exp:base8+"×"+h8+"÷2＝"+(base8*h8)+"÷2＝"+area8+"平方公分。"},
+  area8+"平方公分",[(base8*h8)+"平方公分",(base8+h8)+"平方公分",
+   (area8+base8)+"平方公分",Math.max(2,area8-h8)+"平方公分"]));
+ var top9=ri(4,10),bot9=top9+ri(2,8),h9=ri(4,10);
+ while((top9+bot9)*h9%2!==0)h9=ri(4,10);
+ var area9=(top9+bot9)*h9/2;
+ Q.push(makeChoice({id:"f9",ch:2,unit:"第8單元 平行四邊形、三角形和梯形的面積",typeName:"梯形面積",
+  say:"梯形花圃的上底、下底和高都量好了，套公式算算看！",
+  q:"下圖梯形的面積是多少平方公分？",visual:trapSVG(top9,bot9,h9),
+  hint:"梯形面積＝（上底＋下底）×高÷2，先把上底和下底相加。",
+  exp:"（"+top9+"＋"+bot9+"）×"+h9+"÷2＝"+(top9+bot9)+"×"+h9+"÷2＝"+area9+"平方公分。"},
+  area9+"平方公分",[((top9+bot9)*h9)+"平方公分",(top9*h9)+"平方公分",
+   (bot9*h9)+"平方公分",(area9+h9)+"平方公分"]));
+ var base10=ri(4,10)*2,h10=ri(4,14),area10=base10*h10/2;
+ Q.push(makeChoice({id:"f10",ch:2,unit:"第8單元 平行四邊形、三角形和梯形的面積",typeName:"面積公式反推",
+  say:"三角形招牌的面積和底都知道了，反過來求高，要把公式倒著用！",
+  q:"一個三角形面積是"+area10+"平方公分，底是"+base10+"公分，它的高是幾公分？",
+  hint:"高＝面積×2÷底，先算"+area10+"×2，再除以"+base10+"。",
+  exp:"三角形面積＝底×高÷2，所以高＝"+area10+"×2÷"+base10+"＝"+(area10*2)+"÷"+base10+"＝"+h10+"公分。"},
+  h10+"公分",[(h10*2)+"公分",(h10+2)+"公分",Math.max(2,h10-2)+"公分",(base10/2)+"公分"]));
+ var h11=ri(1,2),m11=pick([15,20,25,35,40,45]),k11=ri(2,4);
+ var total11=(h11*60+m11)*k11;
+ var ctx11=pick([["做一個蛋糕","做","個"],["烤一盤餅乾","烤","盤"],["完成一幅拼圖","完成","幅"]]);
+ Q.push(makeChoice({id:"f11",ch:2,unit:"第9單元 時間的乘除",typeName:"時間乘法",
+  say:ctx11[0]+"要"+timeStr(h11*60+m11)+"，連續"+ctx11[1]+k11+ctx11[2]+"要多久？分鐘超過60要進位喔！",
+  q:ctx11[0]+"需要"+timeStr(h11*60+m11)+"，"+ctx11[1]+k11+ctx11[2]+"共需要多少時間？",
+  hint:"分開乘："+h11+"小時×"+k11+"、"+m11+"分鐘×"+k11+"；分鐘滿60就換成1小時。",
+  exp:h11+"小時×"+k11+"＝"+(h11*k11)+"小時，"+m11+"分鐘×"+k11+"＝"+(m11*k11)
+     +"分鐘"+(m11*k11>=60?"＝"+timeStr(m11*k11):"")+"，合計"+timeStr(total11)+"。"},
+  timeStr(total11),[timeStr(total11+15),timeStr(total11-15),
+   timeStr(total11+30),timeStr(total11+60)]));
+ var per12=pick([15,20,25,30,35,40,45]),seg12=ri(3,6),total12=per12*seg12;
+ Q.push(makeChoice({id:"f12",ch:2,unit:"第9單元 時間的乘除",typeName:"時間除法",
+  say:timeStr(total12)+"的練習時間，要平均分成"+seg12+"段休息和練習。",
+  q:timeStr(total12)+"平均分成"+seg12+"段，每段是幾分鐘？",
+  hint:"先把"+timeStr(total12)+"全部換成分鐘，再除以"+seg12+"。",
+  exp:timeStr(total12)+"＝"+total12+"分鐘，"+total12+"÷"+seg12+"＝"+per12+"，每段"+per12+"分鐘。"},
+  per12+"分鐘",[(per12+5)+"分鐘",Math.max(5,per12-5)+"分鐘",
+   (per12+10)+"分鐘",(per12*2)+"分鐘"]));
+ var convMakers=[
+  function(){var h=ri(1,2),m=pick([15,20,30,40,45]);
+    return[(h*60+m)+"分鐘",timeStr(h*60+m)];},
+  function(){var d=ri(2,5);return[d+"日",(d*24)+"小時"];},
+  function(){var m=ri(2,9);return[(m*60)+"秒",m+"分鐘"];},
+  function(){var h=ri(2,6);return[h+"小時",(h*60)+"分鐘"];}];
+ var convIdx=sample([0,1,2,3],3),convPairs=convIdx.map(function(j){return convMakers[j]();});
+ Q.push({id:"f13",ch:3,unit:"第9單元 時間的乘除",type:"match",typeName:"時間換算配對",
+  say:"倉庫的時鐘有不同的單位，幫這些時間找到相等的換算！",
+  q:"先點左邊的時間，再點右邊相等的時間：",
+  pairs:convPairs,rightOrder:shuffle([0,1,2]),
+  hint:"1小時＝60分鐘、1日＝24小時、1分鐘＝60秒，逐一換算檢查。",
+  exp:convPairs.map(function(p){return p[0]+"＝"+p[1];}).join("；")+"。"});
+ var solid=pick(["長方體","正方體"]);
+ var elemPairs=shuffle([[solid+"的面","6個"],[solid+"的邊","12條"],[solid+"的頂點","8個"]]);
+ Q.push({id:"f14",ch:3,unit:"第10單元 正方體和長方體",type:"match",typeName:"構成要素配對",
+  say:"立體倉庫裡的"+solid+"箱子，面、邊、頂點各有幾個？數數看！",
+  q:"先點左邊的構成要素，再點右邊正確的數量：",
+  pairs:elemPairs,rightOrder:shuffle([0,1,2]),
+  hint:"想像一個鞋盒：上下左右前後是面，邊是面的交界，頂點是角落的尖點。",
+  exp:"長方體和正方體都有6個面、12條邊、8個頂點。"});
+ var dims=sample([3,4,5,6,7,8,9],3),l15=dims[0],w15=dims[1],h15=dims[2];
+ var surf=(l15*w15+l15*h15+w15*h15)*2;
+ Q.push(makeChoice({id:"f15",ch:3,unit:"第10單元 正方體和長方體",typeName:"表面積計算",
+  say:"要幫長方體禮盒包包裝紙，先算出全部表面的面積，才知道要準備多少紙！",
+  q:"長方體長"+l15+"公分、寬"+w15+"公分、高"+h15+"公分，它的表面積是多少平方公分？",
+  visual:boxSVG(l15,w15,h15),
+  hint:"表面積＝（長×寬＋長×高＋寬×高）×2，因為相對的面各有兩個。",
+  exp:"（"+l15+"×"+w15+"＋"+l15+"×"+h15+"＋"+w15+"×"+h15+"）×2＝（"
+     +(l15*w15)+"＋"+(l15*h15)+"＋"+(w15*h15)+"）×2＝"+(surf/2)+"×2＝"+surf+"平方公分。"},
+  surf+"平方公分",[(l15*w15*h15)+"平方公分",(surf/2)+"平方公分",
+   (surf+l15*w15)+"平方公分",Math.max(10,surf-12)+"平方公分"]));
+ var variant16=ri(0,3),q16;
+ if(variant16===0||variant16===2){
+  var face16=variant16===0?"底面":"前面";
+  q16=makeChoice({id:"f16",ch:3,unit:"第10單元 正方體和長方體",typeName:"面與面關係判讀",
+   say:"箱子放在桌上，仔細想想每個面的位置關係。",
+   q:"長方體中，與"+face16+"互相垂直的面有幾個？",
+   hint:"和"+face16+"相對的那個面互相平行；四周站著的面都和它垂直。",
+   exp:"與"+face16+"平行的只有相對的1個面；其餘4個面都與"+face16+"互相垂直。"},
+   "4個",["1個","2個","5個"]);}
+ else{
+  var face16b=variant16===1?"底面":"前面";
+  var opp16=variant16===1?"頂面":"後面";
+  q16=makeChoice({id:"f16",ch:3,unit:"第10單元 正方體和長方體",typeName:"面與面關係判讀",
+   say:"箱子放在桌上，仔細想想每個面的位置關係。",
+   q:"長方體中，與"+face16b+"互相平行的面有幾個？",
+   hint:"只有正對面、永遠不會相交的那個面，才和"+face16b+"互相平行。",
+   exp:"與"+face16b+"互相平行的只有"+opp16+"1個；其餘4個面都與"+face16b+"互相垂直。"},
+   "1個",["2個","4個","5個"]);}
+ Q.push(q16);
+ return Q;}
+function buildSet(modeName){return modeName==="midterm"?buildMidterm():buildFinal();}
+function setSignature(set){
+ return set.map(function(q){
+  return q.id+":"+q.q+"|"+(q.items?JSON.stringify(q.items):"")
+   +(q.pairs?JSON.stringify(q.pairs):"");
+ }).join(";;");}
+// === QGEN END ===
+
+var QUESTIONS={midterm:[],final:[]};
 
 var REVIEWS={
 midterm:["第1單元 折線圖：點愈高數值愈大，先讀出每個點的數值再比較；複雜長條圖要把兩項資料相加看總數，畫折線圖記得標題、單位和省略符號。",
@@ -489,6 +697,13 @@ function freshState(){return{idx:0,hearts:8,wrong:[],badges:[],phase:"quiz",revi
 var store={name:"",midterm:freshState(),final:freshState()};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.midterm&&p.final)store=p;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function regenerate(m){var prev=(store.lastSig&&store.lastSig[m])||"",set=null,sig="",tries=0;
+ do{set=buildSet(m);sig=setSignature(set);tries++;}while(sig===prev&&tries<30);
+ QUESTIONS[m]=set;
+ if(!store.lastSig)store.lastSig={};
+ store.lastSig[m]=sig;}
+// 每次重新讀取都換一組新數字（進度、愛心、徽章保留），並避開上一輪的數字組合
+regenerate("midterm");regenerate("final");save();
 var mode=null,cur=null,answered=false,sel={};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -507,7 +722,7 @@ function refreshHome(){
  $("startFin").textContent=store.final.started&&!store.final.done?"繼續期末考特訓":"開始期末考特訓";
  $("resetMid").classList.toggle("hidden",!store.midterm.started);
  $("resetFin").classList.toggle("hidden",!store.final.started);}
-function resetMode(m){store[m]=freshState();save();refreshHome();}
+function resetMode(m){store[m]=freshState();regenerate(m);save();refreshHome();}
 $("resetMid").addEventListener("click",function(){resetMode("midterm");});
 $("resetFin").addEventListener("click",function(){resetMode("final");});
 $("startMid").addEventListener("click",function(){startMode("midterm");});
@@ -635,7 +850,7 @@ function onWrong(){var s=store[mode];
  showHint(cur.hint+"（再試一次，你可以的！）");
  if(s.phase==="quiz"&&s.hearts<=0)setTimeout(function(){$("overlay").classList.add("show");},650);}
 $("refillBtn").addEventListener("click",function(){var s=store[mode];
- s.hearts=8;s.idx=cur.ch*4;save();
+ s.hearts=8;s.idx=cur.ch*4;regenerate(mode);save();
  $("overlay").classList.remove("show");renderQuestion();window.scrollTo(0,0);});
 function onCorrect(){answered=true;
  var s=store[mode],ch=CHAPTERS[mode][cur.ch];
