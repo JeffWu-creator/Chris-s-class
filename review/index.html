@@ -101,7 +101,7 @@ padding:8px 16px; border-radius:999px; font-weight:800; font-size:16px;
 #progressFill{ height:100%; width:0%; background:linear-gradient(90deg,var(--blue),var(--green)); transition:width .5s;}
 
 .arena{
-position:relative; height:400px; scroll-margin-top:16px; border-radius:24px; overflow:hidden;
+position:relative; height:438px; scroll-margin-top:16px; border-radius:24px; overflow:hidden;
 border:4px solid #f5f0dc; outline:3px solid #14122e;
 background:
 radial-gradient(2px 2px at 12% 14%, #fff 50%, transparent 51%),
@@ -121,10 +121,13 @@ border-top:3px solid rgba(255,233,168,.55);
 #fxCanvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:8;}
 .fighter{ position:absolute; z-index:5;}
 .fighter .sprite{ line-height:1; text-align:center; filter:drop-shadow(0 14px 16px rgba(0,0,0,.55)); animation:bob 2.2s ease-in-out infinite;}
-.fighter.boss{ top:10px; left:50%; transform:translateX(-50%); width:min(440px,90%); z-index:6;}
-.fighter.boss .sprite{ font-size:clamp(118px,22vw,168px);}
-.fighter.hero{ left:22px; bottom:26px; width:120px; z-index:7;}
-.fighter.hero .sprite{ font-size:82px;}
+.fighter.boss{ top:4px; left:50%; transform:translateX(-50%); width:min(440px,92%); z-index:6;}
+.fighter.boss .sprite{ height:238px; display:flex; align-items:flex-end; justify-content:center;}
+.fighter.hero{ left:18px; bottom:14px; width:154px; z-index:7; --hero-main:#0f766e; --hero-accent:#ffc94d; --hero-hair:#3b2a20;}
+.fighter.hero[data-class="math"]{ --hero-main:#5b21b6; --hero-accent:#6ee7ff; --hero-hair:#2b2140;}
+.fighter.hero[data-class="science"]{ --hero-main:#15803d; --hero-accent:#ffb347; --hero-hair:#5b3416;}
+.fighter.hero[data-class="social"]{ --hero-main:#1e3a8a; --hero-accent:#ffc94d; --hero-hair:#22223a;}
+.fighter.hero .sprite{ height:196px; display:flex; align-items:flex-end; justify-content:center;}
 .fighter.hero .hero-name-tag{
 text-align:center; font-weight:900; font-size:14px; color:#fff;
 text-shadow:0 2px 4px rgba(0,0,0,.8); margin-top:2px;
@@ -157,7 +160,7 @@ text-shadow:0 0 18px rgba(255,157,46,.9);
 .skill-banner.show{ animation:bannerIn 1.4s ease forwards;}
 @keyframes bannerIn{ 0%{opacity:0; transform:translate(-50%,-50%) scale(.7);} 18%{opacity:1; transform:translate(-50%,-50%) scale(1.05);} 30%{transform:translate(-50%,-50%) scale(1);} 80%{opacity:1;} 100%{opacity:0; transform:translate(-50%,-58%) scale(1);}}
 .damage-float{
-position:absolute; left:56%; top:30%; z-index:11; font-size:clamp(30px,6vw,50px); font-weight:900;
+position:absolute; left:56%; top:19%; z-index:11; font-size:clamp(30px,6vw,50px); font-weight:900;
 color:#ffd166; text-shadow:0 3px 0 #b4001e, 0 0 22px rgba(255,77,94,.9); opacity:0; pointer-events:none; white-space:nowrap;
 }
 .damage-float.show{ animation:dmgUp 1.3s ease forwards;}
@@ -253,6 +256,226 @@ filter:drop-shadow(0 0 20px rgba(255,90,40,.95));
 18%{opacity:1; transform:translate(-6vw,26px) scale(1);}
 100%{opacity:0; transform:translate(min(-36vw,-120px),168px) scale(1.5);}
 }
+/* ===== 原創勇者／魔王立繪與武器揮動、施法演出 ===== */
+.hero-svg,.boss-svg{ overflow:visible; display:block;}
+.hero-svg{ width:154px; height:196px; filter:drop-shadow(0 12px 12px rgba(0,0,0,.5));}
+.boss-svg{ width:min(318px,68vw); height:238px; filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));}
+.hero-cape,.hero-tunic{ fill:var(--hero-main);}
+.hero-accent{ fill:var(--hero-accent);}
+.hero-hair{ fill:var(--hero-hair);}
+.hero-skin{ fill:#ffd9b3;}
+.hero-armor{ fill:#dbe7f5; stroke:#8aa3bd; stroke-width:2;}
+.weapon-arm,.shield-arm,.boss-claw-arm,.boss-other-arm{ transform-box:view-box;}
+.weapon-arm{ transform-origin:119px 96px;}
+.shield-arm{ transform-origin:63px 98px;}
+.boss-claw-arm{ transform-origin:104px 112px;}
+.boss-other-arm{ transform-origin:218px 112px;}
+.acc,.weapon,.hero-shield{ display:none;}
+.fighter.hero[data-class="chinese"] .acc-band,
+.fighter.hero[data-class="chinese"] .weapon-sword,
+.fighter.hero[data-class="math"] .acc-hat,
+.fighter.hero[data-class="math"] .weapon-staff,
+.fighter.hero[data-class="science"] .acc-hood,
+.fighter.hero[data-class="science"] .weapon-bow,
+.fighter.hero[data-class="social"] .acc-plume,
+.fighter.hero[data-class="social"] .weapon-sword,
+.fighter.hero[data-class="social"] .hero-shield{ display:block;}
+.arena.boosted .weapon-arm{ filter:drop-shadow(0 0 9px #fff3c4) drop-shadow(0 0 18px rgba(255,201,77,.95));}
+.arena.casting .weapon-arm{ filter:drop-shadow(0 0 8px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(110,231,255,.85));}
+.boss-body{ fill:#6d28a8;}
+.boss-belly{ fill:#a855f7;}
+.boss-wing{ fill:#3b1663;}
+.boss-horn{ fill:#f5e6c8;}
+.boss-claw{ fill:#f5e6c8;}
+.boss-eye{ fill:#ffd166;}
+.boss-enraged .boss-body{ fill:#8f1d3a;}
+.boss-enraged .boss-belly{ fill:#c2410c;}
+.boss-enraged .boss-eye{ fill:#ff2e4d; filter:drop-shadow(0 0 6px #ff2e4d);}
+
+/* 勇者全身動作：蓄力後衝刺／施法／格擋／受擊退回 */
+.fighter.hero .sprite.act-melee{ animation:heroMelee 1.38s ease forwards;}
+@keyframes heroMelee{
+0%{transform:translate(0,0) rotate(0);}
+16%{transform:translate(-12px,7px) rotate(-4deg) scale(.97);}
+34%{transform:translate(min(31vw,330px),-58px) rotate(4deg) scale(1.08);}
+50%{transform:translate(min(34vw,356px),-42px) rotate(8deg) scale(1.12);}
+66%{transform:translate(min(32vw,338px),-30px) rotate(2deg) scale(1.08);}
+100%{transform:translate(0,0) rotate(0) scale(1);}
+}
+.fighter.hero .sprite.act-cast{ animation:heroCast 1.42s ease forwards;}
+@keyframes heroCast{
+0%{transform:translate(0,0);}
+18%{transform:translate(4px,7px) scale(.97);}
+38%{transform:translate(30px,-14px) scale(1.05) rotate(-2deg);}
+58%{transform:translate(38px,-8px) scale(1.07) rotate(2deg);}
+78%{transform:translate(24px,-3px) scale(1.03);}
+100%{transform:translate(0,0) scale(1);}
+}
+.fighter.hero .sprite.act-guard{ animation:heroGuard .82s ease forwards;}
+@keyframes heroGuard{ 0%{transform:translate(0,0);} 35%,75%{transform:translate(-7px,4px) rotate(-4deg) scale(.98);} 100%{transform:translate(0,0);} }
+.fighter.hero .sprite.act-knock{ animation:heroKnock .62s ease forwards;}
+@keyframes heroKnock{ 0%{transform:translate(-7px,4px) rotate(-4deg);} 28%{transform:translate(-34px,10px) rotate(-11deg) scale(.96);} 58%{transform:translate(-18px,5px) rotate(-6deg);} 100%{transform:translate(0,0) rotate(0);} }
+.fighter.hero .sprite.act-ultimate{ animation:heroUltimate 1.9s ease forwards;}
+@keyframes heroUltimate{
+0%{transform:translate(0,0);}
+20%{transform:translate(8px,8px) scale(.96);}
+42%{transform:translate(42px,-34px) scale(1.1) rotate(-3deg);}
+68%{transform:translate(52px,-24px) scale(1.13) rotate(3deg);}
+100%{transform:translate(0,0) scale(1);}
+}
+/* 武器手臂：舉起蓄力 → 大幅揮下／指向魔王施法／拉弓放箭 */
+.act-melee .weapon-arm{ animation:weaponSwing 1.38s ease forwards;}
+@keyframes weaponSwing{
+0%{transform:rotate(0deg);}
+16%{transform:rotate(-74deg);}
+36%{transform:rotate(-88deg);}
+52%{transform:rotate(82deg);}
+66%{transform:rotate(96deg);}
+84%{transform:rotate(18deg);}
+100%{transform:rotate(0deg);}
+}
+.act-melee .shield-arm{ animation:shieldBash 1.38s ease forwards;}
+@keyframes shieldBash{ 0%{transform:rotate(0);} 18%{transform:rotate(24deg);} 42%{transform:rotate(-18deg) translate(-4px,0);} 56%{transform:rotate(-30deg) translate(-9px,-3px);} 100%{transform:rotate(0);} }
+.act-cast .weapon-arm,.act-ultimate .weapon-arm{ animation:weaponCast 1.42s ease forwards;}
+.act-ultimate .weapon-arm{ animation-duration:1.9s;}
+@keyframes weaponCast{
+0%{transform:rotate(0deg);}
+20%{transform:rotate(-62deg);}
+34%{transform:rotate(-54deg);}
+44%{transform:rotate(-66deg);}
+58%{transform:rotate(34deg);}
+74%{transform:rotate(42deg);}
+100%{transform:rotate(0deg);}
+}
+.act-bow .weapon-arm{ animation:weaponBow 1.36s ease forwards;}
+@keyframes weaponBow{ 0%{transform:rotate(0);} 24%{transform:rotate(-28deg);} 42%{transform:rotate(-18deg);} 52%{transform:rotate(16deg);} 70%{transform:rotate(24deg);} 100%{transform:rotate(0);} }
+.act-guard .weapon-arm{ animation:weaponGuard .82s ease forwards;}
+@keyframes weaponGuard{ 0%{transform:rotate(0);} 35%,75%{transform:rotate(-38deg);} 100%{transform:rotate(0);} }
+/* 魔王舉爪蓄力施法 */
+.boss-casting .boss-claw-arm{ animation:bossClawCast 1.38s ease forwards;}
+@keyframes bossClawCast{
+0%{transform:rotate(0deg);}
+24%{transform:rotate(58deg) translate(-4px,-8px);}
+42%{transform:rotate(68deg) translate(-6px,-12px);}
+58%{transform:rotate(-34deg) translate(-16px,8px);}
+76%{transform:rotate(-20deg);}
+100%{transform:rotate(0deg);}
+}
+.boss-casting .boss-other-arm{ animation:bossOtherArm 1.38s ease forwards;}
+@keyframes bossOtherArm{ 0%{transform:rotate(0);} 30%{transform:rotate(-28deg);} 58%{transform:rotate(18deg);} 100%{transform:rotate(0);} }
+.boss-casting .sprite{ animation:bossCastLean 1.38s ease forwards;}
+@keyframes bossCastLean{ 0%{transform:translateY(0) scale(1);} 30%{transform:translateY(-12px) scale(1.07) rotate(-2deg);} 58%{transform:translateY(3px) scale(1.04) rotate(2deg);} 100%{transform:translateY(0) scale(1);} }
+
+/* 動態特效層（JS 依舞台座標生成） */
+#attackFx{ position:absolute; inset:0; z-index:9; pointer-events:none; overflow:hidden;}
+.magic-circle{
+position:absolute; width:196px; height:196px; margin:-98px 0 0 -98px; border-radius:50%; opacity:0;
+border:4px solid var(--fx-color,#6ee7ff);
+background:
+radial-gradient(circle,transparent 0 34%,color-mix(in srgb,var(--fx-color,#6ee7ff) 28%,transparent) 35% 37%,transparent 38% 58%,color-mix(in srgb,var(--fx-color,#6ee7ff) 34%,transparent) 59% 61%,transparent 62%),
+conic-gradient(from 0deg,transparent 0 8%,var(--fx-color,#6ee7ff) 9% 11%,transparent 12% 20%,var(--fx-color,#6ee7ff) 21% 23%,transparent 24% 32%,var(--fx-color,#6ee7ff) 33% 35%,transparent 36% 44%,var(--fx-color,#6ee7ff) 45% 47%,transparent 48% 56%,var(--fx-color,#6ee7ff) 57% 59%,transparent 60% 68%,var(--fx-color,#6ee7ff) 69% 71%,transparent 72% 80%,var(--fx-color,#6ee7ff) 81% 83%,transparent 84% 92%,var(--fx-color,#6ee7ff) 93% 95%,transparent 96%);
+box-shadow:0 0 28px var(--fx-color,#6ee7ff), inset 0 0 28px var(--fx-color,#6ee7ff);
+animation:magicCircleIn 1.25s ease forwards;
+}
+.magic-circle::before,.magic-circle::after{ content:""; position:absolute; border-radius:50%;}
+.magic-circle::before{ inset:24px; border:3px dashed #fff; animation:circleSpin 1.1s linear infinite;}
+.magic-circle::after{ inset:58px; border:3px solid var(--fx-color,#6ee7ff); transform:rotate(45deg); border-radius:12px; animation:circleSpinRev 1.1s linear infinite;}
+.magic-circle.boosted{ width:248px; height:248px; margin:-124px 0 0 -124px; filter:brightness(1.35);}
+@keyframes magicCircleIn{
+0%{opacity:0; transform:translateY(8px) scale(.45) scaleY(.34) rotate(-18deg);}
+24%{opacity:1; transform:translateY(0) scale(1) scaleY(.34) rotate(8deg);}
+72%{opacity:1; transform:scale(1.08) scaleY(.34) rotate(34deg);}
+100%{opacity:0; transform:scale(1.22) scaleY(.34) rotate(52deg);}
+}
+@keyframes circleSpin{ to{transform:rotate(360deg);} }
+@keyframes circleSpinRev{ to{transform:rotate(-315deg);} }
+.rune-dot{
+position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; opacity:0;
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+filter:drop-shadow(0 0 8px var(--fx-color,#6ee7ff));
+animation:runeGather .62s ease-in forwards;
+}
+@keyframes runeGather{
+0%{opacity:0; transform:translate(0,0) scale(.6) rotate(0);}
+22%{opacity:1;}
+100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.35) rotate(180deg);}
+}
+.projectile{
+position:absolute; width:46px; height:46px; margin:-23px 0 0 -23px; opacity:0;
+animation:projectileFly .58s ease-in forwards;
+}
+.projectile.boosted{ width:62px; height:62px; margin:-31px 0 0 -31px; filter:brightness(1.3);}
+.projectile.orb{ border-radius:50%; background:radial-gradient(circle at 35% 32%,#fff 0 14%,var(--fx-color,#6ee7ff) 38%,transparent 72%); box-shadow:0 0 26px var(--fx-color,#6ee7ff);}
+.projectile.polygon{ background:linear-gradient(135deg,#dbeafe,#2563eb 55%,#7c3aed); clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%); box-shadow:0 0 24px #4da3ff;}
+.projectile.leaf{ background:linear-gradient(135deg,#bbf7d0,#16a34a); border-radius:4px 80% 4px 80%; box-shadow:0 0 18px rgba(61,220,132,.9);}
+.projectile.flame{ background:radial-gradient(circle at 50% 72%,#fff7cc 0 16%,#ffb347 38%,#f97316 62%,#dc2626 82%); border-radius:50% 4px 50% 50%; box-shadow:0 0 24px rgba(249,115,22,.95);}
+.projectile.drop{ background:linear-gradient(135deg,#e0f2fe,#0284c7); border-radius:50% 50% 50% 4px; box-shadow:0 0 20px rgba(77,163,255,.95);}
+.projectile.shadow-orb{ width:68px; height:68px; margin:-34px 0 0 -34px; border-radius:50%; background:radial-gradient(circle at 38% 34%,#fff 0 8%,#ff8a5c 22%,#dc2626 46%,#3b0764 76%,transparent 78%); box-shadow:0 0 34px rgba(220,38,38,.95),0 0 54px rgba(88,28,135,.9);}
+.projectile.arrow{ width:92px; height:28px; margin:-14px 0 0 -46px; filter:drop-shadow(0 0 10px var(--fx-color,#ffc94d));}
+.projectile svg{ width:100%; height:100%; overflow:visible; display:block;}
+@keyframes projectileFly{
+0%{opacity:0; transform:translate(0,0) rotate(var(--rot,0deg)) scale(.45);}
+16%{opacity:1; transform:translate(calc(var(--dx)*.14),calc(var(--dy)*.14 + var(--arc,-26px)*.3)) rotate(calc(var(--rot,0deg) + 70deg)) scale(1);}
+52%{opacity:1; transform:translate(calc(var(--dx)*.55),calc(var(--dy)*.55 + var(--arc,-26px))) rotate(calc(var(--rot,0deg) + 190deg)) scale(1.12);}
+100%{opacity:0; transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot,0deg) + 330deg)) scale(1.45);}
+}
+.projectile.arrow{ animation-name:arrowFly;}
+@keyframes arrowFly{
+0%{opacity:0; transform:translate(0,0) rotate(var(--rot,0deg)) scale(.7);}
+14%{opacity:1;}
+100%{opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--rot,0deg)) scale(1.05);}
+}
+.slash-arc{ position:absolute; width:258px; height:258px; margin:-129px 0 0 -129px; opacity:0; animation:slashArc .52s ease-out forwards;}
+.slash-arc.boosted{ width:330px; height:330px; margin:-165px 0 0 -165px; filter:brightness(1.3);}
+.slash-arc svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 14px var(--fx-color,#ffc94d));}
+@keyframes slashArc{
+0%{opacity:0; transform:rotate(calc(var(--rot,0deg) - 34deg)) scale(.55);}
+28%{opacity:1; transform:rotate(var(--rot,0deg)) scale(1.08);}
+100%{opacity:0; transform:rotate(calc(var(--rot,0deg) + 22deg)) scale(1.28);}
+}
+.spark{
+position:absolute; width:38px; height:5px; margin:-2px 0 0 0; border-radius:999px; opacity:0;
+background:linear-gradient(90deg,#fff,var(--fx-color,#ffc94d),transparent);
+transform-origin:0 50%; animation:sparkFly .55s ease-out forwards;
+}
+@keyframes sparkFly{
+0%{opacity:0; transform:rotate(var(--ang)) translateX(12px) scaleX(.4);}
+24%{opacity:1;}
+100%{opacity:0; transform:rotate(var(--ang)) translateX(var(--dist,104px)) scaleX(1.25);}
+}
+.shield-impact{ position:absolute; width:230px; height:230px; margin:-115px 0 0 -115px; opacity:0; animation:shieldImpact .72s ease-out forwards;}
+.shield-impact.boosted{ width:300px; height:300px; margin:-150px 0 0 -150px; filter:brightness(1.3);}
+.shield-impact svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 18px rgba(168,85,247,.95));}
+@keyframes shieldImpact{ 0%{opacity:0; transform:scale(.45) rotate(-8deg);} 30%{opacity:1; transform:scale(1.08) rotate(2deg);} 100%{opacity:0; transform:scale(1.42) rotate(7deg);} }
+.converge-orb{
+position:absolute; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; opacity:0;
+display:flex; align-items:center; justify-content:center; font-size:29px; color:#fff;
+background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--fx-color) 42%,transparent 74%);
+box-shadow:0 0 28px var(--fx-color); animation:convergeOrb .78s ease-in forwards;
+}
+@keyframes convergeOrb{
+0%{opacity:0; transform:translate(0,0) scale(.5) rotate(-30deg);}
+22%{opacity:1; transform:translate(calc(var(--dx)*.18),calc(var(--dy)*.18 - 18px)) scale(1.05) rotate(0);}
+100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(35deg);}
+}
+.ultimate-beam{
+position:absolute; height:20px; margin-top:-10px; border-radius:999px; opacity:0; transform-origin:0 50%;
+background:linear-gradient(90deg,#fff,#ffc94d 28%,#6ee7ff 52%,#3ddc84 74%,#a855f7);
+box-shadow:0 0 24px #fff,0 0 44px rgba(255,201,77,.9); animation:ultimateBeam .72s ease-out forwards;
+}
+@keyframes ultimateBeam{
+0%{opacity:0; transform:rotate(var(--rot)) scaleX(.08) scaleY(.4);}
+24%{opacity:1; transform:rotate(var(--rot)) scaleX(1) scaleY(1.5);}
+72%{opacity:1; transform:rotate(var(--rot)) scaleX(1) scaleY(.8);}
+100%{opacity:0; transform:rotate(var(--rot)) scaleX(1) scaleY(.25);}
+}
+.shadow-wave{
+position:absolute; width:250px; height:250px; margin:-125px 0 0 -125px; border-radius:50%; opacity:0;
+border:10px solid rgba(220,38,38,.85); box-shadow:0 0 36px rgba(220,38,38,.9),inset 0 0 36px rgba(88,28,135,.9);
+animation:shadowWave .9s ease-out forwards;
+}
+@keyframes shadowWave{ 0%{opacity:0; transform:scale(.35);} 30%{opacity:1;} 100%{opacity:0; transform:scale(1.45);} }
+
 /* ===== 勇者狀態窗＋訊息窗（經典回合制視窗） ===== */
 .battle-windows{ display:grid; grid-template-columns:minmax(250px,360px) 1fr; gap:12px; margin-top:12px;}
 .rpg-window{
@@ -343,16 +566,32 @@ border:5px solid #fff; box-shadow:0 14px 34px rgba(180,95,0,.45);
 .cheat-list .cheat-head{ font-weight:900; margin-bottom:2px;}
 .cheat-list .cheat-ans{ color:#15803d; font-weight:800;}
 
+@media (max-width:920px){
+.arena{ height:452px;}
+.fighter.boss .sprite{ height:218px;}
+.boss-svg{ height:218px;}
+.fighter.hero{ width:132px;}
+.fighter.hero .sprite{ height:176px;}
+.hero-svg{ width:132px; height:176px;}
+}
 @media (max-width:760px){
 .subject-nav .links{ grid-template-columns:repeat(3,1fr);}
 .class-grid{ grid-template-columns:1fr 1fr;}
 .options{ grid-template-columns:1fr;}
-.arena{ height:340px; scroll-margin-top:132px;}
+.arena{ height:424px; scroll-margin-top:132px;}
 .question-card{ scroll-margin-top:132px;}
-.fighter.boss{ top:8px; width:92%;}
-.fighter.boss .sprite{ font-size:98px;}
-.fighter.hero{ left:12px; bottom:16px; width:92px;}
-.fighter.hero .sprite{ font-size:64px;}
+.fighter.boss{ top:2px; width:94%;}
+.fighter.boss .sprite{ height:182px;}
+.boss-svg{ width:min(238px,64vw); height:182px;}
+.fighter.hero{ left:6px; bottom:6px; width:108px;}
+.fighter.hero .sprite{ height:146px;}
+.hero-svg{ width:108px; height:146px;}
+.magic-circle{ width:150px; height:150px; margin:-75px 0 0 -75px;}
+.magic-circle.boosted{ width:188px; height:188px; margin:-94px 0 0 -94px;}
+.slash-arc{ width:196px; height:196px; margin:-98px 0 0 -98px;}
+.slash-arc.boosted{ width:248px; height:248px; margin:-124px 0 0 -124px;}
+.shield-impact{ width:178px; height:178px; margin:-89px 0 0 -89px;}
+.shield-impact.boosted{ width:228px; height:228px; margin:-114px 0 0 -114px;}
 .fighter .plate{ padding:7px 10px;}
 .fighter .fname{ font-size:14px;}
 .battle-windows{ grid-template-columns:1fr;}
@@ -364,11 +603,19 @@ border:5px solid #fff; box-shadow:0 14px 34px rgba(180,95,0,.45);
 .stat-row{ grid-template-columns:1fr 1fr;}
 .panel,.question-card{ padding:16px;}
 .skill-banner{ padding:12px 22px; white-space:normal; width:92%;}
+.combo-badge{ left:auto; right:12px; top:auto; bottom:12px; font-size:15px; padding:8px 13px;}
+.fighter.hero .hero-name-tag{ font-size:12px; white-space:nowrap;}
 }
 @media (prefers-reduced-motion: reduce){
 *,*::before,*::after{ animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
-.fighter .sprite{ animation:none;}
+.fighter .sprite{ animation:none!important;}
+.skill-banner.show{ animation:bannerFade 1.15s ease forwards!important;}
+.damage-float.show{ animation:damageFade 1.15s ease forwards!important;}
+.hp-fill{ transition:width .6s ease!important;}
+#attackFx{ display:none;}
 }
+@keyframes bannerFade{ 0%{opacity:0;} 18%,78%{opacity:1; transform:translate(-50%,-50%) scale(1);} 100%{opacity:0; transform:translate(-50%,-50%) scale(1);} }
+@keyframes damageFade{ 0%{opacity:0;} 18%,78%{opacity:1; transform:none;} 100%{opacity:0; transform:none;} }
 </style>
 </head>
 <body>
@@ -429,18 +676,114 @@ border:5px solid #fff; box-shadow:0 14px 34px rgba(180,95,0,.45);
 <div class="combo-badge" id="comboBadge">🔥 2 COMBO！</div>
 
 <div class="fighter boss" id="bossFighter">
-<div class="sprite" id="bossSprite" aria-hidden="true">👹</div>
+<div class="sprite" id="bossSprite" aria-hidden="true">
+<svg class="boss-svg" viewBox="0 0 320 240" role="img" aria-label="期末考混沌大魔王">
+<path class="boss-wing" d="M92 92 L18 48 L42 104 L8 96 L52 150 L96 132 Z"/>
+<path class="boss-wing" d="M228 92 L302 48 L278 104 L312 96 L268 150 L224 132 Z"/>
+<path d="M196 190 Q252 206 238 154 Q262 196 214 220 Q190 208 196 190Z" fill="#3b1663"/>
+<g class="boss-other-arm">
+<path d="M218 112 Q258 122 266 158" fill="none" stroke="#6d28a8" stroke-width="30" stroke-linecap="round"/>
+<path class="boss-claw" d="M252 154 l22 8 -20 8 M258 168 l22 2 -18 12 M248 178 l18 12 -22 4Z"/>
+</g>
+<ellipse class="boss-body" cx="160" cy="142" rx="76" ry="72"/>
+<ellipse class="boss-belly" cx="160" cy="164" rx="42" ry="40"/>
+<path d="M138 150 l22 -18 22 18 -22 24Z" fill="#ffd166" opacity=".9"/>
+<path d="M112 202 l-8 24 h34 l6-20Z M208 202 l8 24 h-34 l-6-20Z" fill="#3b1663"/>
+<g class="boss-claw-arm">
+<path d="M104 112 Q62 120 52 158" fill="none" stroke="#6d28a8" stroke-width="30" stroke-linecap="round"/>
+<path class="boss-claw" d="M66 154 l-24 6 20 10 M60 168 l-24 0 18 14 M68 180 l-18 14 24 2Z"/>
+</g>
+<circle class="boss-body" cx="160" cy="76" r="58"/>
+<path class="boss-horn" d="M116 38 Q92 4 66 18 Q94 28 102 58Z"/>
+<path class="boss-horn" d="M204 38 Q228 4 254 18 Q226 28 218 58Z"/>
+<path d="M116 58 Q160 30 204 58 Q188 42 160 44 Q132 42 116 58Z" fill="#3b1663"/>
+<path d="M118 72 l34 10 M202 72 l-34 10" stroke="#2a0a45" stroke-width="8" stroke-linecap="round"/>
+<circle class="boss-eye" cx="138" cy="88" r="9"/><circle class="boss-eye" cx="182" cy="88" r="9"/>
+<circle cx="138" cy="88" r="3.5" fill="#1d1b33"/><circle cx="182" cy="88" r="3.5" fill="#1d1b33"/>
+<path d="M128 112 Q160 130 192 112 Q186 136 160 138 Q134 136 128 112Z" fill="#2a0a45"/>
+<path d="M140 118 l7 16 8-14 M180 118 l-7 16 -8-14" fill="#fff"/>
+<circle cx="160" cy="104" r="5" fill="#4c1d95"/>
+</svg>
+</div>
 <div class="plate">
 <div class="fname"><span>期末考混沌大魔王</span><span id="bossHpText">2000 / 2000</span></div>
 <div class="hp-track"><div class="hp-fill" id="bossHpFill"></div></div>
 </div>
 </div>
 
-<div class="fighter hero" id="heroFighter">
-<div class="sprite" id="heroSprite" aria-hidden="true">⚔️</div>
+<div class="fighter hero" id="heroFighter" data-class="chinese">
+<div class="sprite" id="heroSprite" aria-hidden="true">
+<svg class="hero-svg" viewBox="0 0 180 200" role="img" aria-label="知識勇者">
+<ellipse cx="88" cy="190" rx="48" ry="9" fill="rgba(0,0,0,.32)"/>
+<path class="hero-cape" d="M58 82 Q24 118 34 178 L66 164 Q54 118 68 88Z" opacity=".92"/>
+<path d="M72 142 L64 182 h24 l6-34Z M104 142 L116 182 h24 l-14-38Z" fill="#334155"/>
+<path d="M58 180 h34 v10 H52Z M112 180 h36 v10 h-42Z" fill="#5b3416"/>
+<path class="hero-tunic" d="M58 82 Q88 66 120 82 L128 148 Q88 160 50 148Z"/>
+<path class="hero-armor" d="M66 84 Q88 74 112 84 L116 122 Q88 132 62 122Z"/>
+<path class="hero-accent" d="M58 132 h70 l3 14 H54Z"/>
+<circle class="hero-accent" cx="89" cy="104" r="11"/>
+<path d="M89 94 l4 7 8 1 -6 6 2 8 -8-4 -8 4 2-8 -6-6 8-1Z" fill="#fff7e0"/>
+<g class="shield-arm">
+<path d="M63 98 Q42 112 42 134" fill="none" stroke="#0f766e" stroke-width="17" stroke-linecap="round"/>
+<circle class="hero-skin" cx="43" cy="138" r="10"/>
+<g class="hero-shield">
+<path d="M18 92 h54 v38 q0 34 -27 48 q-27-14 -27-48Z" fill="#1e40af" stroke="#ffc94d" stroke-width="6"/>
+<path d="M45 104 l7 15 16 2 -12 11 3 16 -14-8 -14 8 3-16 -12-11 16-2Z" fill="#ffc94d"/>
+</g>
+</g>
+<circle class="hero-skin" cx="89" cy="52" r="34"/>
+<path class="hero-hair" d="M55 50 Q58 14 90 14 Q122 16 124 52 Q112 34 96 38 Q76 30 64 44 Q58 52 55 50Z"/>
+<circle cx="77" cy="55" r="4" fill="#1d1b33"/><circle cx="102" cy="55" r="4" fill="#1d1b33"/>
+<path d="M79 69 Q89 76 100 69" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+<circle cx="66" cy="65" r="6" fill="#fda4af" opacity=".75"/><circle cx="113" cy="65" r="6" fill="#fda4af" opacity=".75"/>
+<g class="acc acc-band">
+<path d="M55 38 Q89 24 124 38 L122 50 Q89 38 57 50Z" fill="#dc2626"/>
+<path d="M58 42 Q34 48 28 72 L48 64 Q52 52 62 48Z" fill="#dc2626"/>
+<circle cx="89" cy="39" r="7" fill="#ffc94d"/>
+</g>
+<g class="acc acc-hat">
+<path d="M89 2 L124 48 Q89 34 52 48Z" fill="#5b21b6"/>
+<ellipse cx="89" cy="48" rx="46" ry="10" fill="#4c1d95"/>
+<path d="M89 14 l4 8 9 1 -7 6 2 9 -8-5 -8 5 2-9 -7-6 9-1Z" fill="#6ee7ff"/>
+</g>
+<g class="acc acc-hood">
+<path d="M52 58 Q48 12 90 10 Q130 14 126 60 L112 48 Q112 26 89 25 Q65 27 65 50Z" fill="#15803d"/>
+<path d="M116 24 Q138 8 146 28 Q128 42 116 24Z" fill="#3ddc84"/>
+</g>
+<g class="acc acc-plume">
+<path d="M56 42 Q60 14 90 13 Q120 14 123 42 L112 34 Q90 26 67 34Z" fill="#cbd5e1"/>
+<path d="M90 12 Q104 -8 126 2 Q106 16 94 24Z" fill="#dc2626"/>
+</g>
+<g class="weapon-arm">
+<path d="M119 96 Q140 104 146 124" fill="none" stroke="#334155" stroke-width="17" stroke-linecap="round"/>
+<g class="weapon weapon-sword">
+<path d="M148 126 L174 28 L182 18 L178 132Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+<path d="M158 122 L176 38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="132" y="124" width="42" height="10" rx="5" transform="rotate(18 153 129)" fill="#f59e0b"/>
+<path d="M146 132 L136 156" stroke="#7c2d12" stroke-width="11" stroke-linecap="round"/>
+<circle cx="134" cy="160" r="8" fill="#ffc94d"/>
+</g>
+<g class="weapon weapon-staff">
+<path d="M146 150 L168 42" stroke="#7c2d12" stroke-width="10" stroke-linecap="round"/>
+<circle cx="171" cy="34" r="24" fill="none" stroke="#f59e0b" stroke-width="6"/>
+<path d="M171 8 L190 34 L171 62 L152 34Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="3"/>
+<path d="M171 18 L181 34 L171 50 L161 34Z" fill="#dbeafe"/>
+</g>
+<g class="weapon weapon-bow">
+<path d="M150 34 Q190 88 150 146" fill="none" stroke="#7c2d12" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 34 L132 90 L150 146" fill="none" stroke="#f8fafc" stroke-width="3"/>
+<path d="M132 90 H184" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+<path d="M184 90 l-16-8 v16Z" fill="#e2e8f0"/>
+<path d="M132 90 l-14-10 M132 90 l-14 10" stroke="#3ddc84" stroke-width="6" stroke-linecap="round"/>
+</g>
+<circle class="hero-skin" cx="146" cy="128" r="11"/>
+</g>
+</svg>
+</div>
 <div class="hero-name-tag" id="heroNameTag">勇者</div>
 </div>
 
+<div id="attackFx" aria-hidden="true"></div>
 <div class="skill-fx" id="skillFx" aria-hidden="true"></div>
 <div class="fireball" id="fireball" aria-hidden="true">🔥</div>
 <div class="skill-banner" id="skillBanner" aria-live="polite"></div>
@@ -510,10 +853,10 @@ border:5px solid #fff; box-shadow:0 14px 34px rgba(180,95,0,.45);
 "use strict";
 /* ================= 資料 ================= */
 var CLASSES = [
-{ id:"chinese", name:"文曲劍士", face:"🗡️", subject:"國語", desc:"以文字為劍，成語修辭信手拈來。", bonus:"國語題答對傷害 +30"},
-{ id:"math", name:"幾何法師", face:"🧙", subject:"數學", desc:"算式就是咒語，圖形面積難不倒他。", bonus:"數學題答對傷害 +30"},
-{ id:"science", name:"元素遊俠", face:"🏹", subject:"自然", desc:"熟悉太陽、植物與水溶液的祕密。", bonus:"自然題答對傷害 +30"},
-{ id:"social", name:"歷史騎士", face:"🛡️", subject:"社會", desc:"穿越時空，守護臺灣歷史的記憶。", bonus:"社會題答對傷害 +30"}
+{ id:"chinese", name:"文曲劍士", face:"🗡️", subject:"國語", weapon:"文曲長劍", desc:"手持文曲長劍，以文字為劍，成語修辭信手拈來。", bonus:"國語題答對傷害 +30"},
+{ id:"math", name:"幾何法師", face:"🧙", subject:"數學", weapon:"幾何法杖", desc:"手持幾何法杖，算式就是咒語，圖形面積難不倒他。", bonus:"數學題答對傷害 +30"},
+{ id:"science", name:"元素遊俠", face:"🏹", subject:"自然", weapon:"元素長弓", desc:"手持元素長弓，熟悉太陽、植物與水溶液的祕密。", bonus:"自然題答對傷害 +30"},
+{ id:"social", name:"歷史騎士", face:"🛡️", subject:"社會", weapon:"時空劍盾", desc:"手持時空劍盾，穿越時空，守護臺灣歷史的記憶。", bonus:"社會題答對傷害 +30"}
 ];
 var SKILLS = { "國語":"文曲星辰斬", "數學":"幾何次元砲", "自然":"元素風暴擊", "社會":"時空歷史盾破"};
 var SUBJECT_ICON = { "國語":"📚", "數學":"📐", "自然":"🔬", "社會":"🏯"};
@@ -939,6 +1282,10 @@ var audioCtx = null;
 var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function $(id){ return document.getElementById(id);}
+function escapeHtml(text){
+return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function heroNameHtml(){ return escapeHtml(state.heroName); }
 function shuffle(arr){
 var a = arr.slice();
 for (var i = a.length - 1; i > 0; i--){
@@ -1009,6 +1356,23 @@ else if (name === "ultimate"){ [523,659,784,1047,784,1047,1319].forEach(function
 else if (name === "whoosh"){ tone(880,0,0.16,"triangle",0.06); tone(587,0.08,0.18,"triangle",0.06);}
 else if (name === "charge"){ tone(196,0,0.3,"sawtooth",0.05); tone(262,0.18,0.3,"sawtooth",0.06);}
 else if (name === "impact"){ tone(98,0,0.28,"square",0.12); tone(147,0.02,0.2,"square",0.09);}
+else if (name === "slash"){ sweep(1500, 320, 0, 0.24, "sawtooth", 0.045); sweep(2100, 520, 0.03, 0.18, "triangle", 0.05);}
+else if (name === "cast"){ tone(523,0,0.16,"sine",0.07); tone(659,0.1,0.16,"sine",0.07); tone(880,0.2,0.22,"sine",0.07);}
+else if (name === "shoot"){ sweep(420, 1400, 0, 0.22, "triangle", 0.06);}
+else if (name === "bossCast"){ sweep(180, 620, 0, 0.42, "sawtooth", 0.055); tone(98,0.28,0.3,"square",0.08);}
+else if (name === "shield"){ tone(196,0,0.24,"square",0.1); tone(392,0.04,0.2,"triangle",0.09); tone(784,0.1,0.18,"sine",0.06);}
+}
+function sweep(from, to, start, dur, type, vol){
+var ctx = ensureAudio(); if (!ctx) return;
+var osc = ctx.createOscillator(), gain = ctx.createGain();
+osc.type = type || "sine";
+var t = ctx.currentTime + start;
+osc.frequency.setValueAtTime(from, t);
+osc.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + dur);
+gain.gain.setValueAtTime(vol || 0.06, t);
+gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+osc.connect(gain); gain.connect(ctx.destination);
+osc.start(t); osc.stop(t + dur + 0.02);
 }
 $("soundToggle").addEventListener("click", function(){
 soundOn =!soundOn;
@@ -1052,14 +1416,15 @@ $("startScreen").classList.add("hidden");
 $("resultScreen").classList.add("hidden");
 $("battleScreen").classList.remove("hidden");
 $("heroPlateName").textContent = name + "・" + selectedClass.name;
-$("heroNameTag").textContent = name;
-$("heroSprite").textContent = selectedClass.face;
+$("heroNameTag").textContent = name + "・" + selectedClass.weapon;
+$("heroFighter").dataset.class = selectedClass.id;
 $("heroSprite").className = "sprite";
-$("bossSprite").textContent = "👹";
+$("bossSprite").className = "sprite";
 $("bossFighter").className = "fighter boss";
-$("arena").classList.remove("combo-flash","shake");
+$("arena").classList.remove("combo-flash","shake","boosted","casting");
+$("attackFx").innerHTML = "";
 $("interludeBtn").onclick = null;
-showMessage("👹 期末考混沌大魔王出現了！<br>" + name + "，用四科知識打敗牠，搶回寒假！");
+showMessage("👹 期末考混沌大魔王出現了！<br>" + escapeHtml(name) + "，用四科知識打敗牠，搶回寒假！");
 updateBars(); showQuestion();
 window.scrollTo(0, 0);
 });
@@ -1145,21 +1510,190 @@ requestAnimationFrame(frame);
 }
 
 function showMessage(html){ $("battleMessage").innerHTML = html; }
-function resetFx(){
+var FX_MAIN_COLOR = { "國語":"#ffc94d", "數學":"#4da3ff", "自然":"#3ddc84", "社會":"#a855f7" };
+function resetFx(keepBanner){
 $("skillFx").className = "skill-fx";
 $("fireball").classList.remove("show");
+$("attackFx").innerHTML = "";
 var banner = $("skillBanner");
-banner.classList.remove("show"); banner.textContent = "";
+if (!keepBanner){ banner.classList.remove("show"); banner.textContent = ""; }
 var dmg = $("damageFloat");
 dmg.className = "damage-float"; dmg.textContent = "";
-$("arena").classList.remove("combo-flash","shake");
-$("heroSprite").classList.remove("lunge","flash-red");
+$("arena").classList.remove("combo-flash","shake","boosted","casting");
+$("heroSprite").classList.remove("lunge","flash-red","act-melee","act-cast","act-bow","act-guard","act-knock","act-ultimate");
+$("bossFighter").classList.remove("boss-casting","boss-charge");
 }
 function playSkillFx(subject, big){
 var fx = $("skillFx");
 fx.className = "skill-fx";
 void fx.offsetWidth;
 fx.className = "skill-fx fx-" + subject + (big? " big": "");
+}
+function arenaPoint(el, fx, fy){
+var arena = $("arena").getBoundingClientRect();
+var r = el.getBoundingClientRect();
+return { x: r.left - arena.left + r.width * fx, y: r.top - arena.top + r.height * fy };
+}
+function heroPoint(fx, fy){ return arenaPoint($("heroSprite"), fx, fy); }
+function bossPoint(fx, fy){ return arenaPoint($("bossSprite"), fx, fy); }
+function spawnFx(className, x, y, color, delay){
+var el = document.createElement("div");
+el.className = className;
+el.style.left = x + "px";
+el.style.top = y + "px";
+if (color) el.style.setProperty("--fx-color", color);
+if (delay) el.style.animationDelay = delay + "ms";
+$("attackFx").appendChild(el);
+return el;
+}
+function spawnMagicCircle(subject, boosted, atBoss, dark){
+if (reduceMotion) return;
+var p = atBoss? bossPoint(0.16, 0.5): heroPoint(0.5, 0.96);
+var color = dark? "#dc2626": FX_MAIN_COLOR[subject];
+var circle = spawnFx("magic-circle" + (boosted? " boosted": ""), p.x, p.y, color, 0);
+circle.setAttribute("aria-hidden", "true");
+/* 符文光點從魔法陣匯聚到武器尖端（魔王施法時匯聚到爪子） */
+var target = atBoss? bossPoint(0.18, 0.55): heroPoint(0.9, 0.16);
+for (var i = 0; i < (boosted? 16: 11); i++){
+var ang = (i / 11) * Math.PI * 2 + rand01() * 0.5;
+var rx = p.x + Math.cos(ang) * (boosted? 92: 72);
+var ry = p.y + Math.sin(ang) * (boosted? 30: 24);
+var rune = spawnFx("rune-dot", rx, ry, color, i * 34);
+rune.style.setProperty("--dx", (target.x - rx) + "px");
+rune.style.setProperty("--dy", (target.y - ry) + "px");
+}
+}
+function spawnSparks(subject, boosted){
+if (reduceMotion) return;
+var p = bossPoint(0.5, 0.48);
+var count = boosted? 16: 11;
+for (var i = 0; i < count; i++){
+var spark = spawnFx("spark", p.x, p.y, FX_MAIN_COLOR[subject], i * 18);
+spark.style.setProperty("--ang", (i * 360 / count + ri(-14, 14)) + "deg");
+spark.style.setProperty("--dist", (boosted? ri(112, 150): ri(82, 116)) + "px");
+}
+}
+function spawnSlashArcs(subject, count, boosted){
+if (reduceMotion) return;
+var p = bossPoint(0.5, 0.48);
+for (var i = 0; i < count; i++){
+var arc = spawnFx("slash-arc" + (boosted? " boosted": ""), p.x + (i - (count - 1) / 2) * 22, p.y + (i % 2? 18: -14), FX_MAIN_COLOR[subject], i * 105);
+arc.style.setProperty("--rot", (-28 + i * 24) + "deg");
+arc.innerHTML = '<svg viewBox="0 0 240 240" aria-hidden="true">' +
+'<path d="M28 198 Q86 58 214 34 Q128 92 70 216 Q44 216 28 198Z" fill="#fff7cc" opacity=".95"/>' +
+'<path d="M42 196 Q96 76 202 48" fill="none" stroke="' + FX_MAIN_COLOR[subject] + '" stroke-width="13" stroke-linecap="round"/>' +
+'<path d="M58 202 Q108 96 196 62" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+}
+function spawnShieldImpact(boosted){
+if (reduceMotion) return;
+var p = bossPoint(0.5, 0.48);
+var shield = spawnFx("shield-impact" + (boosted? " boosted": ""), p.x, p.y, "#a855f7", 0);
+shield.innerHTML = '<svg viewBox="0 0 240 240" aria-hidden="true">' +
+'<path d="M120 18 L196 46 V112 Q196 178 120 222 Q44 178 44 112 V46Z" fill="rgba(88,28,135,.34)" stroke="#e9d5ff" stroke-width="9"/>' +
+'<path d="M120 38 L176 58 V110 Q176 162 120 198 Q64 162 64 110 V58Z" fill="none" stroke="#ffc94d" stroke-width="5"/>' +
+'<path d="M120 42 L104 92 L132 112 L102 158 M104 92 L66 78 M132 112 L174 96 M102 158 L76 184" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function projectileKind(subject, index){
+if (subject === "數學") return "polygon";
+if (subject === "自然") return ["leaf","flame","drop"][index % 3];
+return "orb";
+}
+function spawnProjectiles(subject, count, boosted, delayBase){
+if (reduceMotion) return;
+var from = heroPoint(0.92, 0.16);
+var to = bossPoint(0.5, 0.46);
+for (var i = 0; i < count; i++){
+var offsetY = (i - (count - 1) / 2) * 26;
+var kind = projectileKind(subject, i);
+var proj = spawnFx("projectile " + kind + (boosted? " boosted": ""), from.x, from.y + offsetY * 0.35, FX_MAIN_COLOR[subject], delayBase + i * 105);
+proj.style.setProperty("--dx", (to.x - from.x) + "px");
+proj.style.setProperty("--dy", (to.y + offsetY - from.y - offsetY * 0.35) + "px");
+proj.style.setProperty("--arc", (-34 - i * 8) + "px");
+proj.style.setProperty("--rot", (i * 42) + "deg");
+}
+}
+function spawnArrow(subject, count, boosted, delayBase){
+if (reduceMotion) return;
+var from = heroPoint(0.94, 0.42);
+var to = bossPoint(0.5, 0.46);
+for (var i = 0; i < count; i++){
+var offsetY = (i - (count - 1) / 2) * 30;
+var dx = to.x - from.x, dy = to.y + offsetY - from.y;
+var arrow = spawnFx("projectile arrow" + (boosted? " boosted": ""), from.x, from.y, FX_MAIN_COLOR[subject], delayBase + i * 110);
+arrow.style.setProperty("--dx", dx + "px");
+arrow.style.setProperty("--dy", dy + "px");
+arrow.style.setProperty("--rot", (Math.atan2(dy, dx) * 180 / Math.PI) + "deg");
+arrow.innerHTML = '<svg viewBox="0 0 100 30" aria-hidden="true">' +
+'<path d="M8 15 H82" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>' +
+'<path d="M98 15 L76 4 V26Z" fill="#f8fafc" stroke="' + FX_MAIN_COLOR[subject] + '" stroke-width="3"/>' +
+'<path d="M12 15 L2 3 M12 15 L2 27" stroke="' + FX_MAIN_COLOR[subject] + '" stroke-width="7" stroke-linecap="round"/></svg>';
+}
+}
+function setHeroAction(className){
+var hero = $("heroSprite");
+hero.classList.remove("act-melee","act-cast","act-bow","act-guard","act-knock","act-ultimate");
+void hero.offsetWidth;
+if (!reduceMotion && className){
+className.split(/\s+/).forEach(function(c){ if (c) hero.classList.add(c); });
+}
+}
+/* 答對演出：回傳命中時刻（ms）。蓄力舉武器 → 衝刺揮擊／拉弓／施法 → 命中 */
+function playHeroAttack(subject, streak, boosted){
+var comboExtra = Math.min(Math.max(streak - 1, 0), 4);
+var count = 1 + comboExtra;
+$("arena").classList.toggle("boosted", !!boosted);
+if (reduceMotion) return 260;
+var isBow = state.heroClass.id === "science";
+var isMagic = subject === "數學" || subject === "自然";
+if (isBow){
+setHeroAction("act-cast act-bow");
+if (isMagic) spawnMagicCircle(subject, boosted, false, false);
+sfx("cast");
+setTimeout(function(){ sfx("shoot"); }, 390);
+spawnArrow(subject, count, boosted, 390);
+return 390 + 560 + comboExtra * 55;
+}
+if (isMagic){
+setHeroAction("act-cast");
+$("arena").classList.add("casting");
+spawnMagicCircle(subject, boosted, false, false);
+sfx("cast");
+setTimeout(function(){ sfx("shoot"); }, 520);
+spawnProjectiles(subject, count, boosted, 520);
+return 520 + 580 + comboExtra * 55;
+}
+setHeroAction("act-melee");
+sfx("whoosh");
+setTimeout(function(){ sfx(subject === "社會"? "shield": "slash"); }, 560);
+return 700;
+}
+/* 命中瞬間的科目特效（斬擊弧／盾破裂痕／火花） */
+function playImpactFx(subject, streak, boosted){
+if (reduceMotion) return;
+var comboExtra = Math.min(Math.max(streak - 1, 0), 4);
+if (subject === "國語") spawnSlashArcs(subject, 1 + comboExtra, boosted);
+else if (subject === "社會"){ spawnShieldImpact(boosted); spawnSlashArcs(subject, 1 + Math.min(comboExtra, 2), boosted); }
+spawnSparks(subject, boosted);
+}
+/* 答錯演出：魔王舉爪蓄力 → 暗紅魔法陣 → 暗影火球飛向勇者 */
+function playBossAttack(){
+if (reduceMotion) return 260;
+var boss = $("bossFighter");
+boss.classList.remove("boss-casting"); void boss.offsetWidth; boss.classList.add("boss-casting");
+setHeroAction("act-guard");
+spawnMagicCircle("社會", false, true, true);
+sfx("bossCast");
+var from = bossPoint(0.16, 0.52);
+var to = heroPoint(0.52, 0.42);
+var orb = spawnFx("projectile shadow-orb", from.x, from.y, "#dc2626", 560);
+orb.style.setProperty("--dx", (to.x - from.x) + "px");
+orb.style.setProperty("--dy", (to.y - from.y) + "px");
+orb.style.setProperty("--arc", "-18px");
+orb.style.animationDuration = "620ms";
+var wave = spawnFx("shadow-wave", from.x, from.y, "#dc2626", 500);
+wave.style.width = "150px"; wave.style.height = "150px"; wave.style.margin = "-75px 0 0 -75px";
+return 560 + 620;
 }
 function playFireball(){
 var fb = $("fireball");
@@ -1182,7 +1716,7 @@ $("topicTag").textContent = "考點：" + q.topic + "｜技能：" + SKILLS[q.su
 $("questionText").textContent = q.q;
 showMessage(state.phase === "revenge"
 ? "🔥 錯題封印戰！答對這題，就能解除一道封印！"
-: "⚔️ " + state.heroName + "的回合！看好題目，選出正確招式！");
+: "⚔️ " + heroNameHtml() + "的回合！看好題目，選出正確招式！");
 $("feedbackBox").className = "feedback hidden";
 $("feedbackBox").innerHTML = "";
 $("nextBtn").classList.add("hidden");
@@ -1210,11 +1744,11 @@ var buttons = $("optionsBox").children;
 for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
 var fb = $("feedbackBox");
 var reviveNote = "";
-var impactDelay = reduceMotion? 0: 520;
+var impactDelay = reduceMotion? 260: 700;
 if (window.innerWidth < 760){
 $("arena").scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block:"start"});
 }
-var finishDelay = reduceMotion? 0: 1180;
+var finishDelay = reduceMotion? 620: 1400;
 var feedbackHtml = "", feedbackClass = "", resultMessage = "";
 var onImpact = null;
 
@@ -1232,14 +1766,15 @@ state.totalDamage += dmg;
 /* 20 題完成前魔王至少保留 1 HP，避免提早結束 */
 state.bossHp = Math.max(1, state.bossHp - dmg);
 }
-/* 回合制演出：訊息窗宣告招式 → 勇者衝刺施放技能 → 命中 */
-showMessage("⚔️ " + state.heroName + "使出<span class=\"msg-skill\">「" + SKILLS[q.subject] + "」</span>！");
+/* 回合制演出：宣告招式 → 蓄力舉武器 → 衝刺揮擊／拉弓放箭／魔法陣施法 → 命中 */
+var attackVerb = state.heroClass.id === "science"? "拉滿" + state.heroClass.weapon:
+(q.subject === "數學" || q.subject === "自然")? "舉起" + state.heroClass.weapon + "詠唱":
+"揮動" + state.heroClass.weapon;
+showMessage("⚔️ " + heroNameHtml() + attackVerb + "，使出<span class=\"msg-skill\">「" + SKILLS[q.subject] + "」</span>！" +
+(classBonus? "職業加成讓武器閃閃發光！": ""));
 showBanner("⚔️ " + SKILLS[q.subject] + "！");
-var heroSprite = $("heroSprite");
-heroSprite.classList.remove("lunge"); void heroSprite.offsetWidth;
-if (!reduceMotion) heroSprite.classList.add("lunge");
-setTimeout(function(){ playSkillFx(q.subject, bigFx); }, reduceMotion? 0: 300);
-sfx("whoosh");
+impactDelay = playHeroAttack(q.subject, state.streak, classBonus > 0);
+finishDelay = impactDelay + (reduceMotion? 380: 640);
 var parts = ["基礎 100"];
 if (comboBonus) parts.push(state.streak + " 連擊暴擊 +" + comboBonus);
 if (classBonus) parts.push(state.heroClass.name + "職業加成 +30");
@@ -1259,7 +1794,10 @@ showDamage("封印解除！", false);
 } else {
 showDamage("-" + dmg + " HP" + (comboBonus? "（暴擊！）": ""), false);
 }
+playSkillFx(q.subject, bigFx);
+playImpactFx(q.subject, state.streak, classBonus > 0);
 burstParticles(q.subject, bigFx);
+$("arena").classList.remove("casting");
 var boss = $("bossFighter");
 boss.classList.remove("shake","flash-red","flash-white"); void boss.offsetWidth;
 boss.classList.add("shake", bigFx? "flash-white": "flash-red");
@@ -1274,22 +1812,19 @@ sfx(state.streak >= 2? "combo": "correct");
 state.streak = 0;
 state.heroHp -= 100;
 if (state.phase === "main" && state.wrongList.indexOf(q) === -1) state.wrongList.push(q);
-/* 回合制演出：魔王蓄力 → 火球反擊 → 命中勇者 */
-showMessage("👹 魔王使出<span class=\"msg-skill\">「粗心大意波」</span>！");
+/* 回合制演出：魔王舉爪蓄力 → 暗紅魔法陣匯聚 → 暗影火球飛向勇者 */
+showMessage("👹 魔王舉起利爪蓄力，使出<span class=\"msg-skill\">「粗心大意波」</span>！");
 showBanner("👹 魔王反擊：粗心大意波！");
-var bossF = $("bossFighter");
-bossF.classList.remove("boss-charge"); void bossF.offsetWidth;
-if (!reduceMotion) bossF.classList.add("boss-charge");
-setTimeout(playFireball, reduceMotion? 0: 340);
-sfx("charge");
+impactDelay = playBossAttack();
+finishDelay = impactDelay + (reduceMotion? 380: 560);
 if (state.heroHp <= 0){
 if (!state.reviveUsed){
 state.reviveUsed = true;
 state.heroHp = 300;
-reviveNote = "✨ 守護之光降臨！" + state.heroName + " 鼓勵復活，HP 恢復至 300（3 顆愛心）。別放棄，寒假就在前方！";
+reviveNote = "✨ 守護之光降臨！" + heroNameHtml() + " 鼓勵復活，HP 恢復至 300（3 顆愛心）。別放棄，寒假就在前方！";
 } else {
 state.heroHp = 100;
-reviveNote = "💪 絕不放棄的意志燃燒！" + state.heroName + " 保留最後 100 HP 繼續戰鬥。慢慢看題目，你可以的！";
+reviveNote = "💪 絕不放棄的意志燃燒！" + heroNameHtml() + " 保留最後 100 HP 繼續戰鬥。慢慢看題目，你可以的！";
 }
 }
 feedbackClass = "feedback bad";
@@ -1297,7 +1832,7 @@ feedbackHtml = '<div class="fb-title">💥 哎呀，被魔王反擊了！</div>'
 "正確答案是綠色那一格。沒關係，記住解析，錯題等一下還有機會討回來！<br>" +
 "💡 <b>考點解析：</b>" + q.explain +
 (reviveNote? '<div class="revive-note">' + reviveNote + "</div>": "");
-resultMessage = "🔥 " + state.heroName + "受到 100 點傷害！" + (reviveNote? "守護之光讓勇者重新站起來！": "");
+resultMessage = "🔥 " + heroNameHtml() + "受到 100 點傷害！" + (reviveNote? "守護之光讓勇者重新站起來！": "");
 onImpact = function(){
 btn.classList.add("wrong");
 showDamage("-100 HP", true);
@@ -1305,7 +1840,9 @@ var arena = $("arena");
 arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake");
 var hs = $("heroSprite");
 hs.classList.remove("flash-red"); void hs.offsetWidth; hs.classList.add("flash-red");
-$("bossFighter").classList.remove("boss-charge");
+if (!reduceMotion){ hs.classList.remove("act-guard"); void hs.offsetWidth; hs.classList.add("act-knock"); }
+burstParticles("社會", false);
+setTimeout(function(){ $("bossFighter").classList.remove("boss-casting","boss-charge"); }, reduceMotion? 0: 320);
 sfx("impact");
 sfx("wrong");
 if (reviveNote) sfx("revive");
@@ -1349,20 +1886,26 @@ state.revengeQueue = shuffle(state.wrongList);
 state.revengeTotal = state.wrongList.length;
 state.revengeCleared = 0;
 state.streak = 0;
-$("bossSprite").textContent = "😈";
 $("bossFighter").classList.add("boss-enraged");
 showMessage("🔥 魔王靠著錯題的力量<span class=\"msg-skill\">狂暴復活</span>了！把錯題全部答對，封印牠！");
 showBanner("🔥 魔王狂暴復活！🔥");
 var arenaEl = $("arena");
+arenaEl.scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block:"start"});
 arenaEl.classList.remove("shake","combo-flash"); void arenaEl.offsetWidth;
 arenaEl.classList.add("shake","combo-flash");
 setTimeout(function(){ arenaEl.classList.remove("combo-flash"); }, 900);
+playRageFx();
 burstParticles("社會", true);
-sfx("charge");
+sfx("bossCast");
 showInterlude("🔥", "魔王殘血狂暴復活！",
 "20 回合結束，魔王只剩 1 HP，卻靠著你答錯的 " + state.revengeTotal +
 " 題進入狂暴狀態！把這些錯題全部重新答對（答錯會再排回來重練），就能施放「四科終極奧義」徹底擊敗牠！",
 "迎戰狂暴魔王 ➜", function(){ showQuestion();});
+if (!reduceMotion){
+var rageBtn = $("interludeBtn");
+rageBtn.disabled = true;
+setTimeout(function(){ rageBtn.disabled = false; }, 1150);
+}
 updateBars();
 } else {
 ultimate();
@@ -1392,33 +1935,92 @@ btn.onclick = function(){ sfx("click"); onClick();};
 btn.focus({ preventScroll:true});
 }
 
+/* 狂暴復活：暗影力量從四周匯聚到魔王爪子，魔王舉爪咆哮 */
+function playRageFx(){
+if (reduceMotion) return;
+resetFx(true);
+var boss = $("bossFighter");
+boss.classList.remove("boss-casting"); void boss.offsetWidth; boss.classList.add("boss-casting");
+setHeroAction("act-guard");
+spawnMagicCircle("社會", true, true, true);
+var center = bossPoint(0.5, 0.46);
+for (var i = 0; i < 4; i++){
+var ang = i * Math.PI / 2 + 0.6;
+var sx = center.x + Math.cos(ang) * 190, sy = center.y + Math.sin(ang) * 105;
+var orb = spawnFx("converge-orb", sx, sy, ["#dc2626","#a855f7","#f97316","#7c3aed"][i], i * 90);
+orb.textContent = "✦";
+orb.style.setProperty("--dx", (center.x - sx) + "px");
+orb.style.setProperty("--dy", (center.y - sy) + "px");
+}
+var wave = spawnFx("shadow-wave", center.x, center.y, "#dc2626", 620);
+setTimeout(function(){ boss.classList.remove("boss-casting"); }, 1400);
+}
+/* 終極奧義：劍光、幾何、元素、時空盾四種力量匯聚到武器，再化作光束 */
+function playUltimateFx(){
+if (reduceMotion) return;
+resetFx(true);
+$("arena").classList.add("boosted","casting");
+setHeroAction("act-ultimate");
+spawnMagicCircle("數學", true, false, false);
+var weapon = heroPoint(0.92, 0.1);
+var subjects = ["國語","數學","自然","社會"];
+var glyphs = ["⚔","◆","🍃","🛡"];
+subjects.forEach(function(subject, i){
+var ang = -2.5 + i * 1.25;
+var sx = weapon.x + Math.cos(ang) * 150, sy = weapon.y + Math.sin(ang) * 92;
+var orb = spawnFx("converge-orb", sx, sy, FX_MAIN_COLOR[subject], i * 110);
+orb.textContent = glyphs[i];
+orb.style.setProperty("--dx", (weapon.x - sx) + "px");
+orb.style.setProperty("--dy", (weapon.y - sy) + "px");
+});
+setTimeout(function(){
+var from = heroPoint(0.95, 0.08);
+var to = bossPoint(0.5, 0.46);
+var dx = to.x - from.x, dy = to.y - from.y;
+var beam = spawnFx("ultimate-beam", from.x, from.y, "#ffc94d", 0);
+beam.style.width = Math.sqrt(dx * dx + dy * dy) + "px";
+beam.style.setProperty("--rot", (Math.atan2(dy, dx) * 180 / Math.PI) + "deg");
+spawnSlashArcs("國語", 3, true);
+spawnShieldImpact(true);
+spawnSparks("社會", true);
+playSkillFx("社會", true);
+burstParticles("國語", true);
+burstParticles("數學", true);
+burstParticles("自然", true);
+}, 820);
+}
 function ultimate(){
 state.bossHp = 0;
-updateBars();
-showMessage("🌟 " + state.heroName + "施放<span class=\"msg-skill\">「四科終極奧義」</span>！國語、數學、自然、社會的力量合而為一！");
+state.answered = true;
+var next = $("nextBtn");
+next.classList.add("hidden"); next.disabled = true;
+$("arena").scrollIntoView({ behavior: reduceMotion? "auto": "smooth", block:"start"});
+showMessage("🌟 " + heroNameHtml() + "高舉" + state.heroClass.weapon + "，施放<span class=\"msg-skill\">「四科終極奧義」</span>！國語、數學、自然、社會的力量合而為一！");
 showBanner("🌟 四科終極奧義！🌟");
-showDamage("終結一擊！", false);
-playSkillFx("國語", true);
-burstParticles("國語", true);
-setTimeout(function(){ playSkillFx("數學", true); burstParticles("數學", true); }, reduceMotion? 0: 320);
-setTimeout(function(){ playSkillFx("自然", true); burstParticles("自然", true); }, reduceMotion? 0: 640);
-setTimeout(function(){ playSkillFx("社會", true); burstParticles("社會", true); }, reduceMotion? 0: 960);
+playUltimateFx();
+sfx("cast");
+setTimeout(function(){ sfx("ultimate"); }, reduceMotion? 0: 760);
 var boss = $("bossFighter");
+setTimeout(function(){
+updateBars();
+showDamage("終結一擊！", false);
 boss.classList.remove("shake","flash-red","flash-white","boss-enraged"); void boss.offsetWidth;
 boss.classList.add("shake","flash-white");
 $("arena").classList.add("combo-flash");
-sfx("ultimate");
+sfx("impact");
+}, reduceMotion? 260: 980);
 setTimeout(function(){
 boss.classList.add("boss-defeated");
 showMessage("🌈 魔王倒下了！寒假的大門敞開了！");
 sfx("revive");
-}, reduceMotion? 0: 1050);
+}, reduceMotion? 520: 1500);
 setTimeout(function(){
-$("arena").classList.remove("combo-flash");
+$("arena").classList.remove("combo-flash","boosted","casting");
+next.disabled = false;
 showInterlude("🌈", "大魔王被擊敗了！",
 state.heroName + " 施放四科終極奧義，期末考混沌大魔王化作星光消散，寒假的大門敞開了！來看看你的勇者戰績吧。",
 "查看勇者戰績 🏆", showResult);
-}, reduceMotion? 0: 2100);
+}, reduceMotion? 900: 2450);
 }
 
 function showResult(){
